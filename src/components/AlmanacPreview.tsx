@@ -1,0 +1,316 @@
+import React, { useEffect, useRef } from 'react';
+import { ENEMY_BALANCE_BY_SPRITE } from '../config/unitBalance';
+import {
+  drawCatUnit,
+  drawComicExplosion,
+  drawEnemyUnit,
+  getDemocatGrenadeImage,
+  getEnemySpriteHeight,
+  getTowerMuzzleOffsets,
+} from '../engine/VectorArt';
+import { EnemyConfig, TowerConfig } from '../types/game';
+
+interface CatPreviewProps {
+  kind: 'cat';
+  tower: TowerConfig;
+  phase: number;
+  mode: 'idle' | 'shoot';
+  fullWidth?: boolean;
+}
+
+interface EnemyPreviewProps {
+  kind: 'enemy';
+  enemy: EnemyConfig;
+  hitTrigger: number;
+  fullWidth?: boolean;
+}
+
+type Props = CatPreviewProps | EnemyPreviewProps;
+
+export const AlmanacPreview: React.FC<Props> = (props) => {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const propsRef = useRef(props);
+  propsRef.current = props;
+
+  useEffect(() => {
+    let rafId = 0;
+    let lastTime = performance.now();
+    let fireCooldown = 0.25;
+    let fireFlash = 0;
+    let muzzleIdx = 0;
+    let tracerAlpha = 0;
+    let tracerFrom = { x: 0, y: 0 };
+    let grenadeProg = -1;
+    let grenadeFrom = { x: 12, y: 0 };
+    let boomProg = -1;
+    let hitFlashTimer = 0;
+    let lastHitTrigger = props.kind === 'enemy' ? props.hitTrigger : 0;
+
+    const loop = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const cur = propsRef.current;
+      const canvas = canvasRef.current;
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          const rect = cur.fullWidth ? canvas.getBoundingClientRect() : null;
+          const w = rect && rect.width > 0 ? Math.round(rect.width) : 160;
+          const h = rect && rect.height > 0 ? Math.round(rect.height) : 136;
+          const dpr = window.devicePixelRatio || 1;
+          if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+
+          if (cur.kind === 'cat') {
+            // Cozy grassy pedestal backdrop
+            ctx.fillStyle = '#7eb84c';
+            ctx.fillRect(0, h - 34, w, 34);
+            ctx.fillStyle = '#5c8f34';
+            ctx.fillRect(0, h - 34, w, 4);
+
+            const st = cur.tower.phases[cur.phase] ?? cur.tower.phases[0];
+            if (fireFlash > 0) fireFlash = Math.max(0, fireFlash - dt);
+            if (tracerAlpha > 0) tracerAlpha = Math.max(0, tracerAlpha - dt * 6);
+            if (grenadeProg >= 0) {
+              grenadeProg += dt * 2.3;
+              if (grenadeProg >= 1) {
+                grenadeProg = -1;
+                boomProg = 0;
+              }
+            }
+            if (boomProg >= 0) {
+              boomProg += dt * 2.8;
+              if (boomProg >= 1) boomProg = -1;
+            }
+
+            if (cur.mode === 'shoot') {
+              fireCooldown -= dt;
+              if (fireCooldown <= 0) {
+                fireCooldown = 1 / Math.max(0.5, st.speed);
+                fireFlash = 0.16;
+                const muzzles = getTowerMuzzleOffsets(cur.tower.id, cur.phase, 0, 64);
+                muzzleIdx = muzzles.length > 1 ? (muzzleIdx + 1) % muzzles.length : 0;
+                const m = muzzles[muzzleIdx];
+                if (cur.tower.id === 'tower-demoman') {
+                  grenadeFrom = { x: m.dx * 64, y: m.dy * 64 };
+                  grenadeProg = 0;
+                } else {
+                  tracerFrom = { x: m.dx * 64, y: m.dy * 64 };
+                  tracerAlpha = 1;
+                }
+              }
+            } else {
+              fireFlash = 0;
+              tracerAlpha = 0;
+              grenadeProg = -1;
+              boomProg = -1;
+            }
+
+            const cx = cur.mode === 'shoot' ? w * 0.36 : w * 0.5;
+            const cy = h * 0.58;
+            const scale = 1.38;
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.scale(scale, scale);
+            drawCatUnit(
+              ctx,
+              cur.tower.id,
+              0, // facing right cleanly
+              fireFlash,
+              false,
+              cur.phase,
+              now,
+              7,
+              muzzleIdx
+            );
+
+            // Live spinning thrown grenade + comic explosion for Democat preview
+            if (cur.tower.id === 'tower-demoman') {
+              const targetX = 56;
+              const targetY = 12;
+              if (grenadeProg >= 0) {
+                const gx = grenadeFrom.x + (targetX - grenadeFrom.x) * grenadeProg;
+                const gy =
+                  grenadeFrom.y +
+                  (targetY - grenadeFrom.y) * grenadeProg -
+                  Math.sin(grenadeProg * Math.PI) * 26;
+                const grenImg = getDemocatGrenadeImage();
+                ctx.save();
+                ctx.translate(gx, gy);
+                ctx.rotate(grenadeProg * Math.PI * 3.2);
+                if (grenImg) {
+                  ctx.drawImage(grenImg, -10, -10, 20, 20);
+                }
+                ctx.restore();
+              }
+              if (boomProg >= 0) {
+                drawComicExplosion(ctx, targetX, targetY, 22, boomProg);
+              }
+            }
+
+            // Live bullet tracer line when shooting
+            if (tracerAlpha > 0) {
+              ctx.save();
+              ctx.lineCap = 'round';
+              ctx.globalAlpha = tracerAlpha * 0.4;
+              ctx.strokeStyle = cur.tower.id === 'tower-sniper' ? '#a855f7' : '#fef08a';
+              ctx.lineWidth = 4.5;
+              ctx.beginPath();
+              ctx.moveTo(tracerFrom.x, tracerFrom.y);
+              ctx.lineTo(70, tracerFrom.y);
+              ctx.stroke();
+
+              ctx.globalAlpha = tracerAlpha;
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(tracerFrom.x, tracerFrom.y);
+              ctx.lineTo(70, tracerFrom.y);
+              ctx.stroke();
+              ctx.restore();
+            }
+            ctx.restore();
+          } else {
+            // Evil marching/crawling preview on atmospheric moonlit fog + warm sandy trail
+            if (cur.hitTrigger !== lastHitTrigger) {
+              lastHitTrigger = cur.hitTrigger;
+              hitFlashTimer = 0.14;
+            }
+            if (hitFlashTimer > 0) hitFlashTimer = Math.max(0, hitFlashTimer - dt);
+
+            const trait = cur.enemy.trait;
+            const spriteKey = cur.enemy.spriteKey;
+            const isInsaneAnomaly = cur.enemy.modeTag === 'insane';
+            const hasSprite =
+              Boolean(spriteKey) ||
+              trait === 'normal' ||
+              trait === 'quick' ||
+              trait === 'heavy';
+
+            // High-contrast bright parchment-mist sky so both dark-purple Demons & pitch-black Insane anomalies pop cleanly
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, h - 28);
+            if (isInsaneAnomaly) {
+              skyGrad.addColorStop(0, '#cfc5b4');
+              skyGrad.addColorStop(0.65, '#e5dccb');
+              skyGrad.addColorStop(1, '#d8ccb7');
+            } else {
+              skyGrad.addColorStop(0, '#dcd2e8');
+              skyGrad.addColorStop(0.65, '#efe8f5');
+              skyGrad.addColorStop(1, '#e1d7ec');
+            }
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, w, h - 28);
+
+            // Soft spotlight behind the entity
+            const glow = ctx.createRadialGradient(w * 0.5, h * 0.44, 6, w * 0.5, h * 0.44, 72);
+            if (isInsaneAnomaly) {
+              glow.addColorStop(0, 'rgba(255, 250, 240, 0.72)');
+              glow.addColorStop(1, 'rgba(255, 250, 240, 0)');
+            } else {
+              glow.addColorStop(0, 'rgba(255, 252, 255, 0.78)');
+              glow.addColorStop(1, 'rgba(255, 252, 255, 0)');
+            }
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, w, h - 28);
+
+            if (isInsaneAnomaly) {
+              // Subtle analog-horror scanlines across the misty sky
+              ctx.fillStyle = 'rgba(28, 22, 34, 0.045)';
+              for (let sy = 2; sy < h - 30; sy += 4) {
+                ctx.fillRect(0, sy, w, 1);
+              }
+            }
+
+            // Warm sandy trail matching in-game roads
+            ctx.fillStyle = '#b9a382';
+            ctx.fillRect(0, h - 30, w, 3);
+            ctx.fillStyle = '#dfd0b4';
+            ctx.fillRect(0, h - 27, w, 27);
+
+            // For Summoner Blob, cycle between walking (2.6s) and summoning (2.0s) in Almanac preview
+            const isSummonerCasting =
+              spriteKey === 'blob_summoner' && (now % 4600) >= 2600;
+            // For Box Blob, scroll the sandy road only during its 0.85s shove phase, pausing during its 1.35s rest!
+            let effectiveSpeed = isSummonerCasting ? 0 : Math.max(0.75, cur.enemy.speed);
+            let scroll = (now * 0.048 * effectiveSpeed) % 36;
+            if (spriteKey === 'blob_box') {
+              const cycleMs = 2200;
+              const fullCycles = Math.floor(now / cycleMs);
+              const inCycle = now % cycleMs;
+              const shoveProgress = Math.min(1, inCycle / 850);
+              // Smoothly advance road during shove (0..850ms) and hold still during rest (850..2200ms)
+              const smoothShove = (1 - Math.cos(shoveProgress * Math.PI)) * 0.5;
+              scroll = ((fullCycles + smoothShove) * 32) % 36;
+            }
+            ctx.fillStyle = 'rgba(138, 114, 82, 0.32)';
+            for (let x = -36; x < w + 36; x += 36) {
+              const rx = x - scroll;
+              ctx.beginPath();
+              ctx.roundRect(rx, h - 20, 14, 3.5, 2);
+              ctx.fill();
+              ctx.beginPath();
+              ctx.roundRect(rx + 18, h - 11, 10, 3, 1.5);
+              ctx.fill();
+            }
+
+            // True-to-scale sizing in fullWidth mode so large enemies visibly tower over small ones
+            const key = spriteKey ?? trait;
+            const unitH = getEnemySpriteHeight(trait, spriteKey, cur.enemy.sizePx);
+            const scale = cur.fullWidth
+              ? Math.min(1.65, (h - 48) / Math.max(40, unitH))
+              : ENEMY_BALANCE_BY_SPRITE[key]?.almanacScale ?? (trait === 'boss' ? 1.55 : 1.85);
+            const bob = hasSprite
+              ? 0
+              : Math.sin(now * 0.012 * Math.max(0.8, cur.enemy.speed)) * 3;
+            const cy = hasSprite ? h - 16 - 20 * scale : h * 0.54 + bob;
+
+            ctx.save();
+            ctx.translate(w * 0.5, cy);
+            ctx.scale(scale, scale);
+            drawEnemyUnit(
+              ctx,
+              trait,
+              hitFlashTimer > 0 ? Math.min(1, hitFlashTimer / 0.14) : 0,
+              (cur.enemy.shieldHp ?? 0) > 0,
+              now,
+              true,
+              spriteKey,
+              isSummonerCasting,
+              cur.enemy.sizePx,
+              cur.enemy.rigConfig,
+              true
+            );
+            ctx.restore();
+
+            // Subtle dark vignette framing for Insane Mode anomalies
+            if (isInsaneAnomaly) {
+              const vig = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.28, w * 0.5, h * 0.5, w * 0.68);
+              vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
+              vig.addColorStop(1, 'rgba(26, 20, 30, 0.28)');
+              ctx.fillStyle = vig;
+              ctx.fillRect(0, 0, w, h);
+            }
+          }
+        }
+      }
+      rafId = requestAnimationFrame(loop);
+    };
+
+    rafId = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      style={props.fullWidth ? undefined : { width: 160, height: 136 }}
+      className={props.fullWidth ? 'block h-[220px] w-full rounded-xl' : 'block rounded-xl'}
+    />
+  );
+};
