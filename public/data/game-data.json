@@ -1,0 +1,7966 @@
+{
+  "version": 22,
+  "maps": [
+    {
+      "rows": 9,
+      "customWaypoints": [
+        {
+          "y": 2,
+          "x": 2
+        },
+        {
+          "y": 2,
+          "x": 3
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "y": 4,
+          "x": 3
+        },
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "y": 6,
+          "x": 3
+        },
+        {
+          "y": 7,
+          "x": 3
+        },
+        {
+          "x": 4,
+          "y": 7
+        },
+        {
+          "x": 5,
+          "y": 7
+        },
+        {
+          "x": 6,
+          "y": 7
+        },
+        {
+          "y": 7,
+          "x": 7
+        },
+        {
+          "y": 7,
+          "x": 8
+        },
+        {
+          "x": 8,
+          "y": 6
+        },
+        {
+          "x": 8,
+          "y": 5
+        },
+        {
+          "x": 8,
+          "y": 4
+        },
+        {
+          "x": 8,
+          "y": 3
+        },
+        {
+          "y": 2,
+          "x": 8
+        },
+        {
+          "x": 7,
+          "y": 2
+        },
+        {
+          "y": 2,
+          "x": 6
+        },
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "y": 3,
+          "x": 5
+        },
+        {
+          "y": 4,
+          "x": 5
+        },
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 7,
+          "y": 5
+        },
+        {
+          "y": 5,
+          "x": 8
+        },
+        {
+          "x": 9,
+          "y": 5
+        },
+        {
+          "x": 10,
+          "y": 5
+        },
+        {
+          "x": 11,
+          "y": 5
+        },
+        {
+          "y": 5,
+          "x": 12
+        },
+        {
+          "x": 13,
+          "y": 5
+        }
+      ],
+      "waypoints": [
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "y": 4,
+          "x": 3
+        },
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "y": 6,
+          "x": 3
+        },
+        {
+          "y": 7,
+          "x": 3
+        },
+        {
+          "x": 4,
+          "y": 7
+        },
+        {
+          "x": 5,
+          "y": 7
+        },
+        {
+          "x": 6,
+          "y": 7
+        },
+        {
+          "x": 7,
+          "y": 7
+        },
+        {
+          "y": 7,
+          "x": 8
+        },
+        {
+          "y": 6,
+          "x": 8
+        },
+        {
+          "x": 8,
+          "y": 5
+        },
+        {
+          "x": 8,
+          "y": 4
+        },
+        {
+          "x": 8,
+          "y": 3
+        },
+        {
+          "x": 8,
+          "y": 2
+        },
+        {
+          "y": 2,
+          "x": 7
+        },
+        {
+          "x": 6,
+          "y": 2
+        },
+        {
+          "y": 2,
+          "x": 5
+        },
+        {
+          "y": 3,
+          "x": 5
+        },
+        {
+          "x": 5,
+          "y": 4
+        },
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 7,
+          "y": 5
+        },
+        {
+          "y": 5,
+          "x": 8
+        },
+        {
+          "x": 9,
+          "y": 5
+        },
+        {
+          "x": 10,
+          "y": 5
+        },
+        {
+          "y": 5,
+          "x": 11
+        },
+        {
+          "y": 5,
+          "x": 12
+        },
+        {
+          "y": 5,
+          "x": 13
+        }
+      ],
+      "difficultyStars": 1,
+      "difficultyLabel": "Easy",
+      "theme": "grass",
+      "tiles": [
+        [
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "ground",
+          "ground",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "hill",
+          "hill"
+        ],
+        [
+          "hill",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "blocked",
+          "ground",
+          "ground",
+          "ground",
+          "hill"
+        ],
+        [
+          "ground",
+          "ground",
+          "spawn",
+          "path",
+          "ground",
+          "path",
+          "path",
+          "path",
+          "path",
+          "hill",
+          "hill",
+          "ground",
+          "ground",
+          "ground",
+          "hill",
+          "hill"
+        ],
+        [
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "path",
+          "hill",
+          "hill",
+          "tree",
+          "ground",
+          "ground",
+          "ground",
+          "ground"
+        ],
+        [
+          "blocked",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "path",
+          "hill",
+          "hill",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "blocked"
+        ],
+        [
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "tree",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "exit",
+          "ground",
+          "hill"
+        ],
+        [
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "hill"
+        ],
+        [
+          "hill",
+          "hill",
+          "ground",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "blocked",
+          "hill",
+          "hill"
+        ],
+        [
+          "hill",
+          "hill",
+          "hill",
+          "blocked",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "blocked",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill"
+        ]
+      ],
+      "cols": 16,
+      "lanes": [
+        [
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "y": 4,
+            "x": 3
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "y": 6,
+            "x": 3
+          },
+          {
+            "x": 3,
+            "y": 7
+          },
+          {
+            "y": 7,
+            "x": 4
+          },
+          {
+            "y": 7,
+            "x": 5
+          },
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "y": 7,
+            "x": 7
+          },
+          {
+            "x": 8,
+            "y": 7
+          },
+          {
+            "x": 8,
+            "y": 6
+          },
+          {
+            "y": 5,
+            "x": 8
+          },
+          {
+            "x": 8,
+            "y": 4
+          },
+          {
+            "y": 3,
+            "x": 8
+          },
+          {
+            "x": 8,
+            "y": 2
+          },
+          {
+            "y": 2,
+            "x": 7
+          },
+          {
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "y": 3,
+            "x": 5
+          },
+          {
+            "y": 4,
+            "x": 5
+          },
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 6,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 5
+          },
+          {
+            "x": 8,
+            "y": 5
+          },
+          {
+            "x": 9,
+            "y": 5
+          },
+          {
+            "y": 5,
+            "x": 10
+          },
+          {
+            "y": 5,
+            "x": 11
+          },
+          {
+            "y": 5,
+            "x": 12
+          },
+          {
+            "y": 5,
+            "x": 13
+          }
+        ]
+      ],
+      "id": "map-grassland-lvl1",
+      "name": "Grassland Lvl 1"
+    },
+    {
+      "difficultyLabel": "Normal",
+      "lanes": [
+        [
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "y": 5,
+            "x": 3
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "y": 4,
+            "x": 4
+          },
+          {
+            "y": 3,
+            "x": 4
+          },
+          {
+            "y": 2,
+            "x": 4
+          },
+          {
+            "y": 2,
+            "x": 5
+          },
+          {
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": 7,
+            "y": 2
+          },
+          {
+            "y": 3,
+            "x": 7
+          },
+          {
+            "x": 7,
+            "y": 4
+          },
+          {
+            "y": 5,
+            "x": 7
+          },
+          {
+            "x": 7,
+            "y": 6
+          },
+          {
+            "y": 7,
+            "x": 7
+          },
+          {
+            "y": 7,
+            "x": 8
+          },
+          {
+            "x": 9,
+            "y": 7
+          },
+          {
+            "y": 7,
+            "x": 10
+          },
+          {
+            "y": 7,
+            "x": 11
+          },
+          {
+            "y": 6,
+            "x": 11
+          },
+          {
+            "x": 11,
+            "y": 5
+          },
+          {
+            "y": 4,
+            "x": 11
+          },
+          {
+            "x": 11,
+            "y": 3
+          },
+          {
+            "y": 2,
+            "x": 11
+          },
+          {
+            "x": 12,
+            "y": 2
+          },
+          {
+            "x": 13,
+            "y": 2
+          },
+          {
+            "x": 14,
+            "y": 2
+          },
+          {
+            "x": 14,
+            "y": 3
+          },
+          {
+            "y": 4,
+            "x": 14
+          },
+          {
+            "y": 5,
+            "x": 14
+          },
+          {
+            "x": 15,
+            "y": 5
+          },
+          {
+            "x": 16,
+            "y": 5
+          },
+          {
+            "y": 5,
+            "x": 17
+          }
+        ]
+      ],
+      "name": "Grassland Lvl 2",
+      "tiles": [
+        [
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "ground",
+          "ground",
+          "hill",
+          "hill",
+          "ground",
+          "ground",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill"
+        ],
+        [
+          "hill",
+          "ground",
+          "tree",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "tree",
+          "ground",
+          "blocked",
+          "ground",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "hill"
+        ],
+        [
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "path",
+          "path",
+          "path",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "path",
+          "path",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "hill"
+        ],
+        [
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "path",
+          "hill",
+          "ground",
+          "ground",
+          "path",
+          "hill",
+          "hill",
+          "path",
+          "ground",
+          "ground",
+          "tree",
+          "ground"
+        ],
+        [
+          "ground",
+          "ground",
+          "ground",
+          "tree",
+          "path",
+          "ground",
+          "ground",
+          "path",
+          "hill",
+          "ground",
+          "ground",
+          "path",
+          "hill",
+          "hill",
+          "path",
+          "tree",
+          "ground",
+          "ground",
+          "ground"
+        ],
+        [
+          "ground",
+          "ground",
+          "spawn",
+          "path",
+          "path",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "path",
+          "path",
+          "path",
+          "exit",
+          "ground"
+        ],
+        [
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground"
+        ],
+        [
+          "ground",
+          "ground",
+          "ground",
+          "blocked",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "ground",
+          "ground",
+          "blocked",
+          "ground",
+          "ground",
+          "tree",
+          "ground"
+        ],
+        [
+          "hill",
+          "ground",
+          "ground",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground"
+        ],
+        [
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill"
+        ]
+      ],
+      "difficultyStars": 2,
+      "cols": 19,
+      "theme": "grass",
+      "id": "map-grassland-lvl2",
+      "rows": 10,
+      "waypoints": [
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "y": 5,
+          "x": 3
+        },
+        {
+          "x": 4,
+          "y": 5
+        },
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "y": 2,
+          "x": 5
+        },
+        {
+          "y": 2,
+          "x": 6
+        },
+        {
+          "x": 7,
+          "y": 2
+        },
+        {
+          "y": 3,
+          "x": 7
+        },
+        {
+          "y": 4,
+          "x": 7
+        },
+        {
+          "x": 7,
+          "y": 5
+        },
+        {
+          "x": 7,
+          "y": 6
+        },
+        {
+          "y": 7,
+          "x": 7
+        },
+        {
+          "x": 8,
+          "y": 7
+        },
+        {
+          "y": 7,
+          "x": 9
+        },
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "y": 7,
+          "x": 11
+        },
+        {
+          "y": 6,
+          "x": 11
+        },
+        {
+          "x": 11,
+          "y": 5
+        },
+        {
+          "x": 11,
+          "y": 4
+        },
+        {
+          "y": 3,
+          "x": 11
+        },
+        {
+          "y": 2,
+          "x": 11
+        },
+        {
+          "x": 12,
+          "y": 2
+        },
+        {
+          "y": 2,
+          "x": 13
+        },
+        {
+          "y": 2,
+          "x": 14
+        },
+        {
+          "y": 3,
+          "x": 14
+        },
+        {
+          "y": 4,
+          "x": 14
+        },
+        {
+          "x": 14,
+          "y": 5
+        },
+        {
+          "x": 15,
+          "y": 5
+        },
+        {
+          "y": 5,
+          "x": 16
+        },
+        {
+          "y": 5,
+          "x": 17
+        }
+      ]
+    },
+    {
+      "difficultyLabel": "Hard",
+      "rows": 12,
+      "waypoints": [],
+      "difficultyStars": 3,
+      "id": "map-grassland-lvl3",
+      "theme": "grass",
+      "cols": 22,
+      "tiles": [
+        [
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "ground",
+          "ground",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill"
+        ],
+        [
+          "hill",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "hill",
+          "ground",
+          "ground",
+          "tree",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "hill"
+        ],
+        [
+          "ground",
+          "ground",
+          "spawn",
+          "path",
+          "path",
+          "path",
+          "ground",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "tree",
+          "ground"
+        ],
+        [
+          "ground",
+          "blocked",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "blocked",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "hill"
+        ],
+        [
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "ground",
+          "hill",
+          "hill",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "ground",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "hill"
+        ],
+        [
+          "ground",
+          "blocked",
+          "ground",
+          "ground",
+          "path",
+          "path",
+          "path",
+          "path",
+          "hill",
+          "hill",
+          "hill",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "blocked",
+          "ground",
+          "hill"
+        ],
+        [
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "exit",
+          "hill"
+        ],
+        [
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "tree",
+          "ground"
+        ],
+        [
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground"
+        ],
+        [
+          "ground",
+          "ground",
+          "spawn",
+          "path",
+          "path",
+          "ground",
+          "ground",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "hill"
+        ],
+        [
+          "hill",
+          "ground",
+          "ground",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "tree",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "hill"
+        ],
+        [
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "ground",
+          "ground",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill",
+          "hill"
+        ]
+      ],
+      "lanes": [],
+      "name": "Grassland Lvl 3"
+    },
+    {
+      "difficultyStars": 1,
+      "rows": 18,
+      "tiles": [
+        [
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "hole",
+          "ground",
+          "ground",
+          "ground",
+          "rock",
+          "ground",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "ground",
+          "spawn",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "blocked",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "rock",
+          "ground",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "rock",
+          "path",
+          "path",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "ground",
+          "ground",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "ground",
+          "ground",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "hole",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "rock",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "hill",
+          "ground",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "blocked",
+          "path",
+          "ground",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "ground",
+          "rock",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "hill",
+          "hill",
+          "ground",
+          "hole",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "bridge",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "ground",
+          "ground",
+          "ground",
+          "hole",
+          "hole",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "path",
+          "path",
+          "hill",
+          "hill",
+          "blocked",
+          "hole",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "bridge",
+          "hole",
+          "hole",
+          "ground",
+          "ground",
+          "tree",
+          "hill",
+          "hill",
+          "blocked",
+          "hole",
+          "hole",
+          "bridge",
+          "blocked",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "hole",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "path",
+          "path",
+          "path",
+          "ground",
+          "ground",
+          "hill",
+          "hill",
+          "hill",
+          "ground",
+          "hole",
+          "hole",
+          "bridge",
+          "hole",
+          "ground",
+          "ground",
+          "path",
+          "path",
+          "path",
+          "path",
+          "ground",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "hill",
+          "hill",
+          "hill",
+          "ground",
+          "hole",
+          "bridge",
+          "bridge",
+          "hole",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "tree",
+          "path",
+          "rock",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "rock",
+          "ground",
+          "path",
+          "path",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "hole",
+          "bridge",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "bridge",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "hole",
+          "hole",
+          "bridge",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "bridge",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "blocked",
+          "ground",
+          "bridge",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "bridge",
+          "hole",
+          "tree",
+          "ground",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "bridge",
+          "ground",
+          "rock",
+          "hole",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "bridge",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "ground",
+          "path",
+          "path",
+          "path",
+          "path",
+          "ground",
+          "hole",
+          "hole",
+          "ground",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "bridge",
+          "bridge",
+          "bridge",
+          "path",
+          "path",
+          "ground",
+          "ground",
+          "ground",
+          "ground",
+          "path",
+          "ground",
+          "hole",
+          "hole",
+          "ground",
+          "path",
+          "path",
+          "exit",
+          "ground",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "ground",
+          "tree",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "path",
+          "ground",
+          "blocked",
+          "hole",
+          "hole",
+          "ground",
+          "ground",
+          "ground",
+          "blocked",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "ground",
+          "ground",
+          "rock",
+          "ground",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "rock",
+          "ground",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole"
+        ],
+        [
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole",
+          "hole"
+        ]
+      ],
+      "waypoints": [
+        {
+          "y": 2,
+          "x": 3
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "y": 3,
+          "x": 4
+        },
+        {
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 4
+        },
+        {
+          "y": 5,
+          "x": 5
+        },
+        {
+          "y": 6,
+          "x": 5
+        },
+        {
+          "x": 5,
+          "y": 7
+        },
+        {
+          "y": 8,
+          "x": 5
+        },
+        {
+          "y": 8,
+          "x": 6
+        },
+        {
+          "x": 7,
+          "y": 8
+        },
+        {
+          "y": 9,
+          "x": 7
+        },
+        {
+          "y": 10,
+          "x": 7
+        },
+        {
+          "y": 10,
+          "x": 8
+        },
+        {
+          "y": 10,
+          "x": 9
+        },
+        {
+          "x": 9,
+          "y": 11
+        },
+        {
+          "x": 9,
+          "y": 12
+        },
+        {
+          "x": 9,
+          "y": 13
+        },
+        {
+          "y": 14,
+          "x": 9
+        },
+        {
+          "y": 14,
+          "x": 10
+        },
+        {
+          "y": 14,
+          "x": 11
+        },
+        {
+          "y": 14,
+          "x": 12
+        },
+        {
+          "x": 13,
+          "y": 14
+        },
+        {
+          "x": 13,
+          "y": 15
+        },
+        {
+          "y": 15,
+          "x": 14
+        },
+        {
+          "x": 15,
+          "y": 15
+        },
+        {
+          "y": 15,
+          "x": 16
+        },
+        {
+          "y": 15,
+          "x": 17
+        },
+        {
+          "x": 18,
+          "y": 15
+        },
+        {
+          "x": 18,
+          "y": 14
+        },
+        {
+          "y": 13,
+          "x": 18
+        },
+        {
+          "y": 13,
+          "x": 17
+        },
+        {
+          "x": 16,
+          "y": 13
+        },
+        {
+          "y": 13,
+          "x": 15
+        },
+        {
+          "y": 12,
+          "x": 15
+        },
+        {
+          "x": 15,
+          "y": 11
+        },
+        {
+          "x": 15,
+          "y": 10
+        },
+        {
+          "x": 15,
+          "y": 9
+        },
+        {
+          "x": 16,
+          "y": 9
+        },
+        {
+          "x": 16,
+          "y": 8
+        },
+        {
+          "y": 7,
+          "x": 16
+        },
+        {
+          "y": 6,
+          "x": 16
+        },
+        {
+          "y": 5,
+          "x": 16
+        },
+        {
+          "y": 4,
+          "x": 16
+        },
+        {
+          "y": 3,
+          "x": 16
+        },
+        {
+          "x": 17,
+          "y": 3
+        },
+        {
+          "x": 18,
+          "y": 3
+        },
+        {
+          "x": 19,
+          "y": 3
+        },
+        {
+          "y": 3,
+          "x": 20
+        },
+        {
+          "x": 21,
+          "y": 3
+        },
+        {
+          "y": 3,
+          "x": 22
+        },
+        {
+          "y": 4,
+          "x": 22
+        },
+        {
+          "x": 22,
+          "y": 5
+        },
+        {
+          "y": 6,
+          "x": 22
+        },
+        {
+          "y": 6,
+          "x": 21
+        },
+        {
+          "y": 6,
+          "x": 20
+        },
+        {
+          "y": 7,
+          "x": 20
+        },
+        {
+          "x": 20,
+          "y": 8
+        },
+        {
+          "x": 21,
+          "y": 8
+        },
+        {
+          "y": 8,
+          "x": 22
+        },
+        {
+          "x": 23,
+          "y": 8
+        },
+        {
+          "y": 9,
+          "x": 23
+        },
+        {
+          "y": 10,
+          "x": 23
+        },
+        {
+          "x": 23,
+          "y": 11
+        },
+        {
+          "x": 23,
+          "y": 12
+        },
+        {
+          "y": 13,
+          "x": 23
+        },
+        {
+          "y": 14,
+          "x": 23
+        },
+        {
+          "y": 14,
+          "x": 24
+        },
+        {
+          "y": 14,
+          "x": 25
+        }
+      ],
+      "lanes": [
+        [
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "y": 3,
+            "x": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 3
+          },
+          {
+            "y": 4,
+            "x": 5
+          },
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "y": 6,
+            "x": 5
+          },
+          {
+            "y": 7,
+            "x": 5
+          },
+          {
+            "y": 8,
+            "x": 5
+          },
+          {
+            "y": 8,
+            "x": 6
+          },
+          {
+            "y": 8,
+            "x": 7
+          },
+          {
+            "x": 7,
+            "y": 9
+          },
+          {
+            "y": 10,
+            "x": 7
+          },
+          {
+            "x": 8,
+            "y": 10
+          },
+          {
+            "y": 10,
+            "x": 9
+          },
+          {
+            "x": 9,
+            "y": 11
+          },
+          {
+            "y": 12,
+            "x": 9
+          },
+          {
+            "x": 9,
+            "y": 13
+          },
+          {
+            "y": 14,
+            "x": 9
+          },
+          {
+            "x": 10,
+            "y": 14
+          },
+          {
+            "x": 11,
+            "y": 14
+          },
+          {
+            "x": 12,
+            "y": 14
+          },
+          {
+            "y": 14,
+            "x": 13
+          },
+          {
+            "x": 13,
+            "y": 15
+          },
+          {
+            "y": 15,
+            "x": 14
+          },
+          {
+            "x": 15,
+            "y": 15
+          },
+          {
+            "y": 15,
+            "x": 16
+          },
+          {
+            "x": 17,
+            "y": 15
+          },
+          {
+            "y": 15,
+            "x": 18
+          },
+          {
+            "y": 14,
+            "x": 18
+          },
+          {
+            "x": 18,
+            "y": 13
+          },
+          {
+            "y": 13,
+            "x": 17
+          },
+          {
+            "x": 16,
+            "y": 13
+          },
+          {
+            "y": 13,
+            "x": 15
+          },
+          {
+            "y": 12,
+            "x": 15
+          },
+          {
+            "y": 11,
+            "x": 15
+          },
+          {
+            "x": 15,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 9
+          },
+          {
+            "y": 9,
+            "x": 16
+          },
+          {
+            "y": 8,
+            "x": 16
+          },
+          {
+            "x": 16,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 6
+          },
+          {
+            "y": 5,
+            "x": 16
+          },
+          {
+            "x": 16,
+            "y": 4
+          },
+          {
+            "y": 3,
+            "x": 16
+          },
+          {
+            "x": 17,
+            "y": 3
+          },
+          {
+            "x": 18,
+            "y": 3
+          },
+          {
+            "y": 3,
+            "x": 19
+          },
+          {
+            "y": 3,
+            "x": 20
+          },
+          {
+            "y": 3,
+            "x": 21
+          },
+          {
+            "x": 22,
+            "y": 3
+          },
+          {
+            "y": 4,
+            "x": 22
+          },
+          {
+            "x": 22,
+            "y": 5
+          },
+          {
+            "x": 22,
+            "y": 6
+          },
+          {
+            "x": 21,
+            "y": 6
+          },
+          {
+            "x": 20,
+            "y": 6
+          },
+          {
+            "y": 7,
+            "x": 20
+          },
+          {
+            "y": 8,
+            "x": 20
+          },
+          {
+            "x": 21,
+            "y": 8
+          },
+          {
+            "x": 22,
+            "y": 8
+          },
+          {
+            "x": 23,
+            "y": 8
+          },
+          {
+            "x": 23,
+            "y": 9
+          },
+          {
+            "y": 10,
+            "x": 23
+          },
+          {
+            "x": 23,
+            "y": 11
+          },
+          {
+            "x": 23,
+            "y": 12
+          },
+          {
+            "y": 13,
+            "x": 23
+          },
+          {
+            "y": 14,
+            "x": 23
+          },
+          {
+            "x": 24,
+            "y": 14
+          },
+          {
+            "y": 14,
+            "x": 25
+          }
+        ]
+      ],
+      "difficultyLabel": "Easy",
+      "id": "map-1796786014680",
+      "cols": 30,
+      "name": "New Map 4",
+      "theme": "grass"
+    }
+  ],
+  "gamemodes": [
+    {
+      "waves": [
+        {
+          "waveNumber": 1,
+          "clearReward": 94,
+          "spawns": [
+            {
+              "intervalMs": 1100,
+              "delayMs": 0,
+              "enemyId": "enemy-m6",
+              "spawnLane": "all",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "waveNumber": 2,
+          "clearReward": 120,
+          "spawns": [
+            {
+              "intervalMs": 1250,
+              "enemyId": "enemy-m6",
+              "count": 5,
+              "delayMs": 0
+            },
+            {
+              "count": 3,
+              "intervalMs": 760,
+              "enemyId": "enemy-m1",
+              "delayMs": 1500
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "count": 4,
+              "enemyId": "enemy-m6",
+              "delayMs": 200,
+              "intervalMs": 1800
+            },
+            {
+              "enemyId": "enemy-m1",
+              "delayMs": 200,
+              "intervalMs": 760,
+              "count": 3
+            },
+            {
+              "enemyId": "enemy-m7",
+              "delayMs": 800,
+              "intervalMs": 2700,
+              "count": 3
+            }
+          ],
+          "clearReward": 190,
+          "waveNumber": 3
+        },
+        {
+          "clearReward": 190,
+          "waveNumber": 4,
+          "spawns": [
+            {
+              "enemyId": "enemy-m6",
+              "count": 8,
+              "delayMs": 0,
+              "intervalMs": 1250
+            },
+            {
+              "intervalMs": 2700,
+              "enemyId": "enemy-m1",
+              "count": 3,
+              "delayMs": 0
+            },
+            {
+              "count": 1,
+              "intervalMs": 850,
+              "enemyId": "enemy-m8",
+              "delayMs": 3000
+            }
+          ]
+        },
+        {
+          "waveNumber": 5,
+          "clearReward": 190,
+          "waveType": "normal",
+          "spawns": [
+            {
+              "enemyId": "enemy-m7",
+              "delayMs": 0,
+              "intervalMs": 1050,
+              "count": 9
+            },
+            {
+              "intervalMs": 868,
+              "modifiers": [
+                "bloated"
+              ],
+              "count": 1,
+              "delayMs": 9000,
+              "enemyId": "enemy-m3"
+            },
+            {
+              "intervalMs": 868,
+              "count": 5,
+              "enemyId": "enemy-m3",
+              "delayMs": 2000
+            }
+          ]
+        },
+        {
+          "clearReward": 200,
+          "spawns": [
+            {
+              "intervalMs": 600,
+              "count": 4,
+              "enemyId": "enemy-m8",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 850,
+              "enemyId": "enemy-stealth",
+              "count": 12,
+              "delayMs": 1800
+            }
+          ],
+          "waveType": "normal",
+          "waveNumber": 6
+        },
+        {
+          "waveNumber": 7,
+          "clearReward": 200,
+          "spawns": [
+            {
+              "enemyId": "enemy-m1",
+              "delayMs": 0,
+              "intervalMs": 899,
+              "count": 6
+            },
+            {
+              "modifiers": [
+                "tiny"
+              ],
+              "count": 4,
+              "delayMs": 0,
+              "enemyId": "enemy-m1",
+              "intervalMs": 839
+            },
+            {
+              "intervalMs": 839,
+              "delayMs": 1100,
+              "enemyId": "enemy-m1",
+              "modifiers": [
+                "tiny"
+              ],
+              "count": 4
+            }
+          ]
+        },
+        {
+          "waveNumber": 8,
+          "spawns": [
+            {
+              "intervalMs": 1400,
+              "enemyId": "enemy-m2",
+              "delayMs": 1300,
+              "count": 4
+            },
+            {
+              "count": 8,
+              "enemyId": "enemy-m8",
+              "delayMs": 200,
+              "intervalMs": 825
+            }
+          ],
+          "clearReward": 200
+        },
+        {
+          "waveNumber": 9,
+          "spawns": [
+            {
+              "count": 3,
+              "intervalMs": 1700,
+              "enemyId": "enemy-m10",
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m3",
+              "delayMs": 3400,
+              "intervalMs": 810,
+              "count": 4
+            },
+            {
+              "intervalMs": 850,
+              "enemyId": "enemy-m7",
+              "delayMs": 1200,
+              "count": 7
+            }
+          ],
+          "clearReward": 200,
+          "waveType": "normal"
+        },
+        {
+          "spawns": [
+            {
+              "intervalMs": 856,
+              "enemyId": "enemy-m7",
+              "count": 7,
+              "delayMs": 1500
+            },
+            {
+              "intervalMs": 3700,
+              "enemyId": "enemy-m9",
+              "count": 3,
+              "delayMs": 300
+            },
+            {
+              "modifiers": [
+                "bloated"
+              ],
+              "count": 1,
+              "delayMs": 0,
+              "enemyId": "enemy-m9",
+              "intervalMs": 1250
+            },
+            {
+              "intervalMs": 850,
+              "enemyId": "enemy-m3",
+              "count": 5,
+              "delayMs": 1100
+            },
+            {
+              "enemyId": "enemy-m6",
+              "delayMs": 0,
+              "count": 7,
+              "intervalMs": 1850
+            },
+            {
+              "count": 2,
+              "intervalMs": 1700,
+              "enemyId": "enemy-m8",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 850,
+              "delayMs": 1200,
+              "enemyId": "enemy-m1",
+              "modifiers": [
+                "bloated"
+              ],
+              "count": 4
+            }
+          ],
+          "clearReward": 777,
+          "waveType": "special",
+          "waveNumber": 10
+        },
+        {
+          "waveType": "normal",
+          "spawns": [
+            {
+              "intervalMs": 650,
+              "enemyId": "enemy-m8",
+              "count": 14,
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m3",
+              "count": 12,
+              "delayMs": 0,
+              "intervalMs": 1200
+            },
+            {
+              "enemyId": "enemy-m7",
+              "delayMs": 500,
+              "intervalMs": 2400,
+              "count": 5
+            }
+          ],
+          "waveNumber": 11,
+          "clearReward": 500
+        },
+        {
+          "spawns": [
+            {
+              "intervalMs": 2050,
+              "enemyId": "enemy-m9",
+              "count": 7,
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m6",
+              "delayMs": 0,
+              "intervalMs": 450,
+              "count": 10
+            },
+            {
+              "intervalMs": 850,
+              "enemyId": "enemy-stealth",
+              "delayMs": 0,
+              "count": 8
+            }
+          ],
+          "waveType": "normal",
+          "clearReward": 400,
+          "waveNumber": 12
+        },
+        {
+          "spawns": [
+            {
+              "enemyId": "enemy-m10",
+              "delayMs": 0,
+              "intervalMs": 1800,
+              "count": 5
+            },
+            {
+              "intervalMs": 600,
+              "enemyId": "enemy-m7",
+              "delayMs": 0,
+              "count": 11
+            },
+            {
+              "intervalMs": 1250,
+              "enemyId": "enemy-m6",
+              "delayMs": 0,
+              "count": 8
+            },
+            {
+              "enemyId": "enemy-m8",
+              "delayMs": 0,
+              "intervalMs": 850,
+              "count": 3
+            },
+            {
+              "enemyId": "enemy-stealth",
+              "delayMs": 0,
+              "intervalMs": 850,
+              "count": 3
+            }
+          ],
+          "clearReward": 400,
+          "waveType": "normal",
+          "waveNumber": 13
+        },
+        {
+          "waveType": "normal",
+          "waveNumber": 14,
+          "clearReward": 400,
+          "spawns": [
+            {
+              "count": 8,
+              "intervalMs": 1600,
+              "enemyId": "enemy-m10",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 4200,
+              "enemyId": "enemy-m9",
+              "count": 3,
+              "delayMs": 0
+            },
+            {
+              "count": 2,
+              "enemyId": "enemy-m2",
+              "delayMs": 7800,
+              "intervalMs": 2250
+            },
+            {
+              "enemyId": "enemy-m7",
+              "delayMs": 0,
+              "intervalMs": 1300,
+              "count": 8
+            },
+            {
+              "enemyId": "enemy-stealth",
+              "delayMs": 0,
+              "intervalMs": 850,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "minibossEnemyId": "enemy-skull-summoner",
+          "clearReward": 1000,
+          "waveType": "miniboss",
+          "spawns": [
+            {
+              "intervalMs": 850,
+              "enemyId": "enemy-m7",
+              "count": 11,
+              "delayMs": 0
+            },
+            {
+              "count": 11,
+              "modifiers": [
+                "bloated"
+              ],
+              "intervalMs": 850,
+              "delayMs": 0,
+              "enemyId": "enemy-m7"
+            },
+            {
+              "enemyId": "enemy-m3",
+              "count": 6,
+              "delayMs": 0,
+              "intervalMs": 450
+            },
+            {
+              "intervalMs": 450,
+              "count": 12,
+              "delayMs": 0,
+              "enemyId": "enemy-m3",
+              "modifiers": [
+                "tiny"
+              ]
+            },
+            {
+              "modifiers": [
+                "tiny",
+                "bloated"
+              ],
+              "delayMs": 0,
+              "enemyId": "enemy-m3",
+              "count": 3,
+              "intervalMs": 450
+            },
+            {
+              "modifiers": [
+                "tiny"
+              ],
+              "intervalMs": 6250,
+              "delayMs": 1400,
+              "enemyId": "enemy-m9",
+              "count": 2
+            },
+            {
+              "intervalMs": 850,
+              "enemyId": "enemy-rusher",
+              "delayMs": 0,
+              "count": 2
+            },
+            {
+              "count": 5,
+              "enemyId": "enemy-stealth",
+              "delayMs": 0,
+              "intervalMs": 850
+            }
+          ],
+          "waveNumber": 15
+        },
+        {
+          "clearReward": 304,
+          "waveType": "normal",
+          "waveNumber": 16,
+          "spawns": [
+            {
+              "modifiers": [
+                "bloated"
+              ],
+              "intervalMs": 850,
+              "delayMs": 0,
+              "enemyId": "enemy-skeleton",
+              "count": 5
+            },
+            {
+              "modifiers": [
+                "tiny"
+              ],
+              "count": 5,
+              "delayMs": 0,
+              "enemyId": "enemy-skeleton",
+              "intervalMs": 850
+            },
+            {
+              "count": 5,
+              "intervalMs": 850,
+              "enemyId": "enemy-skeleton",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 710,
+              "enemyId": "enemy-m2",
+              "delayMs": 6500,
+              "count": 3
+            },
+            {
+              "enemyId": "enemy-m7",
+              "count": 11,
+              "delayMs": 2600,
+              "intervalMs": 600
+            },
+            {
+              "delayMs": 6400,
+              "enemyId": "enemy-m3",
+              "intervalMs": 400,
+              "modifiers": [
+                "tiny"
+              ],
+              "count": 5
+            }
+          ]
+        },
+        {
+          "waveNumber": 17,
+          "clearReward": 1000,
+          "waveType": "special",
+          "spawns": [
+            {
+              "intervalMs": 755,
+              "count": 2,
+              "enemyId": "enemy-m2",
+              "delayMs": 8600
+            },
+            {
+              "count": 6,
+              "enemyId": "enemy-m10",
+              "delayMs": 2000,
+              "intervalMs": 2200
+            },
+            {
+              "delayMs": 2000,
+              "enemyId": "enemy-m10",
+              "modifiers": [
+                "tiny"
+              ],
+              "count": 3,
+              "intervalMs": 2200
+            },
+            {
+              "enemyId": "enemy-m9",
+              "count": 2,
+              "delayMs": 3400,
+              "intervalMs": 1450
+            },
+            {
+              "intervalMs": 800,
+              "enemyId": "enemy-m7",
+              "delayMs": 0,
+              "count": 11
+            },
+            {
+              "count": 24,
+              "enemyId": "enemy-m6",
+              "delayMs": 0,
+              "intervalMs": 400
+            }
+          ]
+        },
+        {
+          "waveNumber": 18,
+          "waveType": "normal",
+          "clearReward": 332,
+          "spawns": [
+            {
+              "intervalMs": 350,
+              "enemyId": "enemy-m8",
+              "delayMs": 0,
+              "count": 28
+            },
+            {
+              "count": 28,
+              "delayMs": 0,
+              "enemyId": "enemy-m8",
+              "modifiers": [
+                "tiny"
+              ],
+              "intervalMs": 350
+            },
+            {
+              "count": 5,
+              "intervalMs": 850,
+              "enemyId": "enemy-stealth",
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-skull-summoner",
+              "delayMs": 1000,
+              "intervalMs": 4100,
+              "count": 3
+            },
+            {
+              "modifiers": [
+                "bloated",
+                "hidden"
+              ],
+              "intervalMs": 200,
+              "delayMs": 1000,
+              "enemyId": "enemy-skeleton",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "count": 10,
+              "modifiers": [
+                "hidden"
+              ],
+              "intervalMs": 726,
+              "delayMs": 700,
+              "enemyId": "enemy-m3"
+            },
+            {
+              "modifiers": [
+                "hidden",
+                "tiny"
+              ],
+              "delayMs": 700,
+              "enemyId": "enemy-m3",
+              "count": 7,
+              "intervalMs": 666
+            },
+            {
+              "delayMs": 700,
+              "enemyId": "enemy-m9",
+              "modifiers": [
+                "hidden"
+              ],
+              "intervalMs": 1450,
+              "count": 5
+            },
+            {
+              "intervalMs": 2550,
+              "enemyId": "enemy-skull-summoner",
+              "delayMs": 2800,
+              "count": 5
+            },
+            {
+              "intervalMs": 850,
+              "count": 3,
+              "enemyId": "enemy-rusher",
+              "delayMs": 0
+            },
+            {
+              "count": 5,
+              "intervalMs": 2200,
+              "enemyId": "enemy-m10",
+              "delayMs": 0
+            }
+          ],
+          "waveNumber": 19,
+          "clearReward": 346,
+          "waveType": "normal"
+        },
+        {
+          "waveType": "special",
+          "waveNumber": 20,
+          "spawns": [
+            {
+              "intervalMs": 800,
+              "count": 12,
+              "enemyId": "enemy-m2",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 1100,
+              "modifiers": [
+                "bloated"
+              ],
+              "count": 12,
+              "delayMs": 0,
+              "enemyId": "enemy-m2"
+            },
+            {
+              "delayMs": 0,
+              "enemyId": "enemy-m2",
+              "intervalMs": 700,
+              "count": 12,
+              "modifiers": [
+                "tiny"
+              ]
+            },
+            {
+              "count": 12,
+              "modifiers": [
+                "hidden",
+                "tiny",
+                "rush"
+              ],
+              "delayMs": 0,
+              "enemyId": "enemy-m2",
+              "intervalMs": 1200
+            }
+          ],
+          "clearReward": 1000
+        },
+        {
+          "clearReward": 374,
+          "waveNumber": 21,
+          "spawns": [
+            {
+              "modifiers": [
+                "bloated",
+                "blessed"
+              ],
+              "intervalMs": 1050,
+              "count": 11,
+              "delayMs": 0,
+              "enemyId": "enemy-m10"
+            },
+            {
+              "delayMs": 0,
+              "enemyId": "enemy-m10",
+              "intervalMs": 1050,
+              "modifiers": [
+                "tiny"
+              ],
+              "count": 7
+            },
+            {
+              "delayMs": 0,
+              "enemyId": "enemy-m9",
+              "intervalMs": 1450,
+              "modifiers": [
+                "tiny"
+              ],
+              "count": 6
+            },
+            {
+              "enemyId": "enemy-m7",
+              "delayMs": 0,
+              "intervalMs": 2100,
+              "count": 6
+            },
+            {
+              "intervalMs": 850,
+              "enemyId": "enemy-m8",
+              "count": 10,
+              "delayMs": 0
+            }
+          ]
+        },
+        {
+          "waveType": "special",
+          "waveNumber": 22,
+          "clearReward": 999,
+          "spawns": [
+            {
+              "count": 5,
+              "delayMs": 0,
+              "enemyId": "enemy-m10",
+              "modifiers": [
+                "rush"
+              ],
+              "intervalMs": 600
+            },
+            {
+              "count": 5,
+              "intervalMs": 1050,
+              "modifiers": [
+                "bloated",
+                "blessed"
+              ],
+              "delayMs": 2300,
+              "enemyId": "enemy-m10"
+            },
+            {
+              "modifiers": [
+                "blessed"
+              ],
+              "delayMs": 0,
+              "enemyId": "enemy-skull-summoner",
+              "count": 2,
+              "intervalMs": 2150
+            },
+            {
+              "intervalMs": 4350,
+              "delayMs": 600,
+              "enemyId": "enemy-skull-summoner",
+              "modifiers": [
+                "bloated"
+              ],
+              "count": 2
+            },
+            {
+              "modifiers": [
+                "tiny",
+                "hidden",
+                "rush"
+              ],
+              "intervalMs": 600,
+              "count": 5,
+              "delayMs": 2500,
+              "enemyId": "enemy-mini-wasp"
+            },
+            {
+              "modifiers": [
+                "rush"
+              ],
+              "count": 3,
+              "delayMs": 0,
+              "enemyId": "enemy-rusher",
+              "intervalMs": 850
+            },
+            {
+              "modifiers": [
+                "blessed"
+              ],
+              "count": 2,
+              "delayMs": 9100,
+              "enemyId": "enemy-m4",
+              "intervalMs": 850
+            },
+            {
+              "delayMs": 0,
+              "enemyId": "enemy-m6",
+              "modifiers": [
+                "tiny",
+                "hidden",
+                "rush",
+                "bloated"
+              ],
+              "intervalMs": 550,
+              "count": 20
+            },
+            {
+              "delayMs": 700,
+              "enemyId": "enemy-m2",
+              "modifiers": [
+                "tiny",
+                "hidden",
+                "rush"
+              ],
+              "intervalMs": 850,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "waveNumber": 23,
+          "clearReward": 999,
+          "spawns": [
+            {
+              "delayMs": 0,
+              "enemyId": "enemy-m8",
+              "intervalMs": 669,
+              "modifiers": [
+                "rush"
+              ],
+              "count": 11
+            },
+            {
+              "count": 8,
+              "modifiers": [
+                "rush"
+              ],
+              "intervalMs": 1650,
+              "delayMs": 0,
+              "enemyId": "enemy-m4"
+            },
+            {
+              "count": 5,
+              "intervalMs": 850,
+              "modifiers": [
+                "rush"
+              ],
+              "delayMs": 0,
+              "enemyId": "enemy-m10"
+            },
+            {
+              "count": 20,
+              "intervalMs": 600,
+              "modifiers": [
+                "bloated"
+              ],
+              "delayMs": 0,
+              "enemyId": "enemy-m7"
+            }
+          ],
+          "waveType": "special"
+        },
+        {
+          "clearReward": 416,
+          "waveType": "special",
+          "waveNumber": 24,
+          "spawns": [
+            {
+              "modifiers": [
+                "bloated",
+                "blessed",
+                "rush",
+                "armored"
+              ],
+              "delayMs": 0,
+              "enemyId": "enemy-m10",
+              "count": 5,
+              "intervalMs": 1450
+            },
+            {
+              "intervalMs": 850,
+              "count": 1,
+              "delayMs": 5900,
+              "enemyId": "enemy-m4",
+              "modifiers": [
+                "armored",
+                "bloated",
+                "rush",
+                "blessed"
+              ]
+            },
+            {
+              "intervalMs": 1050,
+              "count": 10,
+              "enemyId": "enemy-m2",
+              "delayMs": 0
+            },
+            {
+              "modifiers": [
+                "tiny"
+              ],
+              "delayMs": 0,
+              "enemyId": "enemy-m2",
+              "count": 10,
+              "intervalMs": 550
+            },
+            {
+              "count": 17,
+              "intervalMs": 600,
+              "enemyId": "enemy-m3",
+              "delayMs": 0
+            },
+            {
+              "delayMs": 0,
+              "enemyId": "enemy-m3",
+              "modifiers": [
+                "tiny"
+              ],
+              "intervalMs": 600,
+              "count": 17
+            },
+            {
+              "intervalMs": 2850,
+              "enemyId": "enemy-m5",
+              "count": 2,
+              "delayMs": 9600
+            }
+          ]
+        },
+        {
+          "bossEnemyId": "enemy-skull-brute",
+          "clearReward": 8000,
+          "waveNumber": 25,
+          "spawns": [
+            {
+              "delayMs": 0,
+              "enemyId": "enemy-m9",
+              "modifiers": [
+                "tiny",
+                "hidden",
+                "rush"
+              ],
+              "intervalMs": 500,
+              "count": 12
+            },
+            {
+              "intervalMs": 3000,
+              "enemyId": "enemy-skull-summoner",
+              "count": 5,
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 850,
+              "enemyId": "enemy-skeleton",
+              "delayMs": 1200,
+              "count": 15
+            },
+            {
+              "modifiers": [
+                "bloated"
+              ],
+              "count": 15,
+              "intervalMs": 850,
+              "delayMs": 1200,
+              "enemyId": "enemy-skeleton"
+            },
+            {
+              "count": 15,
+              "delayMs": 1200,
+              "enemyId": "enemy-skeleton",
+              "intervalMs": 600,
+              "modifiers": [
+                "tiny"
+              ]
+            },
+            {
+              "intervalMs": 250,
+              "delayMs": 0,
+              "enemyId": "enemy-stealth",
+              "modifiers": [
+                "rush"
+              ],
+              "count": 6
+            },
+            {
+              "count": 5,
+              "intervalMs": 1150,
+              "enemyId": "enemy-rusher",
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-stealth",
+              "delayMs": 0,
+              "intervalMs": 850,
+              "count": 17
+            },
+            {
+              "intervalMs": 850,
+              "enemyId": "enemy-m4",
+              "delayMs": 12000,
+              "count": 5
+            },
+            {
+              "intervalMs": 850,
+              "enemyId": "enemy-m2",
+              "delayMs": 1300,
+              "count": 5
+            },
+            {
+              "count": 5,
+              "enemyId": "enemy-m3",
+              "delayMs": 4400,
+              "intervalMs": 850
+            },
+            {
+              "modifiers": [
+                "tiny"
+              ],
+              "intervalMs": 4350,
+              "delayMs": 19100,
+              "enemyId": "enemy-m5",
+              "count": 2
+            },
+            {
+              "intervalMs": 750,
+              "count": 19,
+              "modifiers": [
+                "tiny"
+              ],
+              "delayMs": 16700,
+              "enemyId": "enemy-m7"
+            },
+            {
+              "count": 45,
+              "intervalMs": 700,
+              "modifiers": [
+                "tiny"
+              ],
+              "delayMs": 0,
+              "enemyId": "enemy-m6"
+            }
+          ]
+        }
+      ],
+      "startingCash": 450,
+      "baseHp": 100,
+      "id": "mode-easy",
+      "name": "Easy",
+      "description": "25 waves of Monsters 1–10 with Acid Demon Miniboss (W15) and Winged Cyclops Boss (W25)."
+    },
+    {
+      "waves": [
+        {
+          "clearReward": 99,
+          "spawns": [
+            {
+              "intervalMs": 993,
+              "count": 7,
+              "enemyId": "enemy-m6",
+              "delayMs": 0
+            }
+          ],
+          "waveNumber": 1
+        },
+        {
+          "spawns": [
+            {
+              "enemyId": "enemy-m6",
+              "delayMs": 0,
+              "count": 8,
+              "intervalMs": 986
+            },
+            {
+              "count": 3,
+              "intervalMs": 760,
+              "enemyId": "enemy-m1",
+              "delayMs": 2200
+            }
+          ],
+          "waveNumber": 2,
+          "clearReward": 113
+        },
+        {
+          "clearReward": 128,
+          "spawns": [
+            {
+              "intervalMs": 978,
+              "enemyId": "enemy-m6",
+              "count": 8,
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m1",
+              "delayMs": 2200,
+              "count": 5,
+              "intervalMs": 760
+            },
+            {
+              "intervalMs": 950,
+              "count": 3,
+              "enemyId": "enemy-m7",
+              "delayMs": 3200
+            }
+          ],
+          "waveNumber": 3
+        },
+        {
+          "waveNumber": 4,
+          "clearReward": 143,
+          "spawns": [
+            {
+              "intervalMs": 971,
+              "enemyId": "enemy-m6",
+              "delayMs": 0,
+              "count": 6
+            },
+            {
+              "intervalMs": 911,
+              "enemyId": "enemy-m8",
+              "delayMs": 2000,
+              "count": 4
+            }
+          ]
+        },
+        {
+          "waveNumber": 5,
+          "spawns": [
+            {
+              "intervalMs": 964,
+              "enemyId": "enemy-m7",
+              "count": 6,
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m3",
+              "count": 4,
+              "delayMs": 2000,
+              "intervalMs": 904
+            }
+          ],
+          "clearReward": 158
+        },
+        {
+          "waveNumber": 6,
+          "clearReward": 172,
+          "spawns": [
+            {
+              "count": 6,
+              "enemyId": "enemy-m8",
+              "delayMs": 0,
+              "intervalMs": 957
+            },
+            {
+              "intervalMs": 897,
+              "enemyId": "enemy-m2",
+              "count": 4,
+              "delayMs": 2000
+            }
+          ]
+        },
+        {
+          "waveNumber": 7,
+          "clearReward": 187,
+          "spawns": [
+            {
+              "enemyId": "enemy-m1",
+              "delayMs": 0,
+              "count": 7,
+              "intervalMs": 950
+            },
+            {
+              "intervalMs": 890,
+              "enemyId": "enemy-m1",
+              "count": 5,
+              "delayMs": 2000
+            }
+          ]
+        },
+        {
+          "clearReward": 202,
+          "waveNumber": 8,
+          "spawns": [
+            {
+              "intervalMs": 942,
+              "enemyId": "enemy-m6",
+              "delayMs": 0,
+              "count": 7
+            },
+            {
+              "intervalMs": 882,
+              "count": 5,
+              "enemyId": "enemy-m8",
+              "delayMs": 2000
+            }
+          ]
+        },
+        {
+          "waveNumber": 9,
+          "spawns": [
+            {
+              "enemyId": "enemy-m7",
+              "count": 7,
+              "delayMs": 0,
+              "intervalMs": 935
+            },
+            {
+              "enemyId": "enemy-m3",
+              "count": 5,
+              "delayMs": 2000,
+              "intervalMs": 875
+            }
+          ],
+          "clearReward": 216
+        },
+        {
+          "clearReward": 231,
+          "spawns": [
+            {
+              "count": 8,
+              "intervalMs": 928,
+              "enemyId": "enemy-m8",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 868,
+              "enemyId": "enemy-m2",
+              "delayMs": 2000,
+              "count": 5
+            }
+          ],
+          "waveNumber": 10
+        },
+        {
+          "waveNumber": 11,
+          "clearReward": 246,
+          "spawns": [
+            {
+              "enemyId": "enemy-m1",
+              "delayMs": 0,
+              "count": 9,
+              "intervalMs": 921
+            },
+            {
+              "intervalMs": 861,
+              "count": 6,
+              "enemyId": "enemy-m1",
+              "delayMs": 2000
+            }
+          ]
+        },
+        {
+          "waveNumber": 12,
+          "clearReward": 260,
+          "spawns": [
+            {
+              "count": 9,
+              "enemyId": "enemy-m6",
+              "delayMs": 0,
+              "intervalMs": 914
+            },
+            {
+              "enemyId": "enemy-m8",
+              "count": 6,
+              "delayMs": 2000,
+              "intervalMs": 854
+            }
+          ]
+        },
+        {
+          "waveNumber": 13,
+          "clearReward": 275,
+          "spawns": [
+            {
+              "intervalMs": 906,
+              "enemyId": "enemy-m7",
+              "count": 9,
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m3",
+              "count": 6,
+              "delayMs": 2000,
+              "intervalMs": 846
+            }
+          ]
+        },
+        {
+          "waveNumber": 14,
+          "spawns": [
+            {
+              "enemyId": "enemy-m8",
+              "delayMs": 0,
+              "intervalMs": 899,
+              "count": 10
+            },
+            {
+              "enemyId": "enemy-m2",
+              "delayMs": 2000,
+              "intervalMs": 839,
+              "count": 7
+            }
+          ],
+          "clearReward": 290
+        },
+        {
+          "clearReward": 305,
+          "spawns": [
+            {
+              "intervalMs": 892,
+              "enemyId": "enemy-m7",
+              "count": 10,
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m1",
+              "delayMs": 2000,
+              "intervalMs": 832,
+              "count": 7
+            }
+          ],
+          "waveNumber": 15
+        },
+        {
+          "waveNumber": 16,
+          "spawns": [
+            {
+              "intervalMs": 885,
+              "count": 11,
+              "enemyId": "enemy-m8",
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m8",
+              "delayMs": 2000,
+              "intervalMs": 825,
+              "count": 7
+            }
+          ],
+          "clearReward": 319
+        },
+        {
+          "waveNumber": 17,
+          "spawns": [
+            {
+              "count": 11,
+              "intervalMs": 878,
+              "enemyId": "enemy-m9",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 818,
+              "enemyId": "enemy-m3",
+              "count": 7,
+              "delayMs": 2000
+            }
+          ],
+          "clearReward": 334
+        },
+        {
+          "spawns": [
+            {
+              "count": 11,
+              "enemyId": "enemy-m2",
+              "delayMs": 0,
+              "intervalMs": 870
+            },
+            {
+              "intervalMs": 810,
+              "enemyId": "enemy-m2",
+              "count": 8,
+              "delayMs": 2000
+            }
+          ],
+          "waveNumber": 18,
+          "clearReward": 349
+        },
+        {
+          "spawns": [
+            {
+              "enemyId": "enemy-m10",
+              "delayMs": 0,
+              "intervalMs": 863,
+              "count": 12
+            },
+            {
+              "intervalMs": 803,
+              "count": 8,
+              "enemyId": "enemy-m1",
+              "delayMs": 2000
+            }
+          ],
+          "waveNumber": 19,
+          "clearReward": 363
+        },
+        {
+          "spawns": [
+            {
+              "enemyId": "enemy-m7",
+              "count": 12,
+              "delayMs": 0,
+              "intervalMs": 856
+            },
+            {
+              "intervalMs": 796,
+              "count": 8,
+              "enemyId": "enemy-m2",
+              "delayMs": 2000
+            }
+          ],
+          "bossEnemyId": "enemy-m4",
+          "clearReward": 525,
+          "waveNumber": 20
+        },
+        {
+          "spawns": [
+            {
+              "intervalMs": 849,
+              "enemyId": "enemy-m8",
+              "count": 12,
+              "delayMs": 0
+            },
+            {
+              "count": 8,
+              "intervalMs": 789,
+              "enemyId": "enemy-m10",
+              "delayMs": 2000
+            }
+          ],
+          "waveNumber": 21,
+          "clearReward": 393
+        },
+        {
+          "clearReward": 407,
+          "spawns": [
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 0,
+              "intervalMs": 842,
+              "count": 13
+            },
+            {
+              "intervalMs": 782,
+              "enemyId": "enemy-m9",
+              "count": 9,
+              "delayMs": 2000
+            }
+          ],
+          "waveNumber": 22
+        },
+        {
+          "clearReward": 422,
+          "spawns": [
+            {
+              "count": 13,
+              "enemyId": "enemy-m2",
+              "delayMs": 0,
+              "intervalMs": 834
+            },
+            {
+              "intervalMs": 774,
+              "count": 9,
+              "enemyId": "enemy-m3",
+              "delayMs": 2000
+            }
+          ],
+          "waveNumber": 23
+        },
+        {
+          "waveNumber": 24,
+          "spawns": [
+            {
+              "intervalMs": 827,
+              "count": 14,
+              "enemyId": "enemy-m10",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 767,
+              "enemyId": "enemy-m2",
+              "count": 9,
+              "delayMs": 2000
+            }
+          ],
+          "clearReward": 437
+        },
+        {
+          "waveNumber": 25,
+          "clearReward": 452,
+          "spawns": [
+            {
+              "count": 14,
+              "enemyId": "enemy-m7",
+              "delayMs": 0,
+              "intervalMs": 820
+            },
+            {
+              "enemyId": "enemy-m10",
+              "count": 10,
+              "delayMs": 2000,
+              "intervalMs": 760
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "intervalMs": 813,
+              "enemyId": "enemy-m8",
+              "delayMs": 0,
+              "count": 14
+            },
+            {
+              "enemyId": "enemy-m9",
+              "count": 10,
+              "delayMs": 2000,
+              "intervalMs": 753
+            }
+          ],
+          "waveNumber": 26,
+          "clearReward": 466
+        },
+        {
+          "spawns": [
+            {
+              "count": 15,
+              "enemyId": "enemy-m9",
+              "delayMs": 0,
+              "intervalMs": 806
+            },
+            {
+              "enemyId": "enemy-m3",
+              "count": 10,
+              "delayMs": 2000,
+              "intervalMs": 746
+            }
+          ],
+          "clearReward": 481,
+          "waveNumber": 27
+        },
+        {
+          "waveNumber": 28,
+          "spawns": [
+            {
+              "intervalMs": 798,
+              "enemyId": "enemy-m2",
+              "count": 16,
+              "delayMs": 0
+            },
+            {
+              "count": 11,
+              "intervalMs": 738,
+              "enemyId": "enemy-m2",
+              "delayMs": 2000
+            },
+            {
+              "intervalMs": 1450,
+              "count": 4,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400
+            }
+          ],
+          "clearReward": 496
+        },
+        {
+          "spawns": [
+            {
+              "intervalMs": 791,
+              "enemyId": "enemy-m10",
+              "count": 16,
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m10",
+              "delayMs": 2000,
+              "intervalMs": 731,
+              "count": 11
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400,
+              "count": 4
+            }
+          ],
+          "waveNumber": 29,
+          "clearReward": 510
+        },
+        {
+          "waveNumber": 30,
+          "spawns": [
+            {
+              "count": 16,
+              "enemyId": "enemy-m7",
+              "delayMs": 0,
+              "intervalMs": 784
+            },
+            {
+              "enemyId": "enemy-m9",
+              "count": 11,
+              "delayMs": 2000,
+              "intervalMs": 724
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400,
+              "count": 4
+            }
+          ],
+          "clearReward": 525
+        },
+        {
+          "waveNumber": 31,
+          "spawns": [
+            {
+              "intervalMs": 777,
+              "count": 17,
+              "enemyId": "enemy-m8",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 717,
+              "enemyId": "enemy-m3",
+              "count": 11,
+              "delayMs": 2000
+            },
+            {
+              "count": 4,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400,
+              "intervalMs": 1450
+            }
+          ],
+          "clearReward": 540
+        },
+        {
+          "clearReward": 554,
+          "spawns": [
+            {
+              "count": 17,
+              "intervalMs": 770,
+              "enemyId": "enemy-m9",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 710,
+              "enemyId": "enemy-m2",
+              "count": 11,
+              "delayMs": 2000
+            },
+            {
+              "count": 4,
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400
+            }
+          ],
+          "waveNumber": 32
+        },
+        {
+          "clearReward": 569,
+          "spawns": [
+            {
+              "enemyId": "enemy-m8",
+              "delayMs": 0,
+              "intervalMs": 762,
+              "count": 17
+            },
+            {
+              "intervalMs": 702,
+              "enemyId": "enemy-m10",
+              "delayMs": 2000,
+              "count": 12
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m9",
+              "count": 4,
+              "delayMs": 3400
+            }
+          ],
+          "waveNumber": 33
+        },
+        {
+          "clearReward": 584,
+          "spawns": [
+            {
+              "intervalMs": 755,
+              "count": 18,
+              "enemyId": "enemy-m3",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 695,
+              "enemyId": "enemy-m9",
+              "count": 12,
+              "delayMs": 2000
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400,
+              "count": 4
+            }
+          ],
+          "waveNumber": 34
+        },
+        {
+          "spawns": [
+            {
+              "count": 18,
+              "intervalMs": 748,
+              "enemyId": "enemy-m9",
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m3",
+              "delayMs": 2000,
+              "intervalMs": 688,
+              "count": 12
+            },
+            {
+              "count": 4,
+              "intervalMs": 1450,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400
+            }
+          ],
+          "bossEnemyId": "enemy-m4",
+          "clearReward": 746,
+          "waveNumber": 35
+        },
+        {
+          "waveNumber": 36,
+          "clearReward": 613,
+          "spawns": [
+            {
+              "enemyId": "enemy-m10",
+              "delayMs": 0,
+              "intervalMs": 741,
+              "count": 19
+            },
+            {
+              "intervalMs": 681,
+              "enemyId": "enemy-m2",
+              "count": 13,
+              "delayMs": 2000
+            },
+            {
+              "enemyId": "enemy-m10",
+              "delayMs": 3400,
+              "intervalMs": 1450,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "waveNumber": 37,
+          "spawns": [
+            {
+              "intervalMs": 734,
+              "count": 19,
+              "enemyId": "enemy-m2",
+              "delayMs": 0
+            },
+            {
+              "count": 13,
+              "intervalMs": 674,
+              "enemyId": "enemy-m10",
+              "delayMs": 2000
+            },
+            {
+              "intervalMs": 1450,
+              "count": 5,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400
+            }
+          ],
+          "clearReward": 628
+        },
+        {
+          "waveNumber": 38,
+          "clearReward": 643,
+          "spawns": [
+            {
+              "count": 19,
+              "intervalMs": 726,
+              "enemyId": "enemy-m8",
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 2000,
+              "intervalMs": 666,
+              "count": 13
+            },
+            {
+              "intervalMs": 1450,
+              "count": 5,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400
+            }
+          ]
+        },
+        {
+          "waveNumber": 39,
+          "clearReward": 657,
+          "spawns": [
+            {
+              "count": 20,
+              "intervalMs": 719,
+              "enemyId": "enemy-m3",
+              "delayMs": 0
+            },
+            {
+              "count": 13,
+              "intervalMs": 659,
+              "enemyId": "enemy-m3",
+              "delayMs": 2000
+            },
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 3400,
+              "intervalMs": 1450,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "waveNumber": 40,
+          "clearReward": 672,
+          "spawns": [
+            {
+              "intervalMs": 712,
+              "enemyId": "enemy-m9",
+              "delayMs": 0,
+              "count": 20
+            },
+            {
+              "intervalMs": 652,
+              "enemyId": "enemy-m2",
+              "count": 13,
+              "delayMs": 2000
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "waveNumber": 41,
+          "spawns": [
+            {
+              "count": 20,
+              "intervalMs": 705,
+              "enemyId": "enemy-m10",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 645,
+              "enemyId": "enemy-m10",
+              "delayMs": 2000,
+              "count": 14
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400,
+              "count": 5
+            }
+          ],
+          "clearReward": 687
+        },
+        {
+          "waveNumber": 42,
+          "spawns": [
+            {
+              "count": 21,
+              "enemyId": "enemy-m2",
+              "delayMs": 0,
+              "intervalMs": 698
+            },
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 2000,
+              "count": 14,
+              "intervalMs": 638
+            },
+            {
+              "count": 5,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400,
+              "intervalMs": 1450
+            }
+          ],
+          "clearReward": 701
+        },
+        {
+          "waveNumber": 43,
+          "spawns": [
+            {
+              "count": 21,
+              "intervalMs": 690,
+              "enemyId": "enemy-m8",
+              "delayMs": 0
+            },
+            {
+              "count": 14,
+              "intervalMs": 630,
+              "enemyId": "enemy-m3",
+              "delayMs": 2000
+            },
+            {
+              "enemyId": "enemy-m9",
+              "count": 5,
+              "delayMs": 3400,
+              "intervalMs": 1450
+            }
+          ],
+          "clearReward": 716
+        },
+        {
+          "clearReward": 731,
+          "spawns": [
+            {
+              "intervalMs": 683,
+              "enemyId": "enemy-m3",
+              "delayMs": 0,
+              "count": 22
+            },
+            {
+              "intervalMs": 623,
+              "count": 15,
+              "enemyId": "enemy-m2",
+              "delayMs": 2000
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400,
+              "count": 5
+            }
+          ],
+          "waveNumber": 44
+        },
+        {
+          "clearReward": 746,
+          "waveNumber": 45,
+          "spawns": [
+            {
+              "intervalMs": 676,
+              "enemyId": "enemy-m9",
+              "count": 22,
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m10",
+              "delayMs": 2000,
+              "intervalMs": 616,
+              "count": 15
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m9",
+              "count": 5,
+              "delayMs": 3400
+            }
+          ]
+        },
+        {
+          "waveNumber": 46,
+          "clearReward": 760,
+          "spawns": [
+            {
+              "enemyId": "enemy-m10",
+              "delayMs": 0,
+              "intervalMs": 669,
+              "count": 22
+            },
+            {
+              "intervalMs": 609,
+              "count": 15,
+              "enemyId": "enemy-m9",
+              "delayMs": 2000
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "count": 5,
+              "delayMs": 3400
+            }
+          ]
+        },
+        {
+          "waveNumber": 47,
+          "clearReward": 775,
+          "spawns": [
+            {
+              "intervalMs": 662,
+              "enemyId": "enemy-m2",
+              "delayMs": 0,
+              "count": 23
+            },
+            {
+              "enemyId": "enemy-m3",
+              "delayMs": 2000,
+              "intervalMs": 602,
+              "count": 16
+            },
+            {
+              "count": 5,
+              "intervalMs": 1450,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400
+            }
+          ]
+        },
+        {
+          "waveNumber": 48,
+          "clearReward": 790,
+          "spawns": [
+            {
+              "intervalMs": 654,
+              "enemyId": "enemy-m8",
+              "delayMs": 0,
+              "count": 24
+            },
+            {
+              "intervalMs": 594,
+              "count": 16,
+              "enemyId": "enemy-m2",
+              "delayMs": 2000
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "waveNumber": 49,
+          "clearReward": 804,
+          "spawns": [
+            {
+              "enemyId": "enemy-m3",
+              "count": 24,
+              "delayMs": 0,
+              "intervalMs": 647
+            },
+            {
+              "enemyId": "enemy-m10",
+              "delayMs": 2000,
+              "intervalMs": 587,
+              "count": 16
+            },
+            {
+              "count": 5,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400,
+              "intervalMs": 1450
+            }
+          ]
+        },
+        {
+          "waveNumber": 50,
+          "bossEnemyId": "enemy-m5",
+          "clearReward": 1134,
+          "spawns": [
+            {
+              "count": 24,
+              "enemyId": "enemy-m9",
+              "delayMs": 0,
+              "intervalMs": 640
+            },
+            {
+              "intervalMs": 580,
+              "enemyId": "enemy-m9",
+              "delayMs": 2000,
+              "count": 16
+            },
+            {
+              "count": 6,
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400
+            }
+          ]
+        }
+      ],
+      "id": "mode-casual",
+      "description": "50 waves of Monsters 1–10 with 2 Acid Demon Minibosses (W20 & W35) and Winged Cyclops Boss (W50).",
+      "name": "Challenge",
+      "baseHp": 100,
+      "startingCash": 380
+    },
+    {
+      "id": "mode-hell",
+      "waves": [
+        {
+          "waveNumber": 1,
+          "clearReward": 99,
+          "spawns": [
+            {
+              "intervalMs": 991,
+              "enemyId": "enemy-m6",
+              "count": 8,
+              "delayMs": 0
+            }
+          ]
+        },
+        {
+          "waveNumber": 2,
+          "spawns": [
+            {
+              "count": 9,
+              "enemyId": "enemy-m6",
+              "delayMs": 0,
+              "intervalMs": 982
+            },
+            {
+              "intervalMs": 760,
+              "count": 3,
+              "enemyId": "enemy-m1",
+              "delayMs": 2200
+            }
+          ],
+          "clearReward": 113
+        },
+        {
+          "waveNumber": 3,
+          "clearReward": 128,
+          "spawns": [
+            {
+              "intervalMs": 973,
+              "enemyId": "enemy-m6",
+              "delayMs": 0,
+              "count": 10
+            },
+            {
+              "count": 5,
+              "intervalMs": 760,
+              "enemyId": "enemy-m1",
+              "delayMs": 2200
+            },
+            {
+              "intervalMs": 950,
+              "enemyId": "enemy-m7",
+              "count": 4,
+              "delayMs": 3200
+            }
+          ]
+        },
+        {
+          "waveNumber": 4,
+          "spawns": [
+            {
+              "intervalMs": 964,
+              "enemyId": "enemy-m6",
+              "delayMs": 0,
+              "count": 7
+            },
+            {
+              "enemyId": "enemy-m8",
+              "delayMs": 2000,
+              "intervalMs": 904,
+              "count": 5
+            }
+          ],
+          "clearReward": 143
+        },
+        {
+          "spawns": [
+            {
+              "count": 7,
+              "intervalMs": 955,
+              "enemyId": "enemy-m7",
+              "delayMs": 0
+            },
+            {
+              "count": 5,
+              "intervalMs": 895,
+              "enemyId": "enemy-m3",
+              "delayMs": 2000
+            }
+          ],
+          "waveNumber": 5,
+          "clearReward": 158
+        },
+        {
+          "waveNumber": 6,
+          "clearReward": 172,
+          "spawns": [
+            {
+              "enemyId": "enemy-m8",
+              "delayMs": 0,
+              "count": 7,
+              "intervalMs": 946
+            },
+            {
+              "enemyId": "enemy-m2",
+              "delayMs": 2000,
+              "count": 5,
+              "intervalMs": 886
+            }
+          ]
+        },
+        {
+          "clearReward": 187,
+          "waveNumber": 7,
+          "spawns": [
+            {
+              "intervalMs": 937,
+              "enemyId": "enemy-m1",
+              "count": 8,
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 877,
+              "enemyId": "enemy-m1",
+              "delayMs": 2000,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "waveNumber": 8,
+          "spawns": [
+            {
+              "enemyId": "enemy-m6",
+              "delayMs": 0,
+              "count": 9,
+              "intervalMs": 928
+            },
+            {
+              "enemyId": "enemy-m8",
+              "delayMs": 2000,
+              "intervalMs": 868,
+              "count": 6
+            }
+          ],
+          "clearReward": 202
+        },
+        {
+          "waveNumber": 9,
+          "clearReward": 216,
+          "spawns": [
+            {
+              "enemyId": "enemy-m7",
+              "delayMs": 0,
+              "intervalMs": 919,
+              "count": 9
+            },
+            {
+              "enemyId": "enemy-m3",
+              "count": 6,
+              "delayMs": 2000,
+              "intervalMs": 859
+            }
+          ]
+        },
+        {
+          "waveNumber": 10,
+          "clearReward": 231,
+          "spawns": [
+            {
+              "count": 9,
+              "intervalMs": 910,
+              "enemyId": "enemy-m8",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 850,
+              "enemyId": "enemy-m2",
+              "delayMs": 2000,
+              "count": 6
+            }
+          ]
+        },
+        {
+          "waveNumber": 11,
+          "clearReward": 246,
+          "spawns": [
+            {
+              "intervalMs": 901,
+              "enemyId": "enemy-m1",
+              "count": 10,
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 841,
+              "enemyId": "enemy-m1",
+              "count": 7,
+              "delayMs": 2000
+            }
+          ]
+        },
+        {
+          "clearReward": 260,
+          "spawns": [
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 0,
+              "count": 11,
+              "intervalMs": 892
+            },
+            {
+              "count": 7,
+              "enemyId": "enemy-m8",
+              "delayMs": 2000,
+              "intervalMs": 832
+            }
+          ],
+          "waveNumber": 12
+        },
+        {
+          "waveNumber": 13,
+          "clearReward": 275,
+          "spawns": [
+            {
+              "enemyId": "enemy-m2",
+              "count": 11,
+              "delayMs": 0,
+              "intervalMs": 883
+            },
+            {
+              "count": 7,
+              "intervalMs": 823,
+              "enemyId": "enemy-m3",
+              "delayMs": 2000
+            }
+          ]
+        },
+        {
+          "waveNumber": 14,
+          "spawns": [
+            {
+              "enemyId": "enemy-m10",
+              "delayMs": 0,
+              "intervalMs": 874,
+              "count": 11
+            },
+            {
+              "count": 8,
+              "intervalMs": 814,
+              "enemyId": "enemy-m2",
+              "delayMs": 2000
+            }
+          ],
+          "clearReward": 290
+        },
+        {
+          "waveNumber": 15,
+          "spawns": [
+            {
+              "enemyId": "enemy-m7",
+              "delayMs": 0,
+              "count": 12,
+              "intervalMs": 865
+            },
+            {
+              "intervalMs": 805,
+              "enemyId": "enemy-m1",
+              "count": 8,
+              "delayMs": 2000
+            }
+          ],
+          "bossEnemyId": "enemy-m4",
+          "clearReward": 452
+        },
+        {
+          "waveNumber": 16,
+          "clearReward": 319,
+          "spawns": [
+            {
+              "intervalMs": 856,
+              "count": 12,
+              "enemyId": "enemy-m8",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 796,
+              "enemyId": "enemy-m2",
+              "delayMs": 2000,
+              "count": 8
+            }
+          ]
+        },
+        {
+          "clearReward": 334,
+          "spawns": [
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 0,
+              "count": 12,
+              "intervalMs": 847
+            },
+            {
+              "intervalMs": 787,
+              "enemyId": "enemy-m10",
+              "count": 8,
+              "delayMs": 2000
+            }
+          ],
+          "waveNumber": 17
+        },
+        {
+          "waveNumber": 18,
+          "clearReward": 349,
+          "spawns": [
+            {
+              "intervalMs": 838,
+              "enemyId": "enemy-m2",
+              "delayMs": 0,
+              "count": 13
+            },
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 2000,
+              "intervalMs": 778,
+              "count": 9
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "count": 14,
+              "intervalMs": 829,
+              "enemyId": "enemy-m10",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 769,
+              "enemyId": "enemy-m3",
+              "count": 9,
+              "delayMs": 2000
+            }
+          ],
+          "clearReward": 363,
+          "waveNumber": 19
+        },
+        {
+          "waveNumber": 20,
+          "clearReward": 378,
+          "spawns": [
+            {
+              "intervalMs": 820,
+              "enemyId": "enemy-m7",
+              "delayMs": 0,
+              "count": 14
+            },
+            {
+              "intervalMs": 760,
+              "enemyId": "enemy-m2",
+              "count": 10,
+              "delayMs": 2000
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "enemyId": "enemy-m8",
+              "delayMs": 0,
+              "intervalMs": 811,
+              "count": 14
+            },
+            {
+              "count": 10,
+              "intervalMs": 751,
+              "enemyId": "enemy-m10",
+              "delayMs": 2000
+            }
+          ],
+          "clearReward": 393,
+          "waveNumber": 21
+        },
+        {
+          "spawns": [
+            {
+              "intervalMs": 802,
+              "count": 15,
+              "enemyId": "enemy-m9",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 742,
+              "enemyId": "enemy-m9",
+              "delayMs": 2000,
+              "count": 10
+            },
+            {
+              "enemyId": "enemy-m10",
+              "delayMs": 3400,
+              "intervalMs": 1450,
+              "count": 4
+            }
+          ],
+          "waveNumber": 22,
+          "clearReward": 407
+        },
+        {
+          "clearReward": 422,
+          "spawns": [
+            {
+              "enemyId": "enemy-m2",
+              "delayMs": 0,
+              "intervalMs": 793,
+              "count": 16
+            },
+            {
+              "intervalMs": 733,
+              "count": 11,
+              "enemyId": "enemy-m3",
+              "delayMs": 2000
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400,
+              "count": 4
+            }
+          ],
+          "waveNumber": 23
+        },
+        {
+          "spawns": [
+            {
+              "intervalMs": 784,
+              "enemyId": "enemy-m10",
+              "delayMs": 0,
+              "count": 16
+            },
+            {
+              "enemyId": "enemy-m2",
+              "count": 11,
+              "delayMs": 2000,
+              "intervalMs": 724
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400,
+              "count": 4
+            }
+          ],
+          "waveNumber": 24,
+          "clearReward": 437
+        },
+        {
+          "waveNumber": 25,
+          "clearReward": 452,
+          "spawns": [
+            {
+              "intervalMs": 775,
+              "enemyId": "enemy-m7",
+              "count": 16,
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m10",
+              "delayMs": 2000,
+              "intervalMs": 715,
+              "count": 11
+            },
+            {
+              "intervalMs": 1450,
+              "count": 4,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400
+            }
+          ]
+        },
+        {
+          "clearReward": 466,
+          "spawns": [
+            {
+              "intervalMs": 766,
+              "enemyId": "enemy-m10",
+              "delayMs": 0,
+              "count": 17
+            },
+            {
+              "intervalMs": 706,
+              "count": 11,
+              "enemyId": "enemy-m9",
+              "delayMs": 2000
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "count": 4,
+              "delayMs": 3400
+            }
+          ],
+          "waveNumber": 26
+        },
+        {
+          "waveNumber": 27,
+          "clearReward": 481,
+          "spawns": [
+            {
+              "intervalMs": 757,
+              "count": 17,
+              "enemyId": "enemy-m2",
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m3",
+              "count": 12,
+              "delayMs": 2000,
+              "intervalMs": 697
+            },
+            {
+              "intervalMs": 1450,
+              "count": 4,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "enemyId": "enemy-m8",
+              "delayMs": 0,
+              "count": 18,
+              "intervalMs": 748
+            },
+            {
+              "enemyId": "enemy-m2",
+              "delayMs": 2000,
+              "intervalMs": 688,
+              "count": 12
+            },
+            {
+              "intervalMs": 1450,
+              "count": 4,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400
+            }
+          ],
+          "clearReward": 496,
+          "waveNumber": 28
+        },
+        {
+          "clearReward": 510,
+          "waveNumber": 29,
+          "spawns": [
+            {
+              "intervalMs": 739,
+              "enemyId": "enemy-m3",
+              "delayMs": 0,
+              "count": 18
+            },
+            {
+              "intervalMs": 679,
+              "enemyId": "enemy-m10",
+              "count": 12,
+              "delayMs": 2000
+            },
+            {
+              "count": 5,
+              "intervalMs": 1450,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400
+            }
+          ]
+        },
+        {
+          "waveNumber": 30,
+          "bossEnemyId": "enemy-m4",
+          "clearReward": 672,
+          "spawns": [
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 0,
+              "intervalMs": 730,
+              "count": 19
+            },
+            {
+              "intervalMs": 670,
+              "enemyId": "enemy-m9",
+              "delayMs": 2000,
+              "count": 13
+            },
+            {
+              "enemyId": "enemy-m10",
+              "delayMs": 3400,
+              "intervalMs": 1450,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "intervalMs": 721,
+              "enemyId": "enemy-m10",
+              "delayMs": 0,
+              "count": 19
+            },
+            {
+              "enemyId": "enemy-m3",
+              "delayMs": 2000,
+              "intervalMs": 661,
+              "count": 13
+            },
+            {
+              "count": 5,
+              "intervalMs": 1450,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400
+            }
+          ],
+          "waveNumber": 31,
+          "clearReward": 540
+        },
+        {
+          "waveNumber": 32,
+          "clearReward": 554,
+          "spawns": [
+            {
+              "intervalMs": 712,
+              "enemyId": "enemy-m2",
+              "count": 20,
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m2",
+              "delayMs": 2000,
+              "intervalMs": 652,
+              "count": 13
+            },
+            {
+              "count": 5,
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400
+            }
+          ]
+        },
+        {
+          "waveNumber": 33,
+          "clearReward": 569,
+          "spawns": [
+            {
+              "enemyId": "enemy-m8",
+              "delayMs": 0,
+              "intervalMs": 703,
+              "count": 20
+            },
+            {
+              "count": 13,
+              "intervalMs": 643,
+              "enemyId": "enemy-m10",
+              "delayMs": 2000
+            },
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 3400,
+              "count": 5,
+              "intervalMs": 1450
+            }
+          ]
+        },
+        {
+          "clearReward": 584,
+          "spawns": [
+            {
+              "intervalMs": 694,
+              "enemyId": "enemy-m3",
+              "count": 20,
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 634,
+              "enemyId": "enemy-m9",
+              "delayMs": 2000,
+              "count": 14
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "count": 5,
+              "delayMs": 3400
+            }
+          ],
+          "waveNumber": 34
+        },
+        {
+          "waveNumber": 35,
+          "spawns": [
+            {
+              "count": 21,
+              "enemyId": "enemy-m9",
+              "delayMs": 0,
+              "intervalMs": 685
+            },
+            {
+              "count": 14,
+              "intervalMs": 625,
+              "enemyId": "enemy-m3",
+              "delayMs": 2000
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m9",
+              "count": 5,
+              "delayMs": 3400
+            }
+          ],
+          "clearReward": 599
+        },
+        {
+          "waveNumber": 36,
+          "spawns": [
+            {
+              "intervalMs": 676,
+              "enemyId": "enemy-m10",
+              "delayMs": 0,
+              "count": 22
+            },
+            {
+              "enemyId": "enemy-m2",
+              "delayMs": 2000,
+              "intervalMs": 616,
+              "count": 15
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400,
+              "count": 5
+            }
+          ],
+          "clearReward": 613
+        },
+        {
+          "waveNumber": 37,
+          "spawns": [
+            {
+              "enemyId": "enemy-m2",
+              "delayMs": 0,
+              "intervalMs": 667,
+              "count": 22
+            },
+            {
+              "intervalMs": 607,
+              "count": 15,
+              "enemyId": "enemy-m10",
+              "delayMs": 2000
+            },
+            {
+              "enemyId": "enemy-m9",
+              "count": 5,
+              "delayMs": 3400,
+              "intervalMs": 1450
+            }
+          ],
+          "clearReward": 628
+        },
+        {
+          "waveNumber": 38,
+          "spawns": [
+            {
+              "intervalMs": 658,
+              "enemyId": "enemy-m8",
+              "count": 22,
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 2000,
+              "intervalMs": 598,
+              "count": 15
+            },
+            {
+              "intervalMs": 1450,
+              "count": 5,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400
+            }
+          ],
+          "clearReward": 643
+        },
+        {
+          "waveNumber": 39,
+          "clearReward": 657,
+          "spawns": [
+            {
+              "enemyId": "enemy-m3",
+              "delayMs": 0,
+              "intervalMs": 649,
+              "count": 23
+            },
+            {
+              "count": 16,
+              "enemyId": "enemy-m3",
+              "delayMs": 2000,
+              "intervalMs": 589
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "waveNumber": 40,
+          "spawns": [
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 0,
+              "count": 24,
+              "intervalMs": 640
+            },
+            {
+              "intervalMs": 580,
+              "enemyId": "enemy-m2",
+              "delayMs": 2000,
+              "count": 16
+            },
+            {
+              "count": 6,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400,
+              "intervalMs": 1450
+            }
+          ],
+          "bossEnemyId": "enemy-m5",
+          "clearReward": 987
+        }
+      ],
+      "baseHp": 100,
+      "description": "40 intense waves of Monsters 1–10 with faster squads, 2 Minibosses (W15 & W30) and Winged Cyclops Boss (W40).",
+      "name": "Hell",
+      "startingCash": 420
+    },
+    {
+      "id": "mode-fallen",
+      "waves": [
+        {
+          "waveNumber": 1,
+          "clearReward": 99,
+          "spawns": [
+            {
+              "count": 10,
+              "intervalMs": 993,
+              "enemyId": "enemy-m6",
+              "delayMs": 0
+            }
+          ]
+        },
+        {
+          "clearReward": 113,
+          "waveNumber": 2,
+          "spawns": [
+            {
+              "count": 10,
+              "intervalMs": 986,
+              "enemyId": "enemy-m6",
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m1",
+              "delayMs": 2200,
+              "count": 3,
+              "intervalMs": 760
+            }
+          ]
+        },
+        {
+          "clearReward": 128,
+          "waveNumber": 3,
+          "spawns": [
+            {
+              "count": 11,
+              "intervalMs": 978,
+              "enemyId": "enemy-m6",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 760,
+              "enemyId": "enemy-m1",
+              "count": 5,
+              "delayMs": 2200
+            },
+            {
+              "intervalMs": 950,
+              "enemyId": "enemy-m7",
+              "delayMs": 3200,
+              "count": 4
+            }
+          ]
+        },
+        {
+          "waveNumber": 4,
+          "clearReward": 143,
+          "spawns": [
+            {
+              "enemyId": "enemy-m6",
+              "delayMs": 0,
+              "intervalMs": 971,
+              "count": 7
+            },
+            {
+              "intervalMs": 911,
+              "count": 5,
+              "enemyId": "enemy-m8",
+              "delayMs": 2000
+            }
+          ]
+        },
+        {
+          "clearReward": 158,
+          "spawns": [
+            {
+              "count": 8,
+              "intervalMs": 964,
+              "enemyId": "enemy-m7",
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m3",
+              "delayMs": 2000,
+              "intervalMs": 904,
+              "count": 5
+            }
+          ],
+          "waveNumber": 5
+        },
+        {
+          "spawns": [
+            {
+              "intervalMs": 957,
+              "count": 9,
+              "enemyId": "enemy-m8",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 897,
+              "enemyId": "enemy-m2",
+              "count": 6,
+              "delayMs": 2000
+            }
+          ],
+          "waveNumber": 6,
+          "clearReward": 172
+        },
+        {
+          "waveNumber": 7,
+          "spawns": [
+            {
+              "enemyId": "enemy-m1",
+              "delayMs": 0,
+              "count": 9,
+              "intervalMs": 950
+            },
+            {
+              "count": 6,
+              "enemyId": "enemy-m1",
+              "delayMs": 2000,
+              "intervalMs": 890
+            }
+          ],
+          "clearReward": 187
+        },
+        {
+          "waveNumber": 8,
+          "clearReward": 202,
+          "spawns": [
+            {
+              "intervalMs": 942,
+              "count": 10,
+              "enemyId": "enemy-m6",
+              "delayMs": 0
+            },
+            {
+              "count": 7,
+              "intervalMs": 882,
+              "enemyId": "enemy-m8",
+              "delayMs": 2000
+            }
+          ]
+        },
+        {
+          "clearReward": 216,
+          "spawns": [
+            {
+              "enemyId": "enemy-m7",
+              "delayMs": 0,
+              "intervalMs": 935,
+              "count": 11
+            },
+            {
+              "count": 7,
+              "intervalMs": 875,
+              "enemyId": "enemy-m3",
+              "delayMs": 2000
+            }
+          ],
+          "waveNumber": 9
+        },
+        {
+          "spawns": [
+            {
+              "count": 11,
+              "enemyId": "enemy-m8",
+              "delayMs": 0,
+              "intervalMs": 928
+            },
+            {
+              "enemyId": "enemy-m2",
+              "delayMs": 2000,
+              "count": 7,
+              "intervalMs": 868
+            }
+          ],
+          "waveNumber": 10,
+          "clearReward": 231
+        },
+        {
+          "waveNumber": 11,
+          "clearReward": 246,
+          "spawns": [
+            {
+              "intervalMs": 921,
+              "enemyId": "enemy-m1",
+              "delayMs": 0,
+              "count": 11
+            },
+            {
+              "enemyId": "enemy-m1",
+              "count": 8,
+              "delayMs": 2000,
+              "intervalMs": 861
+            }
+          ]
+        },
+        {
+          "clearReward": 260,
+          "spawns": [
+            {
+              "enemyId": "enemy-m6",
+              "count": 12,
+              "delayMs": 0,
+              "intervalMs": 914
+            },
+            {
+              "intervalMs": 854,
+              "count": 8,
+              "enemyId": "enemy-m8",
+              "delayMs": 2000
+            }
+          ],
+          "waveNumber": 12
+        },
+        {
+          "clearReward": 275,
+          "waveNumber": 13,
+          "spawns": [
+            {
+              "intervalMs": 906,
+              "enemyId": "enemy-m7",
+              "count": 12,
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m3",
+              "delayMs": 2000,
+              "intervalMs": 846,
+              "count": 8
+            }
+          ]
+        },
+        {
+          "waveNumber": 14,
+          "clearReward": 290,
+          "spawns": [
+            {
+              "intervalMs": 899,
+              "enemyId": "enemy-m8",
+              "count": 13,
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 839,
+              "enemyId": "enemy-m2",
+              "count": 9,
+              "delayMs": 2000
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "enemyId": "enemy-m7",
+              "delayMs": 0,
+              "intervalMs": 892,
+              "count": 14
+            },
+            {
+              "enemyId": "enemy-m1",
+              "delayMs": 2000,
+              "intervalMs": 832,
+              "count": 9
+            }
+          ],
+          "bossEnemyId": "enemy-m4",
+          "clearReward": 452,
+          "waveNumber": 15
+        },
+        {
+          "waveNumber": 16,
+          "clearReward": 319,
+          "spawns": [
+            {
+              "intervalMs": 885,
+              "count": 14,
+              "enemyId": "enemy-m8",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 825,
+              "enemyId": "enemy-m8",
+              "count": 10,
+              "delayMs": 2000
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 0,
+              "count": 14,
+              "intervalMs": 878
+            },
+            {
+              "intervalMs": 818,
+              "enemyId": "enemy-m3",
+              "delayMs": 2000,
+              "count": 10
+            }
+          ],
+          "waveNumber": 17,
+          "clearReward": 334
+        },
+        {
+          "waveNumber": 18,
+          "spawns": [
+            {
+              "count": 15,
+              "intervalMs": 870,
+              "enemyId": "enemy-m2",
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m2",
+              "count": 10,
+              "delayMs": 2000,
+              "intervalMs": 810
+            }
+          ],
+          "clearReward": 349
+        },
+        {
+          "spawns": [
+            {
+              "count": 16,
+              "intervalMs": 863,
+              "enemyId": "enemy-m10",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 803,
+              "enemyId": "enemy-m1",
+              "delayMs": 2000,
+              "count": 11
+            }
+          ],
+          "waveNumber": 19,
+          "clearReward": 363
+        },
+        {
+          "waveNumber": 20,
+          "clearReward": 378,
+          "spawns": [
+            {
+              "count": 16,
+              "enemyId": "enemy-m7",
+              "delayMs": 0,
+              "intervalMs": 856
+            },
+            {
+              "intervalMs": 796,
+              "count": 11,
+              "enemyId": "enemy-m2",
+              "delayMs": 2000
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "intervalMs": 849,
+              "count": 17,
+              "enemyId": "enemy-m8",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 789,
+              "enemyId": "enemy-m10",
+              "delayMs": 2000,
+              "count": 11
+            }
+          ],
+          "clearReward": 393,
+          "waveNumber": 21
+        },
+        {
+          "waveNumber": 22,
+          "spawns": [
+            {
+              "intervalMs": 842,
+              "enemyId": "enemy-m9",
+              "count": 17,
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 782,
+              "enemyId": "enemy-m9",
+              "count": 12,
+              "delayMs": 2000
+            }
+          ],
+          "clearReward": 407
+        },
+        {
+          "spawns": [
+            {
+              "enemyId": "enemy-m2",
+              "delayMs": 0,
+              "intervalMs": 834,
+              "count": 18
+            },
+            {
+              "count": 12,
+              "intervalMs": 774,
+              "enemyId": "enemy-m3",
+              "delayMs": 2000
+            }
+          ],
+          "waveNumber": 23,
+          "clearReward": 422
+        },
+        {
+          "waveNumber": 24,
+          "clearReward": 437,
+          "spawns": [
+            {
+              "intervalMs": 827,
+              "enemyId": "enemy-m10",
+              "delayMs": 0,
+              "count": 19
+            },
+            {
+              "intervalMs": 767,
+              "count": 13,
+              "enemyId": "enemy-m2",
+              "delayMs": 2000
+            }
+          ]
+        },
+        {
+          "waveNumber": 25,
+          "clearReward": 452,
+          "spawns": [
+            {
+              "intervalMs": 820,
+              "enemyId": "enemy-m7",
+              "count": 19,
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m10",
+              "delayMs": 2000,
+              "intervalMs": 760,
+              "count": 13
+            }
+          ]
+        },
+        {
+          "waveNumber": 26,
+          "spawns": [
+            {
+              "intervalMs": 813,
+              "enemyId": "enemy-m8",
+              "count": 19,
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 2000,
+              "count": 13,
+              "intervalMs": 753
+            }
+          ],
+          "clearReward": 466
+        },
+        {
+          "waveNumber": 27,
+          "clearReward": 481,
+          "spawns": [
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 0,
+              "intervalMs": 806,
+              "count": 20
+            },
+            {
+              "enemyId": "enemy-m3",
+              "delayMs": 2000,
+              "intervalMs": 746,
+              "count": 13
+            }
+          ]
+        },
+        {
+          "clearReward": 496,
+          "spawns": [
+            {
+              "intervalMs": 798,
+              "count": 20,
+              "enemyId": "enemy-m2",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 738,
+              "enemyId": "enemy-m2",
+              "count": 14,
+              "delayMs": 2000
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400,
+              "count": 4
+            }
+          ],
+          "waveNumber": 28
+        },
+        {
+          "spawns": [
+            {
+              "count": 21,
+              "intervalMs": 791,
+              "enemyId": "enemy-m10",
+              "delayMs": 0
+            },
+            {
+              "count": 14,
+              "intervalMs": 731,
+              "enemyId": "enemy-m10",
+              "delayMs": 2000
+            },
+            {
+              "intervalMs": 1450,
+              "count": 4,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400
+            }
+          ],
+          "waveNumber": 29,
+          "clearReward": 510
+        },
+        {
+          "waveNumber": 30,
+          "spawns": [
+            {
+              "count": 22,
+              "intervalMs": 784,
+              "enemyId": "enemy-m7",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 724,
+              "enemyId": "enemy-m9",
+              "delayMs": 2000,
+              "count": 15
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "count": 4,
+              "delayMs": 3400
+            }
+          ],
+          "bossEnemyId": "enemy-m4",
+          "clearReward": 672
+        },
+        {
+          "waveNumber": 31,
+          "clearReward": 540,
+          "spawns": [
+            {
+              "enemyId": "enemy-m8",
+              "delayMs": 0,
+              "intervalMs": 777,
+              "count": 22
+            },
+            {
+              "enemyId": "enemy-m3",
+              "delayMs": 2000,
+              "count": 15,
+              "intervalMs": 717
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m9",
+              "count": 4,
+              "delayMs": 3400
+            }
+          ]
+        },
+        {
+          "waveNumber": 32,
+          "spawns": [
+            {
+              "intervalMs": 770,
+              "count": 23,
+              "enemyId": "enemy-m9",
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 710,
+              "enemyId": "enemy-m2",
+              "delayMs": 2000,
+              "count": 16
+            },
+            {
+              "enemyId": "enemy-m10",
+              "count": 4,
+              "delayMs": 3400,
+              "intervalMs": 1450
+            }
+          ],
+          "clearReward": 554
+        },
+        {
+          "waveNumber": 33,
+          "spawns": [
+            {
+              "intervalMs": 762,
+              "enemyId": "enemy-m8",
+              "count": 23,
+              "delayMs": 0
+            },
+            {
+              "intervalMs": 702,
+              "count": 16,
+              "enemyId": "enemy-m10",
+              "delayMs": 2000
+            },
+            {
+              "intervalMs": 1450,
+              "count": 4,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400
+            }
+          ],
+          "clearReward": 569
+        },
+        {
+          "clearReward": 584,
+          "spawns": [
+            {
+              "enemyId": "enemy-m3",
+              "delayMs": 0,
+              "intervalMs": 755,
+              "count": 24
+            },
+            {
+              "intervalMs": 695,
+              "enemyId": "enemy-m9",
+              "count": 16,
+              "delayMs": 2000
+            },
+            {
+              "intervalMs": 1450,
+              "count": 4,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400
+            }
+          ],
+          "waveNumber": 34
+        },
+        {
+          "waveNumber": 35,
+          "spawns": [
+            {
+              "count": 24,
+              "enemyId": "enemy-m9",
+              "delayMs": 0,
+              "intervalMs": 748
+            },
+            {
+              "intervalMs": 688,
+              "enemyId": "enemy-m3",
+              "count": 16,
+              "delayMs": 2000
+            },
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 3400,
+              "count": 4,
+              "intervalMs": 1450
+            }
+          ],
+          "clearReward": 599
+        },
+        {
+          "clearReward": 613,
+          "spawns": [
+            {
+              "intervalMs": 741,
+              "enemyId": "enemy-m10",
+              "count": 25,
+              "delayMs": 0
+            },
+            {
+              "count": 17,
+              "intervalMs": 681,
+              "enemyId": "enemy-m2",
+              "delayMs": 2000
+            },
+            {
+              "enemyId": "enemy-m10",
+              "delayMs": 3400,
+              "count": 5,
+              "intervalMs": 1450
+            }
+          ],
+          "waveNumber": 36
+        },
+        {
+          "spawns": [
+            {
+              "enemyId": "enemy-m2",
+              "delayMs": 0,
+              "intervalMs": 734,
+              "count": 25
+            },
+            {
+              "enemyId": "enemy-m10",
+              "count": 17,
+              "delayMs": 2000,
+              "intervalMs": 674
+            },
+            {
+              "count": 5,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400,
+              "intervalMs": 1450
+            }
+          ],
+          "clearReward": 628,
+          "waveNumber": 37
+        },
+        {
+          "waveNumber": 38,
+          "clearReward": 643,
+          "spawns": [
+            {
+              "intervalMs": 726,
+              "enemyId": "enemy-m8",
+              "count": 26,
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 2000,
+              "count": 18,
+              "intervalMs": 666
+            },
+            {
+              "count": 5,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400,
+              "intervalMs": 1450
+            }
+          ]
+        },
+        {
+          "waveNumber": 39,
+          "spawns": [
+            {
+              "enemyId": "enemy-m3",
+              "delayMs": 0,
+              "intervalMs": 719,
+              "count": 27
+            },
+            {
+              "intervalMs": 659,
+              "count": 18,
+              "enemyId": "enemy-m3",
+              "delayMs": 2000
+            },
+            {
+              "intervalMs": 1450,
+              "count": 5,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400
+            }
+          ],
+          "clearReward": 657
+        },
+        {
+          "spawns": [
+            {
+              "intervalMs": 712,
+              "enemyId": "enemy-m9",
+              "delayMs": 0,
+              "count": 27
+            },
+            {
+              "enemyId": "enemy-m2",
+              "delayMs": 2000,
+              "intervalMs": 652,
+              "count": 18
+            },
+            {
+              "count": 5,
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400
+            }
+          ],
+          "waveNumber": 40,
+          "bossEnemyId": "enemy-m4",
+          "clearReward": 819
+        },
+        {
+          "waveNumber": 41,
+          "clearReward": 687,
+          "spawns": [
+            {
+              "enemyId": "enemy-m10",
+              "count": 27,
+              "delayMs": 0,
+              "intervalMs": 705
+            },
+            {
+              "intervalMs": 645,
+              "count": 18,
+              "enemyId": "enemy-m10",
+              "delayMs": 2000
+            },
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 3400,
+              "intervalMs": 1450,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "enemyId": "enemy-m2",
+              "delayMs": 0,
+              "count": 28,
+              "intervalMs": 698
+            },
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 2000,
+              "count": 19,
+              "intervalMs": 638
+            },
+            {
+              "intervalMs": 1450,
+              "count": 5,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400
+            }
+          ],
+          "waveNumber": 42,
+          "clearReward": 701
+        },
+        {
+          "clearReward": 716,
+          "waveNumber": 43,
+          "spawns": [
+            {
+              "intervalMs": 690,
+              "enemyId": "enemy-m8",
+              "delayMs": 0,
+              "count": 29
+            },
+            {
+              "intervalMs": 630,
+              "enemyId": "enemy-m3",
+              "delayMs": 2000,
+              "count": 19
+            },
+            {
+              "intervalMs": 1450,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "waveNumber": 44,
+          "clearReward": 731,
+          "spawns": [
+            {
+              "enemyId": "enemy-m3",
+              "delayMs": 0,
+              "count": 29,
+              "intervalMs": 683
+            },
+            {
+              "count": 20,
+              "enemyId": "enemy-m2",
+              "delayMs": 2000,
+              "intervalMs": 623
+            },
+            {
+              "intervalMs": 1450,
+              "count": 5,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400
+            }
+          ]
+        },
+        {
+          "waveNumber": 45,
+          "clearReward": 746,
+          "spawns": [
+            {
+              "count": 30,
+              "intervalMs": 676,
+              "enemyId": "enemy-m9",
+              "delayMs": 0
+            },
+            {
+              "enemyId": "enemy-m10",
+              "delayMs": 2000,
+              "intervalMs": 616,
+              "count": 20
+            },
+            {
+              "intervalMs": 1450,
+              "count": 5,
+              "enemyId": "enemy-m9",
+              "delayMs": 3400
+            }
+          ]
+        },
+        {
+          "clearReward": 760,
+          "waveNumber": 46,
+          "spawns": [
+            {
+              "intervalMs": 669,
+              "enemyId": "enemy-m10",
+              "delayMs": 0,
+              "count": 30
+            },
+            {
+              "enemyId": "enemy-m9",
+              "count": 21,
+              "delayMs": 2000,
+              "intervalMs": 609
+            },
+            {
+              "enemyId": "enemy-m10",
+              "count": 5,
+              "delayMs": 3400,
+              "intervalMs": 1450
+            }
+          ]
+        },
+        {
+          "waveNumber": 47,
+          "clearReward": 775,
+          "spawns": [
+            {
+              "enemyId": "enemy-m2",
+              "count": 31,
+              "delayMs": 0,
+              "intervalMs": 662
+            },
+            {
+              "enemyId": "enemy-m3",
+              "count": 21,
+              "delayMs": 2000,
+              "intervalMs": 602
+            },
+            {
+              "enemyId": "enemy-m9",
+              "count": 5,
+              "delayMs": 3400,
+              "intervalMs": 1450
+            }
+          ]
+        },
+        {
+          "waveNumber": 48,
+          "spawns": [
+            {
+              "enemyId": "enemy-m8",
+              "delayMs": 0,
+              "intervalMs": 654,
+              "count": 31
+            },
+            {
+              "enemyId": "enemy-m2",
+              "delayMs": 2000,
+              "intervalMs": 594,
+              "count": 21
+            },
+            {
+              "enemyId": "enemy-m10",
+              "delayMs": 3400,
+              "count": 5,
+              "intervalMs": 1450
+            }
+          ],
+          "clearReward": 790
+        },
+        {
+          "waveNumber": 49,
+          "clearReward": 804,
+          "spawns": [
+            {
+              "intervalMs": 647,
+              "enemyId": "enemy-m3",
+              "delayMs": 0,
+              "count": 32
+            },
+            {
+              "intervalMs": 587,
+              "enemyId": "enemy-m10",
+              "delayMs": 2000,
+              "count": 21
+            },
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 3400,
+              "intervalMs": 1450,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "waveNumber": 50,
+          "bossEnemyId": "enemy-m5",
+          "clearReward": 1134,
+          "spawns": [
+            {
+              "enemyId": "enemy-m9",
+              "delayMs": 0,
+              "count": 32,
+              "intervalMs": 640
+            },
+            {
+              "count": 22,
+              "intervalMs": 580,
+              "enemyId": "enemy-m9",
+              "delayMs": 2000
+            },
+            {
+              "count": 6,
+              "intervalMs": 1450,
+              "enemyId": "enemy-m10",
+              "delayMs": 3400
+            }
+          ]
+        }
+      ],
+      "name": "Fallen",
+      "startingCash": 400,
+      "baseHp": 80,
+      "description": "50 relentless waves with hardened enemies, 3 Minibosses (W15, W30 & W40) and Winged Cyclops Boss (W50)."
+    },
+    {
+      "baseHp": 100,
+      "startingCash": 280,
+      "name": "Anomaly",
+      "description": "Coming Soon — Extreme chaos for master Cat Commanders.",
+      "id": "mode-anomaly",
+      "waves": [],
+      "comingSoon": true
+    }
+  ],
+  "towers": [
+    {
+      "color": "#38bdf8",
+      "name": "Scout",
+      "unitType": "ground",
+      "accentColor": "#0284c7",
+      "id": "tower-scout",
+      "fishCost": 0,
+      "description": "Nimble ground unit with a rapid-fire pistol.",
+      "price": 100,
+      "phases": [
+        {
+          "speed": 1,
+          "damage": 2,
+          "canSeeHidden": false,
+          "phase": 0,
+          "range": 3,
+          "phaseName": "Base Pistol",
+          "upgradeCost": 0
+        },
+        {
+          "speed": 1.5,
+          "damage": 4,
+          "phaseName": "Laser Sight",
+          "phase": 1,
+          "canSeeHidden": false,
+          "upgradeCost": 120,
+          "range": 3.5
+        },
+        {
+          "range": 4.5,
+          "damage": 8,
+          "speed": 1.6,
+          "upgradeCost": 350,
+          "phaseName": "Tactical Goggles",
+          "phase": 2,
+          "canSeeHidden": true
+        },
+        {
+          "range": 4.5,
+          "canSeeHidden": true,
+          "phaseName": "Dual Pistols & Vest",
+          "speed": 2.15,
+          "upgradeCost": 1200,
+          "damage": 13,
+          "phase": 3
+        },
+        {
+          "speed": 4,
+          "abilityDescription": "Doubles fire rate for 5 seconds.",
+          "damage": 20,
+          "canSeeHidden": true,
+          "abilityName": "Quickdraw Burst",
+          "abilityCooldown": 10,
+          "phase": 4,
+          "upgradeCost": 2500,
+          "phaseName": "Combat Helmet & Upgraded Duals",
+          "range": 5
+        }
+      ],
+      "unlockedByDefault": true,
+      "maxPlacements": 5,
+      "attackType": "single"
+    },
+    {
+      "phases": [
+        {
+          "damage": 14,
+          "range": 7.5,
+          "upgradeCost": 0,
+          "canSeeHidden": false,
+          "phase": 0,
+          "speed": 0.15,
+          "phaseName": "Base Sniper"
+        },
+        {
+          "upgradeCost": 150,
+          "range": 8,
+          "phaseName": "Heavy Barrel",
+          "phase": 1,
+          "speed": 0.15,
+          "damage": 30,
+          "canSeeHidden": false
+        },
+        {
+          "speed": 0.15,
+          "canSeeHidden": true,
+          "phaseName": "Visor Goggles & Bipod",
+          "damage": 90,
+          "phase": 2,
+          "upgradeCost": 400,
+          "range": 10
+        },
+        {
+          "phase": 3,
+          "phaseName": "Camo Rifle & Tactical Vest",
+          "canSeeHidden": true,
+          "upgradeCost": 1500,
+          "range": 10,
+          "abilityDescription": "Instantly fires a 3x damage piercing round at the strongest enemy.",
+          "damage": 170,
+          "abilityCooldown": 14,
+          "speed": 0.2,
+          "abilityName": "Headshot"
+        },
+        {
+          "speed": 0.4,
+          "upgradeCost": 5000,
+          "damage": 400,
+          "phaseName": "Combat Helmet & Elite Camo",
+          "range": 11,
+          "canSeeHidden": true,
+          "abilityCooldown": 11,
+          "phase": 4,
+          "abilityName": "Headshot",
+          "abilityDescription": "Instantly fires a 3x damage piercing round at the strongest enemy."
+        }
+      ],
+      "maxPlacements": 4,
+      "attackType": "single",
+      "unlockedByDefault": true,
+      "name": "Sniper",
+      "price": 240,
+      "unitType": "hill",
+      "id": "tower-sniper",
+      "description": "Long-range hill sharpshooter with heavy burst damage.",
+      "color": "#a855f7",
+      "accentColor": "#7e22ce",
+      "fishCost": 0
+    },
+    {
+      "attackType": "aoe",
+      "accentColor": "#c2410c",
+      "name": "Bombacat",
+      "unlockedByDefault": true,
+      "unitType": "ground",
+      "description": "Ground grenadier dealing heavy explosive splash damage.",
+      "price": 220,
+      "id": "tower-demoman",
+      "fishCost": 0,
+      "phases": [
+        {
+          "range": 3.3,
+          "phaseName": "Hand Grenade",
+          "upgradeCost": 0,
+          "canSeeHidden": false,
+          "splashRadius": 1.4,
+          "speed": 0.15,
+          "phase": 0,
+          "damage": 9
+        },
+        {
+          "canSeeHidden": true,
+          "upgradeCost": 175,
+          "range": 3.5,
+          "phase": 1,
+          "speed": 0.2,
+          "damage": 15,
+          "splashRadius": 1.6,
+          "phaseName": "Visor Goggles"
+        },
+        {
+          "splashRadius": 1.8,
+          "phaseName": "Goggles & Dual Grenades",
+          "burstCount": 2,
+          "upgradeCost": 1500,
+          "damage": 35,
+          "speed": 0.15,
+          "range": 3.7,
+          "phase": 2,
+          "burstIntervalSec": 0.7,
+          "canSeeHidden": true
+        },
+        {
+          "canSeeHidden": true,
+          "abilityName": "Cluster Barrage",
+          "splashRadius": 2,
+          "burstCount": 2,
+          "abilityDescription": "Drops 3 high-explosive shells on the densest enemy cluster.",
+          "burstIntervalSec": 0.65,
+          "abilityCooldown": 18,
+          "phaseName": "Camo Bandana & Demo Vest",
+          "speed": 0.4,
+          "damage": 50,
+          "range": 4,
+          "phase": 3,
+          "upgradeCost": 4000
+        },
+        {
+          "splashRadius": 2.3,
+          "speed": 1.5,
+          "upgradeCost": 8000,
+          "phaseName": "Combat Helmet & Grenade Launcher",
+          "abilityDescription": "Drops 3 high-explosive shells on the densest enemy cluster.",
+          "damage": 40,
+          "phase": 4,
+          "abilityCooldown": 15,
+          "burstIntervalSec": 0.55,
+          "range": 8,
+          "canSeeHidden": true,
+          "burstCount": 2,
+          "abilityName": "Cluster Barrage"
+        }
+      ],
+      "maxPlacements": 2,
+      "color": "#f97316"
+    },
+    {
+      "price": 320,
+      "description": "Swift ground assassin with built-in Hidden Detection and rapid shuriken bursts.",
+      "unlockedByDefault": false,
+      "unitType": "ground",
+      "accentColor": "#065f46",
+      "id": "tower-ninja",
+      "fishCost": 180,
+      "attackType": "single",
+      "name": "Ninja Cat",
+      "phases": [
+        {
+          "range": 3.4,
+          "upgradeCost": 0,
+          "damage": 2,
+          "speed": 2.4,
+          "canSeeHidden": true,
+          "phase": 0,
+          "phaseName": "Shuriken"
+        },
+        {
+          "damage": 4,
+          "phase": 1,
+          "canSeeHidden": true,
+          "phaseName": "Twin Stars",
+          "speed": 2.8,
+          "upgradeCost": 130,
+          "range": 3.7
+        },
+        {
+          "canSeeHidden": true,
+          "phaseName": "Shadow Cloak",
+          "upgradeCost": 220,
+          "speed": 3.2,
+          "damage": 6,
+          "phase": 2,
+          "range": 4
+        },
+        {
+          "phaseName": "Crimson Kunai",
+          "range": 4.3,
+          "damage": 9,
+          "speed": 3.7,
+          "canSeeHidden": true,
+          "upgradeCost": 340,
+          "phase": 3
+        },
+        {
+          "upgradeCost": 520,
+          "speed": 4.2,
+          "phase": 4,
+          "canSeeHidden": true,
+          "range": 4.6,
+          "damage": 14,
+          "phaseName": "Phantom Blades"
+        },
+        {
+          "canSeeHidden": true,
+          "range": 5,
+          "phaseName": "Grandmaster",
+          "speed": 4.8,
+          "upgradeCost": 780,
+          "damage": 20,
+          "phase": 5
+        }
+      ],
+      "color": "#10b981"
+    },
+    {
+      "unitType": "hill",
+      "name": "Wizard Cat",
+      "price": 320,
+      "fishCost": 250,
+      "color": "#ec4899",
+      "phases": [
+        {
+          "upgradeCost": 0,
+          "splashRadius": 1.6,
+          "speed": 0.8,
+          "phase": 0,
+          "phaseName": "Arcane Bolt",
+          "range": 5.5,
+          "damage": 6
+        },
+        {
+          "upgradeCost": 190,
+          "range": 6,
+          "splashRadius": 1.8,
+          "phase": 1,
+          "phaseName": "Starflare",
+          "damage": 10,
+          "speed": 0.9
+        },
+        {
+          "phaseName": "Astral Sight",
+          "splashRadius": 2,
+          "range": 6.5,
+          "damage": 15,
+          "phase": 2,
+          "canSeeHidden": true,
+          "upgradeCost": 310,
+          "speed": 1
+        },
+        {
+          "upgradeCost": 460,
+          "splashRadius": 2.2,
+          "range": 7,
+          "damage": 23,
+          "speed": 1.1,
+          "phaseName": "Meteor Staff",
+          "canSeeHidden": true,
+          "phase": 3
+        },
+        {
+          "upgradeCost": 680,
+          "canSeeHidden": true,
+          "speed": 1.25,
+          "damage": 34,
+          "phase": 4,
+          "range": 7.5,
+          "splashRadius": 2.5,
+          "phaseName": "Supernova"
+        },
+        {
+          "splashRadius": 2.8,
+          "speed": 1.4,
+          "phase": 5,
+          "upgradeCost": 980,
+          "range": 8.2,
+          "phaseName": "Archmage",
+          "damage": 50,
+          "canSeeHidden": true
+        }
+      ],
+      "accentColor": "#9d174d",
+      "id": "tower-wizard",
+      "description": "High-ground arcane caster launching explosive star-bolts across wide areas.",
+      "attackType": "aoe",
+      "unlockedByDefault": false
+    }
+  ],
+  "enemies": [
+    {
+      "reward": 12,
+      "speed": 1,
+      "color": "#78716c",
+      "trait": "normal",
+      "modeTag": "easy",
+      "spriteKey": "monster_6",
+      "sizePx": 45,
+      "id": "enemy-m6",
+      "name": "Chomper",
+      "hp": 10,
+      "accentColor": "#eab308",
+      "leakDamage": 1
+    },
+    {
+      "hp": 45,
+      "spriteKey": "monster_7",
+      "reward": 16,
+      "id": "enemy-m7",
+      "name": "Skull Imp",
+      "accentColor": "#a3e635",
+      "speed": 1.2,
+      "sizePx": 55,
+      "color": "#7f1d1d",
+      "modeTag": "easy",
+      "trait": "normal",
+      "leakDamage": 2
+    },
+    {
+      "reward": 40,
+      "rigConfig": {
+        "rigScale": 1,
+        "walkSpeed": 1,
+        "layers": {
+          "torso": {
+            "zIndex": 3,
+            "pivotY": -116,
+            "bobAmp": 2.4,
+            "swingAmp": 0,
+            "scale": 0.96,
+            "x": -4,
+            "pivotX": -112,
+            "rot": 0,
+            "y": -170
+          },
+          "leg_back": {
+            "zIndex": 0,
+            "pivotY": -18,
+            "bobAmp": 6,
+            "scale": 0.88,
+            "x": -36,
+            "pivotX": -54,
+            "y": -94,
+            "swingAmp": 0.24434609527920614,
+            "rot": 0
+          },
+          "head": {
+            "rot": -0.06981317007977318,
+            "pivotY": -140,
+            "bobAmp": 2.6,
+            "y": -246,
+            "x": 2,
+            "zIndex": 6,
+            "swingAmp": 0.022,
+            "pivotX": -92,
+            "scale": 0.9
+          },
+          "arm_back": {
+            "rot": 0,
+            "x": -96,
+            "scale": 0.98,
+            "swingAmp": -0.14,
+            "pivotX": -118,
+            "y": -242,
+            "zIndex": 4,
+            "pivotY": -36,
+            "bobAmp": 2.4
+          },
+          "arm_front": {
+            "swingAmp": 0.12,
+            "pivotX": -28,
+            "scale": 0.98,
+            "zIndex": 5,
+            "x": 64,
+            "pivotY": -54,
+            "rot": 0,
+            "bobAmp": 2.4,
+            "y": -210
+          },
+          "club": {
+            "bobAmp": 4,
+            "rot": -1.3264502315156903,
+            "y": -176,
+            "pivotY": -206,
+            "zIndex": 2,
+            "swingAmp": -0.08726646259971647,
+            "x": 198,
+            "scale": 1.12,
+            "pivotX": -34
+          },
+          "leg_front": {
+            "x": 42,
+            "y": -90,
+            "pivotX": -44,
+            "scale": 0.88,
+            "swingAmp": -0.24,
+            "zIndex": 1,
+            "rot": 0,
+            "pivotY": -16,
+            "bobAmp": -6
+          }
+        }
+      },
+      "trait": "boss",
+      "speed": 0.2,
+      "bossTier": "boss",
+      "sizePx": 229,
+      "accentColor": "#94a3b8",
+      "name": "Skull Brute",
+      "color": "#450a0a",
+      "leakDamage": 4,
+      "hp": 50000,
+      "spriteKey": "skull_brute",
+      "id": "enemy-skull-brute",
+      "modeTag": "easy"
+    },
+    {
+      "color": "#581c87",
+      "summonCooldownSec": 7,
+      "rigConfig": {
+        "layers": {
+          "staff": {
+            "zIndex": 5,
+            "scale": 1.52,
+            "bobAmp": 0,
+            "pivotY": -86,
+            "swingAmp": 0.06,
+            "rot": 0,
+            "y": -180,
+            "x": 144,
+            "pivotX": -54
+          },
+          "spirit_skull": {
+            "pivotX": -73.5,
+            "bobAmp": 10,
+            "x": -140,
+            "swingAmp": 0.05,
+            "pivotY": -91,
+            "scale": 1.2,
+            "zIndex": 7,
+            "y": -276,
+            "rot": 0
+          },
+          "torso": {
+            "pivotY": -77,
+            "bobAmp": 0,
+            "zIndex": 3,
+            "pivotX": -105,
+            "y": -135,
+            "x": 0,
+            "swingAmp": 0,
+            "rot": 0,
+            "scale": 1
+          },
+          "arm_left": {
+            "pivotY": -41,
+            "bobAmp": 0,
+            "y": -158,
+            "zIndex": 2,
+            "x": -86,
+            "swingAmp": 0.08,
+            "rot": 0,
+            "pivotX": -87,
+            "scale": 1
+          },
+          "leg_left": {
+            "zIndex": 0,
+            "scale": 1,
+            "y": -86,
+            "bobAmp": 0,
+            "pivotY": -12,
+            "x": -10,
+            "swingAmp": 0.1,
+            "rot": 0,
+            "pivotX": -27
+          },
+          "leg_right": {
+            "zIndex": 1,
+            "pivotY": -12,
+            "bobAmp": 0,
+            "scale": 1,
+            "x": 34,
+            "rot": 0,
+            "pivotX": -26.5,
+            "swingAmp": -0.1,
+            "y": -94
+          },
+          "head": {
+            "scale": 0.72,
+            "zIndex": 4,
+            "rot": 0,
+            "bobAmp": 0,
+            "pivotY": -120,
+            "y": -262,
+            "x": 4,
+            "swingAmp": 0.03,
+            "pivotX": -126
+          },
+          "arm_right": {
+            "swingAmp": -0.06,
+            "zIndex": 6,
+            "pivotY": -43,
+            "scale": 1,
+            "rot": 0,
+            "bobAmp": 0,
+            "y": -136,
+            "pivotX": -30,
+            "x": 82
+          }
+        },
+        "rigScale": 1,
+        "walkSpeed": 1
+      },
+      "id": "enemy-skull-summoner",
+      "summonBurstCount": 10,
+      "leakDamage": 3,
+      "hp": 2000,
+      "summonEnemyId": "enemy-skeleton",
+      "speed": 0.4,
+      "name": "Skull Summoner",
+      "trait": "necromancer",
+      "sizePx": 103,
+      "spriteKey": "skull_summoner",
+      "modeTag": "easy",
+      "reward": 42,
+      "summonBurstIntervalSec": 0.15,
+      "accentColor": "#c084fc"
+    },
+    {
+      "trait": "quick",
+      "reward": 6,
+      "id": "enemy-skeleton",
+      "speed": 1.45,
+      "color": "#4ade80",
+      "hp": 28,
+      "name": "Wrath",
+      "accentColor": "#bbf7d0",
+      "leakDamage": 1,
+      "spriteKey": "wrath",
+      "sizePx": 44,
+      "modeTag": "easy"
+    },
+    {
+      "sizePx": 60,
+      "hp": 25,
+      "modeTag": "easy",
+      "trait": "quick",
+      "spriteKey": "monster_8",
+      "id": "enemy-m8",
+      "speed": 2.7,
+      "color": "#57534e",
+      "reward": 16,
+      "leakDamage": 2,
+      "name": "Stalker",
+      "accentColor": "#d6d3d1"
+    },
+    {
+      "color": "#3f3b38",
+      "modeTag": "easy",
+      "name": "Rusher",
+      "hp": 360,
+      "rigConfig": {
+        "walkSpeed": 1,
+        "layers": {
+          "leg_back": {
+            "scale": 1,
+            "swingAmp": -0.7853981633974483,
+            "pivotX": -171,
+            "zIndex": 1,
+            "x": -30,
+            "bobAmp": 0,
+            "y": -205,
+            "rot": 0,
+            "pivotY": -18
+          },
+          "tail": {
+            "zIndex": 0,
+            "scale": 0.86,
+            "pivotY": -61,
+            "rot": -0.08,
+            "bobAmp": 0,
+            "x": -154,
+            "pivotX": -288,
+            "swingAmp": 0.16,
+            "y": -216
+          },
+          "leg_front": {
+            "zIndex": 3,
+            "pivotY": -18,
+            "bobAmp": 0,
+            "scale": 1,
+            "y": -205,
+            "pivotX": -67,
+            "swingAmp": 0.7853981633974483,
+            "rot": 0,
+            "x": 22
+          },
+          "head": {
+            "pivotX": -167,
+            "rot": 0,
+            "swingAmp": 0.05,
+            "pivotY": -222,
+            "y": -545,
+            "bobAmp": 0,
+            "scale": 1,
+            "x": 26,
+            "zIndex": 4
+          },
+          "shield": {
+            "y": -340,
+            "scale": 1.8,
+            "swingAmp": 0.08,
+            "pivotX": -124,
+            "x": 240,
+            "zIndex": 5,
+            "bobAmp": 0,
+            "rot": -0.04,
+            "pivotY": -153
+          },
+          "torso": {
+            "zIndex": 2,
+            "scale": 1,
+            "swingAmp": 0,
+            "bobAmp": 0,
+            "pivotY": -194,
+            "rot": 0,
+            "y": -355,
+            "pivotX": -175,
+            "x": 0
+          }
+        },
+        "rigScale": 1
+      },
+      "id": "enemy-rusher",
+      "leakDamage": 3,
+      "trait": "quick",
+      "speed": 2.8,
+      "sizePx": 63,
+      "spriteKey": "monster_8_rusher",
+      "accentColor": "#94a3b8",
+      "reward": 35
+    },
+    {
+      "reward": 24,
+      "rigConfig": {
+        "layers": {
+          "arm_dagger": {
+            "x": -20,
+            "pivotX": -34,
+            "scale": 1.26,
+            "y": -162,
+            "rot": 0.08,
+            "swingAmp": 0.24,
+            "zIndex": 6,
+            "pivotY": -22,
+            "bobAmp": 0
+          },
+          "torso": {
+            "pivotX": -107,
+            "swingAmp": 0,
+            "rot": 0,
+            "pivotY": -102,
+            "bobAmp": 0,
+            "y": -185,
+            "scale": 1.12,
+            "x": 0,
+            "zIndex": 3
+          },
+          "tail": {
+            "pivotX": -140,
+            "rot": -0.05,
+            "x": -22,
+            "swingAmp": 0.14,
+            "pivotY": -33,
+            "bobAmp": 0,
+            "y": -118,
+            "scale": 1.1,
+            "zIndex": 0
+          },
+          "leg_back": {
+            "x": -24,
+            "y": -108,
+            "pivotX": -96,
+            "scale": 1,
+            "rot": 0,
+            "swingAmp": -0.45,
+            "zIndex": 1,
+            "pivotY": -14,
+            "bobAmp": 0
+          },
+          "arm_front": {
+            "scale": 1,
+            "swingAmp": -0.22,
+            "pivotX": -18,
+            "zIndex": 2,
+            "rot": 0.05,
+            "y": -165,
+            "bobAmp": 0,
+            "x": 64,
+            "pivotY": -30
+          },
+          "leg_front": {
+            "zIndex": 4,
+            "scale": 1,
+            "bobAmp": 0,
+            "pivotY": -14,
+            "x": 18,
+            "rot": 0,
+            "swingAmp": 0.45,
+            "y": -108,
+            "pivotX": -36
+          },
+          "head": {
+            "scale": 0.96,
+            "zIndex": 5,
+            "rot": 0,
+            "swingAmp": 0.04,
+            "y": -292,
+            "bobAmp": 0,
+            "x": 18,
+            "pivotY": -115,
+            "pivotX": -110
+          }
+        },
+        "walkSpeed": 1,
+        "rigScale": 1
+      },
+      "sizePx": 66,
+      "color": "#18181b",
+      "spriteKey": "monster_8_stealth",
+      "hp": 45,
+      "accentColor": "#a855f7",
+      "modeTag": "easy",
+      "id": "enemy-stealth",
+      "leakDamage": 2,
+      "name": "Stealth",
+      "hidden": true,
+      "speed": 2.05,
+      "trait": "shadow"
+    },
+    {
+      "leakDamage": 4,
+      "id": "enemy-m9",
+      "trait": "boxed",
+      "hp": 300,
+      "spriteKey": "monster_9",
+      "speed": 0.8,
+      "boxCount": 3,
+      "boxModifiers": [
+        "tiny"
+      ],
+      "boxContentsEnemyId": "enemy-m7",
+      "sizePx": 60,
+      "modeTag": "easy",
+      "color": "#6b7280",
+      "reward": 35,
+      "name": "Spiked Grub",
+      "accentColor": "#18181b"
+    },
+    {
+      "id": "enemy-m10",
+      "color": "#7c2d12",
+      "hp": 800,
+      "accentColor": "#22d3ee",
+      "shieldHp": 0,
+      "spriteKey": "monster_10",
+      "trait": "heavy",
+      "leakDamage": 3,
+      "reward": 50,
+      "speed": 0.5,
+      "name": "Cyclops Brute",
+      "modeTag": "easy",
+      "sizePx": 82
+    },
+    {
+      "trait": "quick",
+      "spriteKey": "monster_1",
+      "leakDamage": 1,
+      "speed": 1.5,
+      "color": "#3f6212",
+      "reward": 16,
+      "name": "Gloom Mosquito",
+      "id": "enemy-m1",
+      "sizePx": 45,
+      "accentColor": "#a3e635",
+      "modeTag": "easy",
+      "hp": 30
+    },
+    {
+      "accentColor": "#facc15",
+      "id": "enemy-m2",
+      "name": "Dread Wasp",
+      "hp": 120,
+      "speed": 0.9,
+      "modeTag": "easy",
+      "trait": "split",
+      "leakDamage": 2,
+      "reward": 35,
+      "splitIntoEnemyId": "enemy-mini-wasp",
+      "spriteKey": "monster_2",
+      "color": "#b45309",
+      "sizePx": 86,
+      "splitCount": 3
+    },
+    {
+      "leakDamage": 1,
+      "id": "enemy-mini-wasp",
+      "rigConfig": {
+        "layers": {
+          "leg_front": {
+            "pivotX": -22,
+            "rot": 0,
+            "pivotY": -12,
+            "swingAmp": -0.14,
+            "bobAmp": 8,
+            "y": -96,
+            "scale": 0.96,
+            "x": 10,
+            "zIndex": 4
+          },
+          "abdomen": {
+            "pivotY": -101,
+            "bobAmp": 8,
+            "swingAmp": 0.04,
+            "zIndex": 1,
+            "y": -110,
+            "pivotX": -84,
+            "x": -64,
+            "scale": 1,
+            "rot": -0.08
+          },
+          "thorax": {
+            "scale": 0.96,
+            "swingAmp": 0.02,
+            "pivotX": -69,
+            "zIndex": 3,
+            "y": -158,
+            "bobAmp": 8,
+            "pivotY": -63,
+            "rot": 0,
+            "x": -18
+          },
+          "leg_back": {
+            "swingAmp": 0.14,
+            "pivotX": -20,
+            "scale": 0.9,
+            "zIndex": 2,
+            "y": -108,
+            "pivotY": -12,
+            "bobAmp": 8,
+            "rot": 0.08,
+            "x": 34
+          },
+          "head": {
+            "pivotY": -73,
+            "bobAmp": 8,
+            "zIndex": 5,
+            "pivotX": -83,
+            "x": 52,
+            "rot": 0,
+            "swingAmp": 0.03,
+            "scale": 0.95,
+            "y": -194
+          },
+          "wing_front": {
+            "x": -38,
+            "pivotX": -122,
+            "y": -194,
+            "scale": 0.96,
+            "zIndex": 6,
+            "pivotY": -88,
+            "rot": -0.1,
+            "bobAmp": 4,
+            "swingAmp": -0.48
+          },
+          "wing_back": {
+            "pivotY": -84,
+            "bobAmp": 4,
+            "zIndex": 0,
+            "swingAmp": 0.44,
+            "pivotX": -116,
+            "x": -22,
+            "y": -200,
+            "rot": 0.34,
+            "scale": 0.78
+          }
+        },
+        "rigScale": 1,
+        "walkSpeed": 1
+      },
+      "trait": "quick",
+      "hp": 66,
+      "speed": 1.85,
+      "name": "Mini Wasp",
+      "spriteKey": "mini_wasp",
+      "reward": 12,
+      "modeTag": "legacy",
+      "accentColor": "#facc15",
+      "sizePx": 49,
+      "color": "#b45309"
+    },
+    {
+      "accentColor": "#fef08a",
+      "color": "#44403c",
+      "modeTag": "easy",
+      "spriteKey": "monster_3",
+      "hidden": false,
+      "reward": 20,
+      "id": "enemy-m3",
+      "trait": "shadow",
+      "hp": 50,
+      "speed": 1.8,
+      "sizePx": 35,
+      "name": "Shadow Bat",
+      "leakDamage": 2
+    },
+    {
+      "summonCooldownSec": 7.5,
+      "hp": 4000,
+      "modeTag": "easy",
+      "trait": "normal",
+      "summonEnemyId": "enemy-m6",
+      "id": "enemy-m4",
+      "spriteKey": "monster_4",
+      "speed": 0.7,
+      "name": "Acid Demon",
+      "sizePx": 125,
+      "accentColor": "#4ade80",
+      "color": "#991b1b",
+      "reward": 1500,
+      "shieldHp": 0,
+      "leakDamage": 15
+    },
+    {
+      "color": "#92400e",
+      "accentColor": "#facc15",
+      "summonCooldownSec": 6.5,
+      "shieldHp": 0,
+      "modeTag": "easy",
+      "reward": 5000,
+      "id": "enemy-m5",
+      "speed": 0.4,
+      "leakDamage": 25,
+      "trait": "normal",
+      "hp": 10000,
+      "name": "Winged Cyclops",
+      "summonEnemyId": "enemy-m1",
+      "sizePx": 72,
+      "spriteKey": "monster_5"
+    },
+    {
+      "name": "Blob",
+      "id": "enemy-blob",
+      "hp": 10,
+      "spriteKey": "blob",
+      "sizePx": 44,
+      "leakDamage": 1,
+      "modeTag": "legacy",
+      "speed": 1.05,
+      "accentColor": "#ef4444",
+      "color": "#22c55e",
+      "trait": "normal",
+      "reward": 10
+    },
+    {
+      "modeTag": "legacy",
+      "accentColor": "#ef4444",
+      "leakDamage": 1,
+      "name": "Fast Blob",
+      "sizePx": 36,
+      "speed": 2.15,
+      "color": "#14b8a6",
+      "hp": 7,
+      "trait": "quick",
+      "spriteKey": "blob_fast",
+      "id": "enemy-blob-fast",
+      "reward": 12
+    },
+    {
+      "hp": 22,
+      "reward": 16,
+      "trait": "normal",
+      "accentColor": "#dc2626",
+      "id": "enemy-blob-walker",
+      "spriteKey": "blob_walker",
+      "speed": 0.95,
+      "modeTag": "legacy",
+      "color": "#4d7c0f",
+      "sizePx": 54,
+      "leakDamage": 2,
+      "name": "Walker"
+    },
+    {
+      "spriteKey": "blob_split",
+      "speed": 1,
+      "trait": "split",
+      "leakDamage": 2,
+      "splitIntoEnemyId": "enemy-blob-mini",
+      "name": "Splitting Blob",
+      "reward": 18,
+      "color": "#16a34a",
+      "accentColor": "#f43f5e",
+      "hp": 28,
+      "modeTag": "legacy",
+      "id": "enemy-blob-split",
+      "sizePx": 54,
+      "splitCount": 2
+    },
+    {
+      "reward": 6,
+      "spriteKey": "blob_mini",
+      "id": "enemy-blob-mini",
+      "trait": "quick",
+      "hp": 8,
+      "speed": 1.55,
+      "color": "#4ade80",
+      "sizePx": 28,
+      "name": "Mini Blob",
+      "leakDamage": 1,
+      "accentColor": "#ef4444",
+      "modeTag": "legacy"
+    },
+    {
+      "color": "#84cc16",
+      "modeTag": "legacy",
+      "name": "Box Blob",
+      "speed": 0.85,
+      "burstCount": 3,
+      "trait": "boxed",
+      "burstRandomEnemyIds": [
+        "enemy-blob",
+        "enemy-blob-fast",
+        "enemy-blob-walker"
+      ],
+      "reward": 26,
+      "id": "enemy-blob-box",
+      "hp": 48,
+      "spriteKey": "blob_box",
+      "accentColor": "#b45309",
+      "sizePx": 58,
+      "boxContentsEnemyId": "enemy-blob",
+      "leakDamage": 3
+    },
+    {
+      "name": "Summoner Blob",
+      "spriteKey": "blob_summoner",
+      "summonBurstIntervalSec": 0.55,
+      "summonEnemyId": "enemy-blob-fast",
+      "color": "#3f6212",
+      "accentColor": "#ef4444",
+      "summonCooldownSec": 7.5,
+      "sizePx": 62,
+      "speed": 0.82,
+      "modeTag": "legacy",
+      "summonBurstCount": 4,
+      "trait": "necromancer",
+      "id": "enemy-blob-summoner",
+      "leakDamage": 3,
+      "hp": 75,
+      "reward": 38
+    },
+    {
+      "sizePx": 62,
+      "spriteKey": "blob_shield",
+      "trait": "shield",
+      "accentColor": "#22d3ee",
+      "speed": 0.88,
+      "reward": 28,
+      "modeTag": "legacy",
+      "id": "enemy-blob-shield",
+      "hp": 45,
+      "color": "#15803d",
+      "name": "Shield Blob",
+      "shieldHp": 65,
+      "leakDamage": 3
+    },
+    {
+      "modeTag": "legacy",
+      "sizePx": 74,
+      "spriteKey": "blob_fat",
+      "leakDamage": 4,
+      "accentColor": "#ef4444",
+      "id": "enemy-blob-fat",
+      "reward": 34,
+      "trait": "heavy",
+      "speed": 0.68,
+      "name": "Fat Blob",
+      "color": "#166534",
+      "hp": 130
+    },
+    {
+      "spriteKey": "blob_slender",
+      "id": "enemy-blob-slender",
+      "reward": 22,
+      "color": "#15803d",
+      "leakDamage": 2,
+      "hp": 26,
+      "accentColor": "#fb7185",
+      "sizePx": 68,
+      "modeTag": "legacy",
+      "trait": "shadow",
+      "speed": 1.75,
+      "name": "Slender Blob",
+      "hidden": true
+    },
+    {
+      "bossTier": "miniboss",
+      "shieldHp": 180,
+      "leakDamage": 15,
+      "spriteKey": "blob_sludge",
+      "id": "enemy-blob-sludge",
+      "hp": 650,
+      "summonEnemyId": "enemy-blob",
+      "name": "Miniboss Sludge",
+      "color": "#166534",
+      "modeTag": "legacy",
+      "sizePx": 94,
+      "summonCooldownSec": 8.5,
+      "accentColor": "#ef4444",
+      "reward": 160,
+      "trait": "boss",
+      "speed": 0.56
+    },
+    {
+      "modeTag": "legacy",
+      "hp": 2400,
+      "summonCooldownSec": 7,
+      "id": "enemy-blob-boss",
+      "trait": "boss",
+      "accentColor": "#ef4444",
+      "speed": 0.48,
+      "sizePx": 118,
+      "bossTier": "boss",
+      "shieldHp": 500,
+      "spriteKey": "blob_boss",
+      "summonEnemyId": "enemy-blob-fast",
+      "reward": 350,
+      "leakDamage": 25,
+      "name": "Boss Blob",
+      "color": "#14532d"
+    },
+    {
+      "sizePx": 40,
+      "leakDamage": 1,
+      "hp": 8,
+      "trait": "normal",
+      "id": "enemy-normal",
+      "speed": 1,
+      "color": "#7c3aed",
+      "spriteKey": "imp",
+      "reward": 10,
+      "modeTag": "legacy",
+      "name": "Imp",
+      "accentColor": "#dc2626"
+    },
+    {
+      "speed": 0.8,
+      "color": "#6d28d9",
+      "leakDamage": 2,
+      "trait": "normal",
+      "name": "Demon",
+      "reward": 18,
+      "spriteKey": "demon",
+      "modeTag": "legacy",
+      "hp": 30,
+      "sizePx": 65,
+      "id": "enemy-demon",
+      "accentColor": "#b91c1c"
+    },
+    {
+      "trait": "normal",
+      "speed": 1.35,
+      "sizePx": 80,
+      "modeTag": "legacy",
+      "color": "#a855f7",
+      "name": "Anomaly",
+      "accentColor": "#f0abfc",
+      "id": "enemy-anomaly",
+      "reward": 24,
+      "hp": 80,
+      "spriteKey": "anomaly",
+      "leakDamage": 2
+    },
+    {
+      "name": "Crawler",
+      "speed": 2.55,
+      "color": "#9333ea",
+      "trait": "quick",
+      "spriteKey": "crawler",
+      "leakDamage": 1,
+      "modeTag": "legacy",
+      "sizePx": 66,
+      "id": "enemy-quick",
+      "hp": 8,
+      "accentColor": "#ef4444",
+      "reward": 14
+    },
+    {
+      "accentColor": "#f87171",
+      "sizePx": 99,
+      "id": "enemy-heavy",
+      "modeTag": "legacy",
+      "spriteKey": "golem",
+      "reward": 32,
+      "trait": "heavy",
+      "speed": 0.82,
+      "name": "Golem",
+      "color": "#4c1d95",
+      "leakDamage": 3,
+      "hp": 150
+    },
+    {
+      "accentColor": "#ec4899",
+      "name": "Split",
+      "splitIntoEnemyId": "enemy-split-2",
+      "color": "#c026d3",
+      "spriteKey": "split",
+      "sizePx": 70,
+      "leakDamage": 2,
+      "modeTag": "legacy",
+      "splitCount": 2,
+      "id": "enemy-split",
+      "speed": 0.5,
+      "hp": 50,
+      "reward": 20,
+      "trait": "split"
+    },
+    {
+      "modeTag": "legacy",
+      "leakDamage": 1,
+      "accentColor": "#f472b6",
+      "name": "Split Half",
+      "splitIntoEnemyId": "enemy-split-3",
+      "id": "enemy-split-2",
+      "color": "#a21caf",
+      "splitCount": 2,
+      "hp": 30,
+      "spriteKey": "split2",
+      "sizePx": 60,
+      "trait": "split",
+      "speed": 1.45,
+      "reward": 10
+    },
+    {
+      "id": "enemy-split-3",
+      "accentColor": "#fb7185",
+      "spriteKey": "split3",
+      "leakDamage": 1,
+      "reward": 5,
+      "modeTag": "legacy",
+      "hp": 20,
+      "name": "Slimelet",
+      "speed": 1.9,
+      "sizePx": 20,
+      "color": "#9333ea",
+      "trait": "quick"
+    },
+    {
+      "leakDamage": 3,
+      "name": "Armageddon",
+      "accentColor": "#facc15",
+      "color": "#ea580c",
+      "burstCount": 3,
+      "modeTag": "legacy",
+      "spriteKey": "armageddon",
+      "sizePx": 120,
+      "id": "enemy-boxed",
+      "trait": "boxed",
+      "speed": 0.9,
+      "reward": 34,
+      "boxContentsEnemyId": "enemy-normal",
+      "hp": 150,
+      "burstRandomEnemyIds": [
+        "enemy-normal",
+        "enemy-demon",
+        "enemy-anomaly"
+      ]
+    },
+    {
+      "sizePx": 80,
+      "accentColor": "#ef4444",
+      "reward": 45,
+      "spriteKey": "necromancer",
+      "color": "#7e22ce",
+      "leakDamage": 4,
+      "hp": 350,
+      "modeTag": "legacy",
+      "trait": "necromancer",
+      "summonEnemyId": "enemy-normal",
+      "summonCooldownSec": 5.5,
+      "id": "enemy-necromancer",
+      "speed": 0.85,
+      "name": "Necromancer"
+    },
+    {
+      "sizePx": 80,
+      "modeTag": "legacy",
+      "speed": 1.1,
+      "trait": "shield",
+      "reward": 32,
+      "spriteKey": "shield",
+      "id": "enemy-shield",
+      "hp": 1000,
+      "color": "#581c87",
+      "accentColor": "#22d3ee",
+      "shieldHp": 24,
+      "leakDamage": 3,
+      "name": "Shield"
+    },
+    {
+      "color": "#4c1d95",
+      "hidden": true,
+      "accentColor": "#f43f5e",
+      "speed": 1.85,
+      "name": "Shadow",
+      "trait": "shadow",
+      "sizePx": 56,
+      "leakDamage": 3,
+      "spriteKey": "shadow",
+      "id": "enemy-shadow",
+      "modeTag": "legacy",
+      "reward": 24,
+      "hp": 50
+    },
+    {
+      "trait": "boss",
+      "reward": 165,
+      "speed": 0.58,
+      "sizePx": 120,
+      "id": "enemy-miniboss",
+      "summonCooldownSec": 9,
+      "hp": 5500,
+      "leakDamage": 15,
+      "modeTag": "legacy",
+      "summonEnemyId": "enemy-demon",
+      "spriteKey": "warden",
+      "color": "#7e22ce",
+      "shieldHp": 500,
+      "name": "Warden",
+      "bossTier": "miniboss",
+      "accentColor": "#dc2626"
+    },
+    {
+      "bossTier": "boss",
+      "shieldHp": 2000,
+      "summonEnemyId": "enemy-quick",
+      "spriteKey": "gravedigger",
+      "hp": 20000,
+      "leakDamage": 25,
+      "accentColor": "#e879f9",
+      "trait": "boss",
+      "speed": 0.66,
+      "id": "enemy-boss",
+      "reward": 320,
+      "modeTag": "legacy",
+      "summonCooldownSec": 7.5,
+      "sizePx": 200,
+      "color": "#991b1b",
+      "name": "Grave Digger"
+    },
+    {
+      "name": "The Locust",
+      "accentColor": "#7f1d1d",
+      "leakDamage": 3,
+      "spriteKey": "normal",
+      "sizePx": 86,
+      "speed": 0.95,
+      "modeTag": "legacy",
+      "id": "enemy-insane-locust",
+      "color": "#18181b",
+      "trait": "normal",
+      "hp": 24,
+      "reward": 26
+    },
+    {
+      "accentColor": "#991b1b",
+      "hp": 16,
+      "modeTag": "legacy",
+      "id": "enemy-insane-skitterer",
+      "name": "The Skitterer",
+      "reward": 30,
+      "trait": "quick",
+      "speed": 2.85,
+      "color": "#27272a",
+      "sizePx": 38,
+      "leakDamage": 3,
+      "spriteKey": "quick"
+    },
+    {
+      "speed": 0.85,
+      "color": "#18181b",
+      "name": "The Husk",
+      "trait": "heavy",
+      "hp": 95,
+      "modeTag": "legacy",
+      "sizePx": 56,
+      "id": "enemy-insane-husk",
+      "leakDamage": 6,
+      "reward": 65,
+      "spriteKey": "heavy",
+      "accentColor": "#52525b"
+    }
+  ]
+}
