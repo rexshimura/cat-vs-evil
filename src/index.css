@@ -1,0 +1,371 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --bg-deep: #151219;
+  --wood-plum: #594a63;
+  --wood-plum-dark: #3f3347;
+  --wood-oak: #c4975c;
+  --wood-oak-dark: #876035;
+  --parchment: #f3e6cb;
+  --parchment-deep: #e6d4b1;
+  --ink: #241c29;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-deep);
+  color: #f4f4f5;
+  font-family: var(--font-sans);
+}
+
+.font-pixel {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pixel-canvas {
+  image-rendering: auto;
+}
+
+/* =====================================================
+   CAT vs EVIL — UI ASSET PACK v2 (Storybook Wood & Parchment)
+   ===================================================== */
+
+.pixel-panel {
+  background: linear-gradient(180deg, #4b3e54 0%, #362c3d 100%);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.12),
+    0 5px 0 #19131d;
+}
+
+.pixel-card {
+  background: linear-gradient(180deg, #3c3144 0%, #2d2433 100%);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.09),
+    0 4px 0 #19131d;
+}
+
+.ui-wood-frame {
+  background: linear-gradient(180deg, #645370 0%, #46394f 100%);
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  padding: 10px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.16),
+    0 8px 0 #1b141f,
+    0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.ui-parchment {
+  background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-deep) 100%);
+  border: 2.5px solid var(--wood-oak-dark);
+  border-radius: 14px;
+  color: #2b211c;
+  box-shadow: inset 0 2px 10px rgba(135, 96, 53, 0.22);
+}
+
+.ui-currency-pill {
+  background: linear-gradient(180deg, #5e4f66 0%, #45394d 100%);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.14),
+    0 3px 0 #19131d;
+}
+
+.ui-hp-frame {
+  background: linear-gradient(180deg, #6b523b 0%, #4d3928 100%);
+  border: 2.5px solid var(--ink);
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.5),
+    0 3px 0 #19131d;
+}
+
+/* 4-State Cat vs Evil Button System (Idle, Bright Glow Hover, Dark Pressed Click, Desaturated Disabled) */
+.pixel-btn {
+  --btn-top: #8f57b2;
+  --btn-bot: #5c3376;
+  --btn-hover-top: #cf56ee;
+  --btn-hover-bot: #912db3;
+  --btn-glow: rgba(196, 82, 235, 0.65);
+  --btn-active-top: #4b2863;
+  --btn-active-bot: #2e173d;
+
+  font-family: var(--font-sans);
+  font-weight: 800;
+  color: #fff9eb;
+  text-shadow: 0 2px 0 rgba(22, 10, 30, 0.75);
+  border-radius: 9999px;
+  border: 3px solid #1b0e24;
+  background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bot) 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.25),
+    0 4px 0 #160b1f;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.14s ease,
+    background 0.14s ease,
+    filter 0.14s ease;
+  cursor: pointer;
+}
+
+/* 2. Hover — Bright Glow */
+.pixel-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--btn-hover-top) 0%, var(--btn-hover-bot) 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.2),
+    0 5px 0 #160b1f,
+    0 0 18px var(--btn-glow);
+}
+
+/* 3. Click — Dark Pressed Appearance */
+.pixel-btn:active:not(:disabled) {
+  background: linear-gradient(180deg, var(--btn-active-top) 0%, var(--btn-active-bot) 100%);
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.45),
+    0 1px 0 #160b1f;
+}
+
+/* 4. Disabled — Desaturated Gray-Purple */
+.pixel-btn:disabled {
+  background: linear-gradient(180deg, #716c7d 0%, #4d4958 100%) !important;
+  color: #d6d3de !important;
+  border-color: #292630;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.25),
+    0 3px 0 #1e1c24;
+  opacity: 0.85;
+  filter: saturate(0.25);
+  cursor: not-allowed;
+}
+
+/* Optional Color Variants sharing the exact 4-state behavior */
+.ui-btn-purple {
+  --btn-top: #8f57b2;
+  --btn-bot: #5c3376;
+  --btn-hover-top: #cf56ee;
+  --btn-hover-bot: #912db3;
+  --btn-glow: rgba(196, 82, 235, 0.65);
+  --btn-active-top: #4b2863;
+  --btn-active-bot: #2e173d;
+}
+
+.ui-btn-green {
+  --btn-top: #82c65b;
+  --btn-bot: #538c36;
+  --btn-hover-top: #9ae06e;
+  --btn-hover-bot: #65a842;
+  --btn-glow: rgba(130, 214, 88, 0.55);
+  --btn-active-top: #43702b;
+  --btn-active-bot: #2c4c1b;
+}
+
+.ui-btn-red {
+  --btn-top: #de5f57;
+  --btn-bot: #a63631;
+  --btn-hover-top: #f5736b;
+  --btn-hover-bot: #c7423c;
+  --btn-glow: rgba(239, 83, 80, 0.6);
+  --btn-active-top: #852824;
+  --btn-active-bot: #591916;
+}
+
+.ui-btn-gold {
+  --btn-top: #f0c259;
+  --btn-bot: #c48e27;
+  --btn-hover-top: #ffd670;
+  --btn-hover-bot: #dba335;
+  --btn-glow: rgba(245, 196, 81, 0.6);
+  --btn-active-top: #9e711d;
+  --btn-active-bot: #6e4e12;
+  color: #2b211c;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.ui-btn-blue {
+  --btn-top: #749bd0;
+  --btn-bot: #496c9c;
+  --btn-hover-top: #8eb6eb;
+  --btn-hover-bot: #5b82b8;
+  --btn-glow: rgba(116, 155, 208, 0.6);
+  --btn-active-top: #38557d;
+  --btn-active-bot: #253954;
+}
+
+.storybook-plaque {
+  background: linear-gradient(180deg, #645370 0%, #46394f 100%);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.16),
+    0 8px 0 #19131d,
+    0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #241c29;
+}
+::-webkit-scrollbar-thumb {
+  background: #5b4b63;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #776382;
+}
+
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 18px rgba(168, 85, 247, 0.35));
+  }
+  50% {
+    transform: translateY(-6px) scale(1.018);
+    filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 28px rgba(239, 68, 68, 0.42));
+  }
+}
+
+@keyframes logoTwinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.65) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(18deg);
+  }
+}
+
+.animate-logo-float {
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
+.animate-logo-twinkle {
+  animation: logoTwinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes evilEyesPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes logoShineSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  42% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.animate-evil-glow {
+  animation: evilEyesPulse 2s ease-in-out infinite;
+}
+
+.animate-logo-shine {
+  animation: logoShineSweep 4.5s ease-in-out infinite;
+}
+
+@keyframes screenFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes screenHeaderIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes carouselStageIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes controlsFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-screen-fade {
+  animation: screenFadeIn 320ms ease-out both;
+}
+
+.animate-screen-header {
+  animation: screenHeaderIn 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-carousel-stage {
+  animation: carouselStageIn 480ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}
+
+.animate-controls-in {
+  animation: controlsFadeIn 420ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
