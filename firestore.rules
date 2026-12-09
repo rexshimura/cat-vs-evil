@@ -1,0 +1,80 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: gameConfig
+// Document ID: bundle
+// Fields:
+//   - version: int (required, >= 0) - schema/config version number
+//   - maps: list (required, max 100 items) - map definitions
+//   - gamemodes: list (required, max 50 items) - gamemode definitions
+//   - towers: list (required, 1..200 items) - Cat Defender unit definitions
+//   - enemies: list (required, 1..200 items) - Evil enemy unit definitions
+//   - updatedAt: string | timestamp (optional, string max 64 chars) - last update time
+//
+// Note: Firebase Auth sign-in is not yet configured in the client app
+// (Admin Studio writes directly to gameConfig/bundle). Add Firebase Auth
+// and admin role checks before launching broadly to production.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function isValidList(val, minSize, maxSize) {
+      return val is list && val.size() >= minSize && val.size() <= maxSize;
+    }
+
+    function isValidOptionalTimestampOrString(data, field, maxLen) {
+      return !(field in data) ||
+             data[field] is timestamp ||
+             (data[field] is string && data[field].size() > 0 && data[field].size() <= maxLen);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidGameConfigBundle(data) {
+      return hasRequiredFields(data, ['version', 'maps', 'gamemodes', 'towers', 'enemies']) &&
+             hasOnlyAllowedFields(data, ['version', 'maps', 'gamemodes', 'towers', 'enemies', 'updatedAt']) &&
+             data.version is int && data.version >= 0 &&
+             isValidList(data.maps, 0, 100) &&
+             isValidList(data.gamemodes, 0, 50) &&
+             isValidList(data.towers, 1, 200) &&
+             isValidList(data.enemies, 1, 200) &&
+             isValidOptionalTimestampOrString(data, 'updatedAt', 64);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /gameConfig/{docId} {
+      allow read: if true;
+      allow create, update: if docId == 'bundle' && isValidGameConfigBundle(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Default deny all other reads and writes
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
