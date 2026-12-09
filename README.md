@@ -19,15 +19,15 @@ A stylized 2D tower defense game built with **React**, **TypeScript**, **Tailwin
 | :---: | :---: | :---: | :---: | :---: |
 | <img src="public/assets/modes/easy.png" width="76" alt="Easy" /> | <img src="public/assets/modes/casual.png" width="76" alt="Casual" /> | <img src="public/assets/modes/hell.png" width="76" alt="Hell" /> | <img src="public/assets/modes/fallen.png" width="76" alt="Fallen" /> | <img src="public/assets/modes/anomaly.png" width="76" alt="Anomaly" /> |
 
-### Wave Types
-| Normal | Special | Miniboss | Boss | Hidden (Secret) |
+### Map Difficulties
+| Easy | Normal | Hard | Insane | Nightmare |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="public/assets/waves/wave-normal.png" width="56" alt="Normal Wave" /> | <img src="public/assets/waves/wave-special.png" width="56" alt="Special Wave" /> | <img src="public/assets/waves/wave-miniboss.png" width="56" alt="Miniboss Wave" /> | <img src="public/assets/waves/wave-boss.png" width="56" alt="Boss Wave" /> | <img src="public/assets/waves/wave-hidden.png" width="56" alt="Hidden Wave" /> |
+| <img src="public/assets/difficulty/diff-1.png" width="56" alt="Easy" /> | <img src="public/assets/difficulty/diff-2.png" width="56" alt="Normal" /> | <img src="public/assets/difficulty/diff-3.png" width="56" alt="Hard" /> | <img src="public/assets/difficulty/diff-4.png" width="56" alt="Insane" /> | <img src="public/assets/difficulty/diff-5.png" width="56" alt="Nightmare" /> |
 
-### Currencies & Cat Skills
-| Paw Coins | Fish Gems | Scout Quickdraw | Sniper Headshot |
-| :---: | :---: | :---: | :---: |
-| <img src="public/assets/currency/paw-coin.png" width="48" alt="Paw Coin" /> | <img src="public/assets/currency/fish-gem.png" width="48" alt="Fish Gem" /> | <img src="public/assets/skills/skill-scout.png" width="48" alt="Quickdraw" /> | <img src="public/assets/skills/skill-sniper.png" width="48" alt="Headshot" /> |
+### Currencies
+| Paw Coins | Fish Gems |
+| :---: | :---: |
+| <img src="public/assets/currency/paw-coin.png" width="48" alt="Paw Coin" /> | <img src="public/assets/currency/fish-gem.png" width="48" alt="Fish Gem" /> |
 
 ---
 
