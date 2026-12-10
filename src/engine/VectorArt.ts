@@ -51,6 +51,22 @@ export function getTowerMuzzleOffsets(
     }));
   }
 
+  if (towerId === 'tower-minigunner') {
+    const dir = facingLeft ? 1 : -1;
+    const byPhase: Record<number, { px: number; py: number }[]> = {
+      0: [{ px: -21.9, py: 3.5 }],
+      1: [{ px: -21.9, py: 4.4 }],
+      2: [{ px: -22.2, py: 5.4 }],
+      3: [{ px: -22.5, py: 6.4 }],
+      4: [{ px: -23.9, py: 7.7 }],
+    };
+    const pts = byPhase[Math.max(0, Math.min(4, phase))] ?? byPhase[0];
+    return pts.map((p) => ({
+      dx: (p.px * dir) / tileSize,
+      dy: p.py / tileSize,
+    }));
+  }
+
   if (towerId === 'tower-demoman') {
     const dir = facingLeft ? 1 : -1;
     const byPhase: Record<number, { px: number; py: number }[]> = {
@@ -83,6 +99,12 @@ const sniperIdleSprites: Record<number, HTMLImageElement> = {};
 const sniperShootSprites: Record<number, HTMLImageElement> = {};
 const democatIdleSprites: Record<number, HTMLImageElement> = {};
 const democatShootSprites: Record<number, HTMLImageElement> = {};
+const minigunnerIdleSprites: Record<number, HTMLImageElement> = {};
+const minigunnerShootSprites: Record<number, HTMLImageElement> = {};
+const tycoonIdle1Sprites: Record<number, HTMLImageElement> = {};
+const tycoonIdle2Sprites: Record<number, HTMLImageElement> = {};
+const tycoonIdle3Sprites: Record<number, HTMLImageElement> = {};
+const tycoonCashSprites: Record<number, HTMLImageElement> = {};
 let democatGrenadeSprite: HTMLImageElement | null = null;
 const enemySprites: Record<string, HTMLImageElement> = {};
 
@@ -628,6 +650,79 @@ function getDemocatImage(phase: number, shooting: boolean): HTMLImageElement | n
   return idle && idle.complete && idle.naturalWidth > 0 ? idle : null;
 }
 
+function getMinigunnerImage(phase: number, shooting: boolean): HTMLImageElement | null {
+  if (typeof Image === 'undefined') return null;
+  const idx = Math.max(0, Math.min(4, phase));
+  if (!shooting) {
+    if (!minigunnerIdleSprites[idx]) {
+      const img = new Image();
+      img.src = `/assets/minigunner/phase${idx}.png`;
+      minigunnerIdleSprites[idx] = img;
+    }
+    const idle = minigunnerIdleSprites[idx];
+    return idle.complete && idle.naturalWidth > 0 ? idle : null;
+  }
+
+  if (!minigunnerShootSprites[idx]) {
+    const img = new Image();
+    img.src = `/assets/minigunner/phase${idx}_shoot.png`;
+    minigunnerShootSprites[idx] = img;
+  }
+  const img = minigunnerShootSprites[idx];
+  if (img.complete && img.naturalWidth > 0) return img;
+  const idle = minigunnerIdleSprites[idx];
+  return idle && idle.complete && idle.naturalWidth > 0 ? idle : null;
+}
+
+function getTycoonImage(
+  phase: number,
+  givingCash: boolean,
+  timeMs = 0,
+  animSeed = 0
+): HTMLImageElement | null {
+  const idx = Math.max(0, Math.min(3, phase));
+  if (!tycoonIdle1Sprites[idx]) {
+    const img = new Image();
+    img.src = `/assets/tycoon/phase${idx}.png`;
+    tycoonIdle1Sprites[idx] = img;
+  }
+  if (!tycoonIdle2Sprites[idx]) {
+    const img = new Image();
+    img.src = `/assets/tycoon/phase${idx}_idle2.png`;
+    tycoonIdle2Sprites[idx] = img;
+  }
+  if (idx >= 2 && !tycoonIdle3Sprites[idx]) {
+    const img = new Image();
+    img.src = `/assets/tycoon/phase${idx}_idle3.png`;
+    tycoonIdle3Sprites[idx] = img;
+  }
+  if (!tycoonCashSprites[idx]) {
+    const img = new Image();
+    img.src = `/assets/tycoon/phase${idx}_cash.png`;
+    tycoonCashSprites[idx] = img;
+  }
+
+  if (givingCash) {
+    const cashImg = tycoonCashSprites[idx];
+    if (cashImg.complete && cashImg.naturalWidth > 0) return cashImg;
+  }
+
+  const idle1 = tycoonIdle1Sprites[idx];
+  const idle2 = tycoonIdle2Sprites[idx];
+  const idle3 = tycoonIdle3Sprites[idx];
+
+  if (idx >= 2) {
+    const step = Math.floor((timeMs + animSeed * 170) / 400) % 4;
+    const candidate = step === 1 ? idle2 : step === 3 ? idle3 : idle1;
+    if (candidate && candidate.complete && candidate.naturalWidth > 0) return candidate;
+  } else {
+    const step = Math.floor((timeMs + animSeed * 170) / 520) % 2;
+    const candidate = step === 1 ? idle2 : idle1;
+    if (candidate && candidate.complete && candidate.naturalWidth > 0) return candidate;
+  }
+  return idle1.complete && idle1.naturalWidth > 0 ? idle1 : null;
+}
+
 // Preload all Scout, Sniper, Democat & Enemy sprites immediately in browser
 if (typeof Image !== 'undefined') {
   getDemocatGrenadeImage();
@@ -653,6 +748,12 @@ if (typeof Image !== 'undefined') {
     getSniperImage(i, true);
     getDemocatImage(i, false);
     getDemocatImage(i, true);
+    getMinigunnerImage(i, false);
+    getMinigunnerImage(i, true);
+    if (i <= 3) {
+      getTycoonImage(i, false, 0);
+      getTycoonImage(i, true, 0);
+    }
   }
 }
 
@@ -688,39 +789,90 @@ export function drawCatUnit(
     ctx.stroke();
   }
 
-  // Use custom Scout, Sniper & Democat PNG assets for idle & shooting/throwing states (phases 0..4)
-  if (towerId === 'tower-scout' || towerId === 'tower-sniper' || towerId === 'tower-demoman') {
+  // Use custom Scout, Sniper, Democat, Minigunner & Tycoon PNG assets for idle & shooting/throwing/cash states
+  if (
+    towerId === 'tower-scout' ||
+    towerId === 'tower-sniper' ||
+    towerId === 'tower-demoman' ||
+    towerId === 'tower-minigunner' ||
+    towerId === 'tower-tycoon'
+  ) {
     const isSniper = towerId === 'tower-sniper';
     const isDemo = towerId === 'tower-demoman';
+    const isMini = towerId === 'tower-minigunner';
+    const isTycoon = towerId === 'tower-tycoon';
     const isShooting = fireFlash > 0.01;
     const img = isSniper
       ? getSniperImage(phase, isShooting)
       : isDemo
         ? getDemocatImage(phase, isShooting)
-        : getScoutImage(phase, isShooting, lastMuzzleIndex);
+        : isMini
+          ? getMinigunnerImage(phase, isShooting)
+          : isTycoon
+            ? getTycoonImage(phase, isShooting, timeMs, animSeed)
+            : getScoutImage(phase, isShooting, lastMuzzleIndex);
     if (img) {
-      const sniperH = [55, 55, 55.8, 55.6, 60.2];
-      const demoH = [53, 53, 53.6, 54, 58.3];
-      const scoutH = [50, 50, 50.4, 50.4, 54];
-      const idx = Math.max(0, Math.min(4, phase));
-      const targetH = isSniper ? sniperH[idx] : isDemo ? demoH[idx] : scoutH[idx];
-      const targetW = (img.naturalWidth / img.naturalHeight) * targetH;
+      // NOTE FOR FUTURE CATS: Keep cat body/head/ears measurement identical across all cat PNGs
+      // (base LVL 0 targetH = 51 for tight-cropped sprites; increase only to offset extra hat/padding).
+      const sniperH = [51, 51, 51.8, 51.6, 56];
+      const demoH = [51, 51, 51.6, 52, 56];
+      const miniH = [51, 51, 51.5, 52, 55.5];
+      const tycoonH = [53.5, 54.5, 56.5, 58.5];
+      const scoutH = [51, 51, 51.4, 51.4, 55];
+      const idx = Math.max(0, Math.min(isTycoon ? 3 : 4, phase));
+      const targetH = isSniper
+        ? sniperH[idx]
+        : isDemo
+          ? demoH[idx]
+          : isMini
+            ? miniH[idx]
+            : isTycoon
+              ? tycoonH[idx]
+              : scoutH[idx];
+      const targetW = (img.naturalWidth / img.naturalHeight) * targetH * (isMini ? 1.12 : 1);
 
       // Idle breathing (upright, grounded at paws)
       const idlePhase = timeMs * 0.0055 + animSeed;
       const breath = Math.sin(idlePhase);
+
+      if (isTycoon) {
+        const cashPulse = isShooting ? Math.min(1, fireFlash / 0.3) : 0;
+        const hopY = isShooting ? -Math.abs(Math.sin(timeMs * 0.018 + animSeed)) * 5.5 * cashPulse : 0;
+        const bounce = isShooting ? Math.sin(timeMs * 0.032 + animSeed) * 0.045 * cashPulse : 0;
+
+        if (isShooting) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.fillStyle = `rgba(250, 204, 21, ${0.26 * cashPulse})`;
+          ctx.beginPath();
+          ctx.arc(0, -6, 26, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.save();
+        const anchorY = 19;
+        ctx.translate(0, anchorY + hopY);
+        ctx.scale(1 + breath * 0.022 + bounce, 1 - breath * 0.028 - bounce);
+        ctx.drawImage(img, -targetW / 2, -targetH, targetW, targetH);
+        ctx.restore();
+        ctx.restore();
+        return;
+      }
 
       // Action motion (0..1): Democat LVL 0-3 does a snappy forward throw lunge; LVL 4 & guns recoil back
       const action = Math.max(0, Math.min(1, fireFlash / 0.16));
       const actionEase = action * action;
       const isThrowing = isDemo && phase < 4;
 
+      const recoilScale = isSniper || isDemo ? 0.08 : isMini ? 0.015 : 0.06;
+      const recoilScaleY = isSniper || isDemo ? 0.07 : isMini ? 0.015 : 0.06;
       const scaleX = isThrowing
         ? 1 + breath * 0.025 + actionEase * 0.07
-        : 1 + breath * 0.025 - actionEase * (isSniper || isDemo ? 0.08 : 0.06);
+        : 1 + breath * 0.025 - actionEase * recoilScale;
       const scaleY = isThrowing
         ? 1 - breath * 0.032 - actionEase * 0.05
-        : 1 - breath * 0.032 + actionEase * (isSniper || isDemo ? 0.07 : 0.06);
+        : 1 - breath * 0.032 + actionEase * recoilScaleY;
 
       ctx.save();
       // Uploaded sprites naturally face LEFT; flip horizontally when aiming RIGHT
@@ -728,13 +880,15 @@ export function drawCatUnit(
 
       // Anchor at bottom paws (y = 0 in local space)
       const anchorY = 19;
-      const kickX = isThrowing ? -actionEase * 5.5 : actionEase * (isSniper || isDemo ? 5.5 : 4);
+      const kickX = isThrowing
+        ? -actionEase * 5.5
+        : actionEase * (isSniper || isDemo ? 5.5 : isMini ? 1.5 : 4);
       const hopY = isThrowing ? -Math.sin(action * Math.PI) * 3.5 : 0;
       ctx.translate(kickX, anchorY + hopY);
       ctx.scale(scaleX, scaleY);
 
-      // Center paws over shadow (Sniper & Democat sprites include left throw/muzzle padding)
-      const offsetX = isSniper ? -3.5 : isDemo ? -3.2 : 0;
+      // Center paws over shadow (Sniper, Democat & Minigunner sprites include left muzzle padding)
+      const offsetX = isSniper ? -3.5 : isDemo ? -3.2 : isMini ? -3.2 : 0;
       ctx.drawImage(img, -targetW / 2 + offsetX, -targetH, targetW, targetH);
 
       ctx.restore();
@@ -1723,69 +1877,74 @@ function drawEnemyUnitBody(
       return;
     }
 
-    // Helper: 3D perspective orbiting cyan shield crystals (back layer behind sprite, front layer in front)
+    // Helper: 3D perspective orbiting yellow holographic shield panels (back layer behind sprite, front layer in front)
     const drawOrbitingShield = (layer: 'back' | 'front', centerY: number, rx: number, ry: number) => {
       if (!hasShield) return;
       ctx.save();
-      const shardCount = 4;
-      const baseAngle = t * 2.2;
+      const panelCount = 3;
+      const baseAngle = t * 2.0;
+      const effRx = Math.max(12, Math.min(rx * 0.74, 21));
+      const effRy = Math.max(5, ry * 0.78);
 
-      // Subtle tilted energy ribbon arc
-      ctx.strokeStyle = layer === 'back' ? 'rgba(34, 211, 238, 0.24)' : 'rgba(103, 232, 249, 0.42)';
-      ctx.lineWidth = layer === 'back' ? 1.4 : 1.8;
+      // Subtle tilted golden-yellow holographic energy ring
+      ctx.strokeStyle = layer === 'back' ? 'rgba(234, 179, 8, 0.26)' : 'rgba(253, 224, 71, 0.52)';
+      ctx.lineWidth = layer === 'back' ? 1.3 : 1.6;
       ctx.beginPath();
       if (layer === 'back') {
-        ctx.ellipse(0, centerY, rx, ry, 0, Math.PI, Math.PI * 2);
+        ctx.ellipse(0, centerY, effRx, effRy, 0, Math.PI, Math.PI * 2);
       } else {
-        ctx.ellipse(0, centerY, rx, ry, 0, 0, Math.PI);
+        ctx.ellipse(0, centerY, effRx, effRy, 0, 0, Math.PI);
       }
       ctx.stroke();
 
-      // Orbiting faceted cyan shield shards
-      for (let i = 0; i < shardCount; i++) {
-        const a = baseAngle + (i * Math.PI * 2) / shardCount;
+      // Orbiting translucent yellow holographic shield plates
+      for (let i = 0; i < panelCount; i++) {
+        const a = baseAngle + (i * Math.PI * 2) / panelCount;
         const sinA = Math.sin(a);
         const isFront = sinA >= 0;
         if ((layer === 'front') !== isFront) continue;
 
-        const sx = Math.cos(a) * rx;
-        const sy = centerY + sinA * ry;
-        const depthScale = 0.72 + (sinA + 1) * 0.22;
-        const sw = 4.2 * depthScale;
-        const sh = 6.2 * depthScale;
+        const sx = Math.cos(a) * effRx;
+        const sy = centerY + sinA * effRy;
+        const depthScale = 0.72 + (sinA + 1) * 0.18;
+        const pw = 4.2 * depthScale;
+        const ph = 5.4 * depthScale;
 
         ctx.save();
         ctx.translate(sx, sy);
         ctx.globalAlpha = isFront ? 0.92 : 0.42;
-        // Soft cyan glow
-        ctx.fillStyle = 'rgba(34, 211, 238, 0.35)';
+
+        // Soft golden holographic aura
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.28)';
         ctx.beginPath();
-        ctx.arc(0, 0, sh * 1.15, 0, Math.PI * 2);
+        ctx.arc(0, 0, ph * 1.18, 0, Math.PI * 2);
         ctx.fill();
 
-        // Faceted shield diamond shard
-        ctx.fillStyle = isFront ? '#67e8f9' : '#0891b2';
-        ctx.strokeStyle = '#0e7490';
-        ctx.lineWidth = 1;
+        // Holographic shield silhouette (flat-top crest with tapered bottom)
+        ctx.fillStyle = isFront ? 'rgba(253, 224, 71, 0.46)' : 'rgba(202, 138, 4, 0.42)';
+        ctx.strokeStyle = isFront ? '#fef08a' : '#ca8a04';
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.moveTo(0, -sh);
-        ctx.lineTo(sw, -sh * 0.2);
-        ctx.lineTo(0, sh);
-        ctx.lineTo(-sw, -sh * 0.2);
+        ctx.moveTo(-pw, -ph * 0.65);
+        ctx.lineTo(0, -ph * 0.9);
+        ctx.lineTo(pw, -ph * 0.65);
+        ctx.lineTo(pw * 0.85, ph * 0.25);
+        ctx.lineTo(0, ph * 0.95);
+        ctx.lineTo(-pw * 0.85, ph * 0.25);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
-        // Crisp white specular highlight on front shards
+        // Holographic scanline bars inside the shield plate
         if (isFront) {
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+          ctx.lineWidth = 0.85;
           ctx.beginPath();
-          ctx.moveTo(0, -sh * 0.7);
-          ctx.lineTo(sw * 0.45, -sh * 0.2);
-          ctx.lineTo(0, sh * 0.15);
-          ctx.lineTo(-sw * 0.45, -sh * 0.2);
-          ctx.closePath();
-          ctx.fill();
+          ctx.moveTo(-pw * 0.58, -ph * 0.22);
+          ctx.lineTo(pw * 0.58, -ph * 0.22);
+          ctx.moveTo(-pw * 0.44, ph * 0.14);
+          ctx.lineTo(pw * 0.44, ph * 0.14);
+          ctx.stroke();
         }
         ctx.restore();
       }
@@ -3887,11 +4046,11 @@ function drawEnemyUnitBody(
     ctx.stroke();
   }
 
-  // Translucent pulsing energy shield bubble for Shield / Boss with active shield
+  // Translucent pulsing yellow holographic shield bubble for Shield / Boss with active shield
   if (hasShield) {
     const shPulse = 1 + Math.sin(timeMs * 0.009) * 0.04;
-    ctx.strokeStyle = '#22d3ee';
-    ctx.fillStyle = 'rgba(34, 211, 238, 0.16)';
+    ctx.strokeStyle = '#facc15';
+    ctx.fillStyle = 'rgba(250, 204, 21, 0.16)';
     ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.arc(0, 0, (r + 4.5) * shPulse, 0, Math.PI * 2);

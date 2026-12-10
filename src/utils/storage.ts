@@ -1,6 +1,6 @@
 import { doc, onSnapshot, setDoc } from 'firebase/firestore';
 import { BUNDLE_VERSION } from '../config/unitBalance';
-import { DEFAULT_ENEMIES, DEFAULT_TOWERS, createDefaultBundle } from '../data/defaults';
+import { DEFAULT_ENEMIES, DEFAULT_GAMEMODES, DEFAULT_TOWERS, createDefaultBundle } from '../data/defaults';
 import { db } from '../firebase/config';
 import { GameDataBundle } from '../types/game';
 
@@ -119,13 +119,59 @@ function mergeNewDefaultEnemies(enemies: GameDataBundle['enemies']): GameDataBun
   return next;
 }
 
-function mergeDefaultTowerLimits(towers: GameDataBundle['towers']): GameDataBundle['towers'] {
+export function mergeDefaultTowerLimits(towers: GameDataBundle['towers']): GameDataBundle['towers'] {
   const defaultMap = new Map(DEFAULT_TOWERS.map((t) => [t.id, t]));
-  return towers.map((t) => {
-    if (t.maxPlacements !== undefined) return t;
-    const def = defaultMap.get(t.id);
-    return def?.maxPlacements !== undefined ? { ...t, maxPlacements: def.maxPlacements } : t;
+  const next = towers.map((t) => {
+    let updated = t;
+    if (updated.id === 'tower-tycoon' && updated.attackType !== 'farm') {
+      updated = { ...updated, attackType: 'farm' };
+    }
+    if (updated.maxPlacements !== undefined) return updated;
+    const def = defaultMap.get(updated.id);
+    return def?.maxPlacements !== undefined ? { ...updated, maxPlacements: def.maxPlacements } : updated;
   });
+  // Ensure newly added Minigunner and Tycoon are available in existing saved bundles
+  if (!next.some((t) => t.id === 'tower-minigunner')) {
+    const miniDef = defaultMap.get('tower-minigunner');
+    if (miniDef) {
+      const demoIdx = next.findIndex((t) => t.id === 'tower-demoman');
+      next.splice(demoIdx >= 0 ? demoIdx + 1 : next.length, 0, structuredClone(miniDef));
+    }
+  }
+  if (!next.some((t) => t.id === 'tower-tycoon')) {
+    const tycoonDef = defaultMap.get('tower-tycoon');
+    if (tycoonDef) {
+      const miniIdx = next.findIndex((t) => t.id === 'tower-minigunner');
+      next.splice(miniIdx >= 0 ? miniIdx + 1 : next.length, 0, structuredClone(tycoonDef));
+    }
+  }
+  return next;
+}
+
+const WAVES_LOCAL_MIGRATED_KEY = 'cat_vs_evil_waves_local_v3';
+const WAVES_CLOUD_MIGRATED_KEY = 'cat_vs_evil_waves_cloud_v3';
+
+function migrateGamemodeWaveCounts(
+  gamemodes: GameDataBundle['gamemodes'],
+  flagKey: string
+): GameDataBundle['gamemodes'] {
+  if (typeof localStorage === 'undefined' || localStorage.getItem(flagKey)) {
+    return gamemodes;
+  }
+  const defaultMap = new Map(DEFAULT_GAMEMODES.map((g) => [g.id, g]));
+  const updated = gamemodes.map((mode) => {
+    const def = defaultMap.get(mode.id);
+    if (!def) return mode;
+    const targetCount = def.waves.length;
+    if (mode.waves.length === targetCount) return mode;
+    if (mode.waves.length > targetCount) {
+      return { ...mode, description: def.description, waves: mode.waves.slice(0, targetCount) };
+    }
+    const extra = def.waves.slice(mode.waves.length);
+    return { ...mode, description: def.description, waves: [...mode.waves, ...extra] };
+  });
+  localStorage.setItem(flagKey, '1');
+  return updated;
 }
 
 function hydrateFromFirestore(data: Partial<GameDataBundle>): GameDataBundle {
@@ -133,7 +179,7 @@ function hydrateFromFirestore(data: Partial<GameDataBundle>): GameDataBundle {
   return {
     version: decoded.version ?? BUNDLE_VERSION,
     maps: decoded.maps ?? [],
-    gamemodes: decoded.gamemodes ?? [],
+    gamemodes: migrateGamemodeWaveCounts(decoded.gamemodes ?? [], WAVES_CLOUD_MIGRATED_KEY),
     towers: mergeDefaultTowerLimits(decoded.towers ?? []),
     enemies: mergeNewDefaultEnemies(decoded.enemies ?? []),
   };
@@ -166,7 +212,7 @@ export function loadGameData(): GameDataBundle {
       maps: Array.isArray(parsed.maps) && parsed.maps.length > 0 ? parsed.maps : defaults.maps,
       gamemodes:
         Array.isArray(parsed.gamemodes) && parsed.gamemodes.length > 0
-          ? parsed.gamemodes
+          ? migrateGamemodeWaveCounts(parsed.gamemodes, WAVES_LOCAL_MIGRATED_KEY)
           : defaults.gamemodes,
       towers:
         Array.isArray(parsed.towers) && parsed.towers.length > 0
@@ -260,7 +306,11 @@ export async function loadGameDataFromServer(): Promise<GameDataBundle | null> {
     if (!res.ok) return null;
     const parsed = (await res.json()) as Partial<GameDataBundle>;
     if (!isValidBundle(parsed)) return null;
-    const bundle = parsed as GameDataBundle;
+    const rawBundle = parsed as GameDataBundle;
+    const bundle: GameDataBundle = {
+      ...rawBundle,
+      towers: mergeDefaultTowerLimits(rawBundle.towers),
+    };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(bundle));
     return bundle;
   } catch {

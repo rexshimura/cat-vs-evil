@@ -16,6 +16,14 @@ import { drawEnemySpawnBurst, renderMapAtmosphericEffects, renderMapTiles } from
 import { drawEnemyUnit, getEnemySpriteHeight } from '../../engine/VectorArt';
 import { EnemyConfig, EnemyModifier, GridPoint, MapConfig, TileType, WaveConfig, WaveSpawnEntry } from '../../types/game';
 import { EnemyAvatar } from '../EnemyAvatar';
+import {
+  ENEMY_BUNDLES,
+  EnemyBundleId,
+  EnemySortMode,
+  getEnemyBundleId,
+  sortEnemies,
+  SortDirection,
+} from './enemyBundles';
 
 const MODIFIER_OPTIONS: { id: EnemyModifier; label: string; activeCls: string }[] = [
   { id: 'bloated', label: 'Bloated', activeCls: 'border-orange-400 bg-orange-500/25 text-orange-200' },
@@ -127,6 +135,9 @@ export const WaveTimelineEditor: React.FC<Props> = ({ wave, enemies, onChangeWav
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [simSpeed, setSimSpeed] = useState<1 | 2 | 4>(1);
   const [dragOverNewTrack, setDragOverNewTrack] = useState<boolean>(false);
+  const [bundleFilter, setBundleFilter] = useState<'all' | EnemyBundleId>('all');
+  const [sortMode, setSortMode] = useState<EnemySortMode>('default');
+  const [sortDir, setSortDir] = useState<SortDirection>('desc');
   const [contextMenu, setContextMenu] = useState<{
     trackIdx: number;
     x: number;
@@ -1104,14 +1115,82 @@ export const WaveTimelineEditor: React.FC<Props> = ({ wave, enemies, onChangeWav
 
       {/* Draggable Enemy Clip Palette */}
       <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-2.5">
-        <div className="mb-1.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
           <span>Enemy Blocks (Drag onto Timeline or Click to Add at Playhead)</span>
-          <span className="text-[10px] font-normal normal-case text-zinc-500">
-            {(playheadMs / 1000).toFixed(1)}s playhead
-          </span>
+          <div className="flex flex-wrap items-center gap-1.5 normal-case">
+            <span className="text-[10px] font-bold uppercase text-zinc-500">Sort:</span>
+            {(
+              [
+                { id: 'default', label: 'Default' },
+                { id: 'hp', label: 'HP' },
+                { id: 'speed', label: 'Speed' },
+                { id: 'both', label: 'HP + Speed' },
+              ] as { id: EnemySortMode; label: string }[]
+            ).map((opt) => {
+              const active = sortMode === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    if (active && opt.id !== 'default') {
+                      setSortDir((d) => (d === 'desc' ? 'asc' : 'desc'));
+                    } else {
+                      setSortMode(opt.id);
+                    }
+                  }}
+                  className={`rounded-md border px-2 py-0.5 text-[10px] font-bold transition ${
+                    active
+                      ? 'border-sky-400 bg-sky-500/20 text-sky-200'
+                      : 'border-zinc-700 bg-zinc-950 text-zinc-400 hover:border-zinc-500 hover:text-zinc-200'
+                  }`}
+                >
+                  {opt.label}
+                  {active && opt.id !== 'default' ? (sortDir === 'desc' ? ' ↓' : ' ↑') : ''}
+                </button>
+              );
+            })}
+            <span className="ml-1 text-[10px] font-normal text-zinc-500">
+              {(playheadMs / 1000).toFixed(1)}s playhead
+            </span>
+          </div>
         </div>
-        <div className="flex max-h-28 flex-wrap gap-1.5 overflow-y-auto">
-          {enemies.map((en) => (
+
+        {/* Bundle Filter Tabs */}
+        <div className="mb-2 flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setBundleFilter('all')}
+            className={`rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold transition ${
+              bundleFilter === 'all'
+                ? 'border-white bg-white text-zinc-950'
+                : 'border-zinc-700 bg-zinc-950 text-zinc-300 hover:border-zinc-500'
+            }`}
+          >
+            All ({enemies.length})
+          </button>
+          {ENEMY_BUNDLES.map((b) => {
+            const count = enemies.filter((e) => getEnemyBundleId(e) === b.id).length;
+            const active = bundleFilter === b.id;
+            return (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() => setBundleFilter(b.id)}
+                className={`rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold transition ${
+                  active
+                    ? `${b.badgeClass} ring-1 ring-white/50`
+                    : 'border-zinc-700 bg-zinc-950 text-zinc-300 hover:border-zinc-500'
+                }`}
+              >
+                {b.label} ({count})
+              </button>
+            );
+          })}
+        </div>
+
+        {(() => {
+          const renderChip = (en: EnemyConfig) => (
             <button
               key={en.id}
               type="button"
@@ -1120,7 +1199,7 @@ export const WaveTimelineEditor: React.FC<Props> = ({ wave, enemies, onChangeWav
                 e.dataTransfer.setData('text/plain', en.id);
               }}
               onClick={() => addSpawnGroup(en.id, playheadMs)}
-              title={`Drag onto timeline or click to add ${en.name} at ${(playheadMs / 1000).toFixed(1)}s`}
+              title={`Drag onto timeline or click to add ${en.name} (HP: ${en.hp}${en.shieldHp ? `+${en.shieldHp}` : ''}, Speed: ${en.speed}) at ${(playheadMs / 1000).toFixed(1)}s`}
               className="flex cursor-grab items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-1 text-xs text-zinc-200 transition hover:border-sky-400 hover:bg-zinc-900 active:cursor-grabbing"
             >
               <EnemyAvatar
@@ -1132,10 +1211,55 @@ export const WaveTimelineEditor: React.FC<Props> = ({ wave, enemies, onChangeWav
                 rigConfig={en.rigConfig}
               />
               <span className="font-semibold">{en.name}</span>
+              {sortMode !== 'default' && (
+                <span className="font-mono-num text-[9px] text-zinc-400">
+                  {sortMode === 'hp'
+                    ? `${en.hp + (en.shieldHp ?? 0)}hp`
+                    : sortMode === 'speed'
+                      ? `${en.speed}s`
+                      : `${en.hp + (en.shieldHp ?? 0)}hp·${en.speed}s`}
+                </span>
+              )}
               <Plus className="h-3 w-3 text-sky-400" />
             </button>
-          ))}
-        </div>
+          );
+
+          if (bundleFilter === 'all' && sortMode === 'default') {
+            return (
+              <div className="max-h-44 space-y-2 overflow-y-auto pr-1">
+                {ENEMY_BUNDLES.map((b) => {
+                  const group = enemies.filter((e) => getEnemyBundleId(e) === b.id);
+                  if (group.length === 0) return null;
+                  return (
+                    <div key={b.id}>
+                      <div className="mb-1 flex items-center gap-1.5">
+                        <span
+                          className={`rounded-full border px-2 py-0.5 text-[9px] font-black uppercase ${b.badgeClass}`}
+                        >
+                          {b.label}
+                        </span>
+                        <span className="text-[10px] text-zinc-500">{group.length}</span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">{group.map(renderChip)}</div>
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          }
+
+          const filtered =
+            bundleFilter === 'all'
+              ? enemies
+              : enemies.filter((e) => getEnemyBundleId(e) === bundleFilter);
+          const sorted = sortEnemies(filtered, sortMode, sortDir);
+
+          return (
+            <div className="flex max-h-40 flex-wrap gap-1.5 overflow-y-auto pr-1">
+              {sorted.map(renderChip)}
+            </div>
+          );
+        })()}
       </div>
 
       {/* Floating In-Game-Style Hover Tooltip for Simulator Enemies */}

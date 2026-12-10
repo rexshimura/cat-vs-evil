@@ -32,6 +32,7 @@ export interface PlacedTower {
   burstRemaining: number;
   burstGapTimer: number;
   damageDealt: number;
+  cashGenerated: number;
 }
 
 export interface ActiveEnemy {
@@ -51,6 +52,7 @@ export interface ActiveEnemy {
   summonBurstGap: number;
   hitFlash: number;
   facingRight: boolean;
+  moveAngle: number;
   /** Visual stagger offset across road width (-0.18..+0.18 tiles) to prevent cluttered stacking */
   laneOffset: number;
   /** Per-enemy movement cadence clock (seconds) for burst/pause & box-shove rhythms */
@@ -133,6 +135,13 @@ export class GameEngine {
   public enemies: ActiveEnemy[] = [];
   public projectiles: Projectile[] = [];
   public effects: VisualEffect[] = [];
+  public pawDrops: Array<{
+    id: string;
+    gx: number;
+    gy: number;
+    payout: number;
+    coinCount?: number;
+  }> = [];
 
   public kills: number = 0;
   public totalDamageDealt: number = 0;
@@ -323,12 +332,16 @@ export class GameEngine {
     const skippedWave = this.getCurrentWaveConfig();
     if (skippedWave) {
       const skipReward = Math.round(skippedWave.clearReward * 0.6);
+      const tycoonBonus = this.payoutWaveTowers(0.6);
       this.cash += skipReward;
       this.fishEarned += 10;
       this.waveBanner = {
         title: `WAVE ${skippedWave.waveNumber} SKIPPED!`,
-        subtitle: `60% Paws bonus · Wave ${skippedWave.waveNumber + 1} incoming`,
-        pawsReward: skipReward,
+        subtitle:
+          tycoonBonus > 0
+            ? `60% Paws + $${tycoonBonus} Tycoon · Wave ${skippedWave.waveNumber + 1} incoming`
+            : `60% Paws bonus · Wave ${skippedWave.waveNumber + 1} incoming`,
+        pawsReward: skipReward + tycoonBonus,
         fishReward: 10,
         age: 0,
         duration: 3.4,
@@ -405,13 +418,14 @@ export class GameEngine {
       cooldownRemaining: 0,
       abilityCooldownRemaining: 0,
       buffRemaining: 0,
-      angle: 0,
+      angle: Math.PI,
       fireFlash: 0,
       upgradeFlash: 0,
       lastMuzzleIndex: 0,
       burstRemaining: 0,
       burstGapTimer: 0,
       damageDealt: 0,
+      cashGenerated: 0,
     };
     this.towers.push(tower);
     this.effects.push({
@@ -625,6 +639,7 @@ export class GameEngine {
       const finishedWave = this.getCurrentWaveConfig();
       const isFinalWave = this.currentWaveIndex + 1 >= this.gamemode.waves.length;
       if (finishedWave) {
+        const tycoonBonus = this.payoutWaveTowers(1);
         this.cash += finishedWave.clearReward;
         this.fishEarned += 10;
         this.waveBanner = {
@@ -633,10 +648,12 @@ export class GameEngine {
             : `WAVE ${finishedWave.waveNumber} CLEARED!`,
           subtitle: isFinalWave
             ? 'All waves defeated — Victory in 5s!'
-            : this.autoWave
-              ? 'Next wave starting in 5s...'
-              : 'Ready for the next wave',
-          pawsReward: finishedWave.clearReward,
+            : tycoonBonus > 0
+              ? `+$${tycoonBonus} from Tycoon · ${this.autoWave ? 'Next wave in 5s...' : 'Ready for next wave'}`
+              : this.autoWave
+                ? 'Next wave starting in 5s...'
+                : 'Ready for the next wave',
+          pawsReward: finishedWave.clearReward + tycoonBonus,
           fishReward: isFinalWave ? 60 : 10,
           age: 0,
           duration: 3.6,
@@ -698,7 +715,14 @@ export class GameEngine {
     const shield = (cfg.shieldHp ?? 0) + bonusShield;
     const lane = this.lanes[laneIndex] ?? this.lanes[0] ?? this.map.waypoints;
     let initialFacingRight = true;
+    let initialMoveAngle = 0;
     if (lane && lane.length > 1) {
+      const startIdx = Math.max(0, Math.min(lane.length - 2, waypointIndex));
+      const firstDx = lane[startIdx + 1].x - lane[startIdx].x;
+      const firstDy = lane[startIdx + 1].y - lane[startIdx].y;
+      if (firstDx !== 0 || firstDy !== 0) {
+        initialMoveAngle = Math.atan2(firstDy, firstDx);
+      }
       for (let i = Math.max(0, waypointIndex); i < lane.length - 1; i++) {
         const segDx = lane[i + 1].x - lane[i].x;
         if (segDx !== 0) {
@@ -729,6 +753,7 @@ export class GameEngine {
       summonBurstGap: 0,
       hitFlash: 0,
       facingRight: initialFacingRight,
+      moveAngle: initialMoveAngle,
       laneOffset,
       movePhaseSec: (this.nextEntityId * 0.37) % 2.2,
       modifiers: uniqueMods,
@@ -887,6 +912,9 @@ export class GameEngine {
       if (Math.abs(dx) > 0.005) {
         enemy.facingRight = dx > 0;
       }
+      if (Math.abs(dx) > 0.001 || Math.abs(dy) > 0.001) {
+        enemy.moveAngle = Math.atan2(dy, dx);
+      }
       enemy.movePhaseSec += dtSec;
 
       // Cadence multiplier for authentic stop-and-go Blob movement
@@ -949,6 +977,39 @@ export class GameEngine {
     }
   }
 
+  private payoutWaveTowers(multiplier = 1): number {
+    let totalBonus = 0;
+    for (const tower of this.towers) {
+      const cfg = this.towerConfigs.get(tower.configId);
+      const stats = cfg?.phases[tower.phase];
+      if (!stats?.waveCash || stats.waveCash <= 0) continue;
+      const payout = Math.round(stats.waveCash * multiplier);
+      if (payout <= 0) continue;
+      totalBonus += payout;
+      this.cash += payout;
+      tower.cashGenerated += payout;
+      tower.fireFlash = 1.25;
+      this.pawDrops.push({
+        id: this.genId('paw'),
+        gx: tower.gx + 0.5,
+        gy: tower.gy + 0.5,
+        payout,
+        coinCount: stats.coinDropCount,
+      });
+      this.effects.push({
+        id: this.genId('fx'),
+        kind: 'text',
+        x: tower.gx + 0.5,
+        y: tower.gy + 0.15,
+        text: `+$${payout}`,
+        color: '#facc15',
+        age: 0,
+        duration: 1.35,
+      });
+    }
+    return totalBonus;
+  }
+
   private updateTowers(dtSec: number): void {
     for (const tower of this.towers) {
       const cfg = this.towerConfigs.get(tower.configId);
@@ -960,6 +1021,11 @@ export class GameEngine {
       if (tower.buffRemaining > 0) tower.buffRemaining = Math.max(0, tower.buffRemaining - dtSec);
       if (tower.abilityCooldownRemaining > 0) {
         tower.abilityCooldownRemaining = Math.max(0, tower.abilityCooldownRemaining - dtSec);
+      }
+
+      // Passive economy/farm towers (e.g. Tycoon) do not shoot or rotate
+      if (stats.damage <= 0 || stats.speed <= 0 || stats.range <= 0) {
+        continue;
       }
 
       const effectiveSpeed = tower.buffRemaining > 0 ? stats.speed * 2 : stats.speed;

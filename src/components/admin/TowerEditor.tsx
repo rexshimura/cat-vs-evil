@@ -130,7 +130,7 @@ export const TowerEditor: React.FC<Props> = ({ towers, onChange }) => {
             </div>
           </div>
           <span className="rounded-full border border-[#241c29] bg-[#e8b84b] px-3 py-0.5 text-[10px] font-extrabold uppercase text-[#2b211c]">
-            {selected.unitType} · {selected.attackType}
+            {selected.unitType} · {selected.attackType === 'farm' ? 'Farm Cash' : selected.attackType}
           </span>
         </div>
 
@@ -164,7 +164,7 @@ export const TowerEditor: React.FC<Props> = ({ towers, onChange }) => {
                         : 'border-[#c5ae86] bg-[#fbf2dd] text-[#5b4836] hover:bg-white'
                     }`}
                   >
-                    Shoot
+                    {selected.attackType === 'farm' ? 'Give Cash' : 'Shoot'}
                   </button>
                 </div>
               </div>
@@ -263,6 +263,7 @@ export const TowerEditor: React.FC<Props> = ({ towers, onChange }) => {
                   >
                     <option value="single">Single Target</option>
                     <option value="aoe">AoE Splash</option>
+                    <option value="farm">Farm Cash</option>
                   </select>
                 </div>
                 <div className="col-span-2">
@@ -291,12 +292,26 @@ export const TowerEditor: React.FC<Props> = ({ towers, onChange }) => {
                   <tr className="border-b border-[#c5ae86] bg-[#f3e5c7] text-[11px] font-extrabold uppercase text-[#5b4836]">
                     <th className="px-3 py-2">Phase</th>
                     <th className="px-2 py-2">Cost ($)</th>
-                    <th className="px-2 py-2">Damage</th>
-                    <th className="px-2 py-2">Speed (/s)</th>
-                    <th className="px-2 py-2">DPS</th>
-                    <th className="px-2 py-2">Range</th>
-                    {selected.attackType === 'aoe' && <th className="px-2 py-2">Splash</th>}
-                    <th className="px-2 py-2 text-center">Hidden Det.</th>
+                    {selected.attackType === 'farm' ? (
+                      <>
+                        <th className="px-2 py-2">Amount (Paws)</th>
+                        <th className="px-2 py-2" title="Number of Paw coin icons dropped visually per wave">
+                          Coin FX
+                        </th>
+                        <th className="px-2 py-2">Gain (+Δ)</th>
+                        <th className="px-2 py-2">Payback (Step / Total)</th>
+                        <th className="px-2 py-2">Payout</th>
+                      </>
+                    ) : (
+                      <>
+                        <th className="px-2 py-2">Damage</th>
+                        <th className="px-2 py-2">Speed (/s)</th>
+                        <th className="px-2 py-2">DPS</th>
+                        <th className="px-2 py-2">Range</th>
+                        {selected.attackType === 'aoe' && <th className="px-2 py-2">Splash</th>}
+                        <th className="px-2 py-2 text-center">Hidden Det.</th>
+                      </>
+                    )}
                     <th className="px-2 py-2">Ability Name</th>
                     <th className="px-3 py-2">Ability CD (s)</th>
                   </tr>
@@ -322,59 +337,121 @@ export const TowerEditor: React.FC<Props> = ({ towers, onChange }) => {
                           className="w-20 rounded-md border border-[#c5ae86] bg-white px-2 py-1 font-bold text-[#2b211c] disabled:bg-[#efe1c1] disabled:opacity-50"
                         />
                       </td>
-                      <td className="px-2 py-2">
-                        <NumericInput
-                          min={0}
-                          step={0.5}
-                          value={p.damage}
-                          onChange={(val) => updatePhase(idx, { damage: val })}
-                          className="w-16 rounded-md border border-[#c5ae86] bg-white px-2 py-1 font-bold text-rose-700"
-                        />
-                      </td>
-                      <td className="px-2 py-2">
-                        <NumericInput
-                          min={0.1}
-                          step={0.05}
-                          value={p.speed}
-                          onChange={(val) => updatePhase(idx, { speed: val })}
-                          className="w-16 rounded-md border border-[#c5ae86] bg-white px-2 py-1 font-bold text-sky-700"
-                        />
-                      </td>
-                      <td className="px-2 py-2">
-                        <span className="inline-block rounded-md border border-[#d6c299] bg-[#f3e5c7] px-2 py-1 font-extrabold text-amber-800">
-                          {(p.damage * p.speed).toFixed(1)}
-                        </span>
-                      </td>
-                      <td className="px-2 py-2">
-                        <NumericInput
-                          min={0.5}
-                          step={0.1}
-                          value={p.range}
-                          onChange={(val) => updatePhase(idx, { range: val })}
-                          className="w-16 rounded-md border border-[#c5ae86] bg-white px-2 py-1 font-bold text-emerald-700"
-                        />
-                      </td>
-                      {selected.attackType === 'aoe' && (
-                        <td className="px-2 py-2">
-                          <NumericInput
-                            min={0.5}
-                            step={0.1}
-                            value={p.splashRadius ?? 1.5}
-                            onChange={(val) => updatePhase(idx, { splashRadius: val })}
-                            className="w-16 rounded-md border border-[#c5ae86] bg-white px-2 py-1 font-bold text-amber-700"
-                          />
-                        </td>
+                      {selected.attackType === 'farm' ? (
+                        (() => {
+                          const prevCash = idx > 0 ? (selected.phases[idx - 1].waveCash ?? 0) : 0;
+                          const currCash = p.waveCash ?? 0;
+                          const deltaCash = idx === 0 ? currCash : currCash - prevCash;
+                          const stepCost = idx === 0 ? selected.price : p.upgradeCost;
+                          const totalCost =
+                            selected.price +
+                            selected.phases
+                              .slice(1, idx + 1)
+                              .reduce((sum, ph) => sum + (ph.upgradeCost || 0), 0);
+                          const stepWaves = deltaCash > 0 ? (stepCost / deltaCash).toFixed(2) : '∞';
+                          const totalWaves = currCash > 0 ? (totalCost / currCash).toFixed(2) : '∞';
+                          return (
+                            <>
+                              <td className="px-2 py-2">
+                                <NumericInput
+                                  min={0}
+                                  step={5}
+                                  value={currCash}
+                                  onChange={(val) => updatePhase(idx, { waveCash: val })}
+                                  className="w-24 rounded-md border border-[#c5ae86] bg-white px-2 py-1 font-bold text-amber-700"
+                                />
+                              </td>
+                              <td className="px-2 py-2">
+                                <NumericInput
+                                  min={0}
+                                  max={40}
+                                  step={1}
+                                  value={
+                                    p.coinDropCount ??
+                                    Math.min(7, Math.max(4, Math.round(currCash / 25)))
+                                  }
+                                  onChange={(val) => updatePhase(idx, { coinDropCount: val })}
+                                  className="w-16 rounded-md border border-[#c5ae86] bg-white px-2 py-1 font-bold text-amber-700"
+                                />
+                              </td>
+                              <td className="px-2 py-2">
+                                <span className="font-mono-num inline-block rounded-md border border-[#d6c299] bg-[#f3e5c7] px-2 py-1 text-[11px] font-extrabold text-emerald-700">
+                                  {deltaCash >= 0 ? `+${deltaCash}` : deltaCash}
+                                </span>
+                              </td>
+                              <td className="px-2 py-2">
+                                <span
+                                  title={`Step cost ${stepCost} / +${deltaCash} = ${stepWaves} waves | Total ${totalCost} / ${currCash} = ${totalWaves} waves`}
+                                  className="font-mono-num inline-block rounded-md border border-[#d6c299] bg-[#f3e5c7] px-2 py-1 text-[11px] font-extrabold text-amber-800"
+                                >
+                                  {stepWaves}w / {totalWaves}w
+                                </span>
+                              </td>
+                              <td className="px-2 py-2">
+                                <span className="inline-block rounded-md border border-[#d6c299] bg-[#f3e5c7] px-2.5 py-1 text-[11px] font-extrabold text-[#5b4836]">
+                                  Per Wave
+                                </span>
+                              </td>
+                            </>
+                          );
+                        })()
+                      ) : (
+                        <>
+                          <td className="px-2 py-2">
+                            <NumericInput
+                              min={0}
+                              step={0.5}
+                              value={p.damage}
+                              onChange={(val) => updatePhase(idx, { damage: val })}
+                              className="w-16 rounded-md border border-[#c5ae86] bg-white px-2 py-1 font-bold text-rose-700"
+                            />
+                          </td>
+                          <td className="px-2 py-2">
+                            <NumericInput
+                              min={0.1}
+                              step={0.05}
+                              value={p.speed}
+                              onChange={(val) => updatePhase(idx, { speed: val })}
+                              className="w-16 rounded-md border border-[#c5ae86] bg-white px-2 py-1 font-bold text-sky-700"
+                            />
+                          </td>
+                          <td className="px-2 py-2">
+                            <span className="inline-block rounded-md border border-[#d6c299] bg-[#f3e5c7] px-2 py-1 font-extrabold text-amber-800">
+                              {(p.damage * p.speed).toFixed(1)}
+                            </span>
+                          </td>
+                          <td className="px-2 py-2">
+                            <NumericInput
+                              min={0.5}
+                              step={0.1}
+                              value={p.range}
+                              onChange={(val) => updatePhase(idx, { range: val })}
+                              className="w-16 rounded-md border border-[#c5ae86] bg-white px-2 py-1 font-bold text-emerald-700"
+                            />
+                          </td>
+                          {selected.attackType === 'aoe' && (
+                            <td className="px-2 py-2">
+                              <NumericInput
+                                min={0.5}
+                                step={0.1}
+                                value={p.splashRadius ?? 1.5}
+                                onChange={(val) => updatePhase(idx, { splashRadius: val })}
+                                className="w-16 rounded-md border border-[#c5ae86] bg-white px-2 py-1 font-bold text-amber-700"
+                              />
+                            </td>
+                          )}
+                          <td className="px-2 py-2 text-center">
+                            <input
+                              type="checkbox"
+                              checked={Boolean(p.canSeeHidden)}
+                              onChange={(e) =>
+                                updatePhase(idx, { canSeeHidden: e.target.checked })
+                              }
+                              className="h-4 w-4 accent-[#2f9e44]"
+                            />
+                          </td>
+                        </>
                       )}
-                      <td className="px-2 py-2 text-center">
-                        <input
-                          type="checkbox"
-                          checked={Boolean(p.canSeeHidden)}
-                          onChange={(e) =>
-                            updatePhase(idx, { canSeeHidden: e.target.checked })
-                          }
-                          className="h-4 w-4 accent-[#2f9e44]"
-                        />
-                      </td>
                       <td className="px-2 py-2">
                         <input
                           type="text"

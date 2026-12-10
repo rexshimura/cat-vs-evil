@@ -1,10 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Cloud, CloudOff, Compass, Download, Home, Loader2, Map as MapIcon, Cat, Skull, Swords, RotateCcw, Upload } from 'lucide-react';
+import { createDefaultBundle } from '../../data/defaults';
 import { GameDataBundle } from '../../types/game';
 import {
   CloudSyncState,
   exportGameDataJson,
   importGameDataJson,
+  loadGameDataFromServer,
+  mergeDefaultTowerLimits,
   subscribeSyncState,
 } from '../../utils/storage';
 import { EnemyEditor } from './EnemyEditor';
@@ -50,6 +53,7 @@ export const AdminStudio: React.FC<Props> = ({
     typeof window !== 'undefined' ? getTabFromPath(window.location.pathname) : 'home'
   );
   const [notice, setNotice] = useState<string | null>(null);
+  const [confirmResetOpen, setConfirmResetOpen] = useState(false);
   const [syncState, setSyncState] = useState<CloudSyncState>('idle');
   const [syncError, setSyncError] = useState<string | undefined>();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -99,7 +103,10 @@ export const AdminStudio: React.FC<Props> = ({
     reader.onload = () => {
       try {
         const imported = importGameDataJson(String(reader.result));
-        onUpdateBundle(imported);
+        onUpdateBundle({
+          ...imported,
+          towers: mergeDefaultTowerLimits(imported.towers),
+        });
         setNotice('Imported JSON config successfully.');
       } catch (err) {
         setNotice(err instanceof Error ? err.message : 'Failed to import JSON.');
@@ -197,10 +204,37 @@ export const AdminStudio: React.FC<Props> = ({
             EXPORT
           </button>
           <button
-            onClick={() => {
-              onResetDefaults();
-              setNotice('Reset to defaults.');
+            onClick={async () => {
+              const saved = await loadGameDataFromServer();
+              if (!saved) {
+                setNotice('No saved server backup (/data/game-data.json) found.');
+                return;
+              }
+              if (tab === 'home') {
+                onUpdateBundle(saved);
+                setNotice('Restored all sections from server backup.');
+              } else if (tab === 'maps') {
+                onUpdateBundle({ ...bundle, maps: saved.maps });
+                setNotice('Restored Maps from server backup.');
+              } else if (tab === 'towers') {
+                onUpdateBundle({ ...bundle, towers: mergeDefaultTowerLimits(saved.towers) });
+                setNotice('Restored Cats from server backup.');
+              } else if (tab === 'enemies') {
+                onUpdateBundle({ ...bundle, enemies: saved.enemies });
+                setNotice('Restored Evils from server backup.');
+              } else if (tab === 'gamemodes') {
+                onUpdateBundle({ ...bundle, gamemodes: saved.gamemodes });
+                setNotice('Restored Gamemodes & Waves from server backup.');
+              }
             }}
+            title="Restore the current tab from public/data/game-data.json"
+            className="pixel-btn flex items-center gap-1.5 bg-emerald-700 px-3 py-1.5 text-xs text-white"
+          >
+            <Upload className="h-3.5 w-3.5" />
+            RESTORE SAVED
+          </button>
+          <button
+            onClick={() => setConfirmResetOpen(true)}
             className="pixel-btn flex items-center gap-1.5 bg-red-700 px-3 py-1.5 text-xs text-white"
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -416,6 +450,70 @@ export const AdminStudio: React.FC<Props> = ({
           </div>
         )}
       </div>
+
+      {/* Scoped Reset Confirmation Modal */}
+      {confirmResetOpen && (() => {
+        const labelMap: Record<AdminTab, string> = {
+          home: 'All Admin Data',
+          maps: 'Maps',
+          towers: 'Cats',
+          enemies: 'Evils',
+          gamemodes: 'Gamemodes & Waves',
+        };
+        const targetLabel = labelMap[tab];
+        const handleConfirmReset = () => {
+          if (tab === 'home') {
+            onResetDefaults();
+          } else {
+            const defaults = createDefaultBundle();
+            if (tab === 'maps') onUpdateBundle({ ...bundle, maps: defaults.maps });
+            if (tab === 'towers') onUpdateBundle({ ...bundle, towers: defaults.towers });
+            if (tab === 'enemies') onUpdateBundle({ ...bundle, enemies: defaults.enemies });
+            if (tab === 'gamemodes') onUpdateBundle({ ...bundle, gamemodes: defaults.gamemodes });
+          }
+          setConfirmResetOpen(false);
+          setNotice(`Reset ${targetLabel} to defaults.`);
+        };
+        return (
+          <div
+            onClick={() => setConfirmResetOpen(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm select-none"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-md rounded-2xl border-2 border-zinc-700 bg-zinc-900 p-6 text-white shadow-2xl"
+            >
+              <div className="mb-3 flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-500/20 text-red-400">
+                  <RotateCcw className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-extrabold">Reset {targetLabel}?</h3>
+                  <p className="text-xs text-zinc-400">
+                    {tab === 'home'
+                      ? 'This will reset Maps, Cats, Evils, and Gamemodes to defaults.'
+                      : `Only ${targetLabel} (what is currently on screen) will be reset to defaults.`}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-5 flex justify-end gap-2.5">
+                <button
+                  onClick={() => setConfirmResetOpen(false)}
+                  className="pixel-btn bg-zinc-700 px-4 py-2 text-xs font-extrabold text-white hover:bg-zinc-600"
+                >
+                  No
+                </button>
+                <button
+                  onClick={handleConfirmReset}
+                  className="pixel-btn bg-red-600 px-4 py-2 text-xs font-extrabold text-white hover:bg-red-500"
+                >
+                  Yes, Reset
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 };

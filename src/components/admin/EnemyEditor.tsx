@@ -13,6 +13,15 @@ import { AdminBattlePreview } from './AdminBattlePreview';
 import { EnemySelectDropdown } from './EnemySelectDropdown';
 import { NumericInput } from './NumericInput';
 import { EnemyAvatar } from '../EnemyAvatar';
+import {
+  ENEMY_BUNDLES,
+  EnemyBundleId,
+  EnemySortMode,
+  getEnemyBundleId,
+  getEnemyBundleMeta,
+  sortEnemies,
+  SortDirection,
+} from './enemyBundles';
 
 const RIG_LAYER_LABELS: Record<string, string> = {
   head: 'Head',
@@ -84,6 +93,9 @@ export const EnemyEditor: React.FC<Props> = ({ enemies, onChange }) => {
   const [selectedLayerKey, setSelectedLayerKey] = useState('club');
   const [hitTrigger, setHitTrigger] = useState(0);
   const [previewZoom, setPreviewZoom] = useState(1);
+  const [bundleFilter, setBundleFilter] = useState<'all' | EnemyBundleId>('all');
+  const [sortMode, setSortMode] = useState<EnemySortMode>('default');
+  const [sortDir, setSortDir] = useState<SortDirection>('desc');
   const selected = enemies.find((e) => e.id === selectedId) ?? enemies[0];
 
   const updateEnemy = (id: string, patch: Partial<EnemyConfig>) => {
@@ -105,24 +117,89 @@ export const EnemyEditor: React.FC<Props> = ({ enemies, onChange }) => {
             ROSTER
           </span>
         </div>
-        <div className="max-h-[680px] overflow-y-auto p-2.5">
+
+        {/* Bundle Filter & Sort Controls */}
+        <div className="space-y-1.5 border-b border-[#c7b089] bg-[#e5d4b0] px-2.5 py-2">
+          <div className="flex flex-wrap gap-1">
+            <button
+              type="button"
+              onClick={() => setBundleFilter('all')}
+              className={`rounded-full px-2 py-0.5 text-[9px] font-black uppercase transition ${
+                bundleFilter === 'all'
+                  ? 'bg-[#241c29] text-white'
+                  : 'border border-[#c7b089] bg-[#fbf2dd] text-[#5b4836] hover:bg-white'
+              }`}
+            >
+              All
+            </button>
+            {ENEMY_BUNDLES.map((b) => (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() => setBundleFilter(b.id)}
+                className={`rounded-full px-2 py-0.5 text-[9px] font-black uppercase transition ${
+                  bundleFilter === b.id
+                    ? 'bg-[#5b3f8c] text-white'
+                    : 'border border-[#c7b089] bg-[#fbf2dd] text-[#5b4836] hover:bg-white'
+                }`}
+              >
+                {b.shortLabel}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-1">
+            <span className="text-[9px] font-extrabold uppercase text-[#6e5a44]">Sort:</span>
+            {(
+              [
+                { id: 'default', label: 'Default' },
+                { id: 'hp', label: 'HP' },
+                { id: 'speed', label: 'Spd' },
+                { id: 'both', label: 'Both' },
+              ] as { id: EnemySortMode; label: string }[]
+            ).map((opt) => {
+              const active = sortMode === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    if (active && opt.id !== 'default') {
+                      setSortDir((d) => (d === 'desc' ? 'asc' : 'desc'));
+                    } else {
+                      setSortMode(opt.id);
+                    }
+                  }}
+                  className={`rounded px-1.5 py-0.5 text-[9px] font-extrabold transition ${
+                    active
+                      ? 'bg-[#4b3e54] text-white'
+                      : 'border border-[#c7b089] bg-[#fbf2dd] text-[#5b4836] hover:bg-white'
+                  }`}
+                >
+                  {opt.label}
+                  {active && opt.id !== 'default' ? (sortDir === 'desc' ? '↓' : '↑') : ''}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="max-h-[620px] overflow-y-auto p-2.5">
           <div className="grid grid-cols-2 gap-2">
-          {enemies.map((en) => {
+          {sortEnemies(
+            bundleFilter === 'all'
+              ? enemies
+              : enemies.filter((e) => getEnemyBundleId(e) === bundleFilter),
+            sortMode,
+            sortDir
+          ).map((en) => {
             const isSel = en.id === selected.id;
-            const modeBadge =
-              en.modeTag === 'legacy'
-                ? { text: 'Legacy', cls: 'bg-zinc-700 text-zinc-200' }
-                : en.modeTag === 'insane'
-                  ? { text: 'Insane', cls: 'bg-[#241c29] text-rose-300' }
-                  : en.modeTag === 'hard'
-                    ? { text: 'Hard', cls: 'bg-purple-700 text-purple-100' }
-                    : { text: 'Active', cls: 'bg-emerald-600/95 text-white' };
+            const bundleMeta = getEnemyBundleMeta(en);
             return (
               <button
                 key={en.id}
                 type="button"
                 onClick={() => setSelectedId(en.id)}
-                title={en.name}
+                title={`${en.name} · ${bundleMeta.label} · HP ${en.hp}${en.shieldHp ? `+${en.shieldHp}` : ''} · Spd ${en.speed}`}
                 className={`group relative flex aspect-square items-center justify-center overflow-hidden rounded-xl border-2 p-2 transition ${
                   isSel
                     ? 'border-[#a63631] bg-gradient-to-b from-[#faf2e1] to-[#e6d5b5] shadow-[0_3px_0_rgba(166,54,49,0.35)] ring-1 ring-[#a63631]/40'
@@ -130,10 +207,20 @@ export const EnemyEditor: React.FC<Props> = ({ enemies, onChange }) => {
                 }`}
               >
                 <span
-                  className={`pointer-events-none absolute right-1 top-1 z-10 rounded-full px-1.5 py-[1px] text-[7.5px] font-black uppercase leading-tight tracking-wide shadow-sm ${modeBadge.cls}`}
+                  className={`pointer-events-none absolute right-1 top-1 z-10 rounded-full border px-1.5 py-[1px] text-[7.5px] font-black uppercase leading-tight tracking-wide shadow-sm ${bundleMeta.badgeClass}`}
                 >
-                  {modeBadge.text}
+                  {bundleMeta.shortLabel}
                 </span>
+
+                {sortMode !== 'default' && (
+                  <span className="font-mono-num pointer-events-none absolute left-1 top-1 z-10 rounded bg-[#241c29]/85 px-1 py-[1px] text-[7.5px] font-bold text-amber-200">
+                    {sortMode === 'hp'
+                      ? `${en.hp + (en.shieldHp ?? 0)}`
+                      : sortMode === 'speed'
+                        ? `${en.speed}`
+                        : `${en.hp + (en.shieldHp ?? 0)}/${en.speed}`}
+                  </span>
+                )}
 
                 <EnemyAvatar
                   trait={en.trait}

@@ -35,6 +35,11 @@ class SoundFXManager {
   private masterGain: GainNode | null = null;
   private _sfxMuted = false;
   private _bgmMuted = false;
+  private _bgmVolume = (() => {
+    if (typeof localStorage === 'undefined') return 0.38;
+    const saved = Number(localStorage.getItem('cat_vs_evil_bgm_volume_v1'));
+    return Number.isFinite(saved) ? Math.max(0, Math.min(1, saved)) : 0.38;
+  })();
   private lastPlayed = new Map<SoundName, number>();
   private bgmAudio: HTMLAudioElement | null = null;
   private currentBgm: BgmTrack | null = null;
@@ -60,6 +65,21 @@ class SoundFXManager {
       if (!value && this.bgmAudio.paused) {
         this.bgmAudio.play().catch(() => {});
       }
+    }
+  }
+
+  public get bgmVolume(): number {
+    return this._bgmVolume;
+  }
+
+  public set bgmVolume(value: number) {
+    const clamped = Math.max(0, Math.min(1, value));
+    this._bgmVolume = clamped;
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem('cat_vs_evil_bgm_volume_v1', String(clamped));
+    }
+    if (this.bgmAudio) {
+      this.bgmAudio.volume = clamped;
     }
   }
 
@@ -122,7 +142,7 @@ class SoundFXManager {
     this.currentBgm = track;
     const audio = new Audio(BGM_URLS[track]);
     audio.loop = true;
-    audio.volume = 0.38;
+    audio.volume = this._bgmVolume;
     audio.muted = this._bgmMuted;
     audio.playbackRate = this._bgmPlaybackRate;
     this.bgmAudio = audio;

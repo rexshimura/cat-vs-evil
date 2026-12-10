@@ -514,7 +514,7 @@ export const AlmanacModal: React.FC<Props> = ({
                             : 'border border-[#c7b089] bg-[#efe0bf] text-[#5b4836]'
                         }`}
                       >
-                        Shooting
+                        {selectedTower.attackType === 'farm' ? 'Release' : 'Shooting'}
                       </button>
                     </div>
                   </div>
@@ -534,10 +534,16 @@ export const AlmanacModal: React.FC<Props> = ({
                         {selectedTower.unitType} Unit
                       </span>
                       <span className="inline-flex items-center rounded-full border-2 border-[#241c29] bg-gradient-to-b from-[#f0c259] to-[#c48e27] px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#2b211c] shadow-[0_2px_0_#1b141f]">
-                        {selectedTower.attackType === 'aoe' ? 'AoE Splash' : 'Single Target'}
+                        {selectedTower.attackType === 'aoe'
+                          ? 'AoE Splash'
+                          : selectedTower.attackType === 'farm'
+                            ? 'Farm Cash'
+                            : 'Single Target'}
                       </span>
                       <span className="inline-flex items-center rounded-full border-2 border-[#241c29] bg-gradient-to-b from-[#de5f57] to-[#a63631] px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white shadow-[0_2px_0_#1b141f]">
-                        {selectedTower.id === 'tower-scout'
+                        {selectedTower.attackType === 'farm'
+                          ? 'Economy'
+                          : selectedTower.id === 'tower-scout'
                           ? 'Poke'
                           : selectedTower.id === 'tower-sniper'
                             ? 'Burst'
@@ -580,29 +586,40 @@ export const AlmanacModal: React.FC<Props> = ({
                   const prev = previewPhase > 0 ? selectedTower.phases[previewPhase - 1] : null;
                   const currDps = Number((st.damage * st.speed).toFixed(1));
 
-                  const statRows = [
-                    {
-                      label: 'Damage',
-                      icon: <Swords className="h-4 w-4 text-red-700" />,
-                      prevVal: prev ? prev.damage : null,
-                      currVal: st.damage,
-                      suffix: '',
-                    },
-                    {
-                      label: 'Speed',
-                      icon: <Zap className="h-4 w-4 text-amber-700" />,
-                      prevVal: prev ? prev.speed : null,
-                      currVal: st.speed,
-                      suffix: '/s',
-                    },
-                    {
-                      label: 'Range',
-                      icon: <Crosshair className="h-4 w-4 text-stone-700" />,
-                      prevVal: prev ? prev.range : null,
-                      currVal: st.range,
-                      suffix: '',
-                    },
-                  ];
+                  const isFarm = selectedTower.attackType === 'farm';
+                  const statRows = isFarm
+                    ? [
+                        {
+                          label: 'Amount',
+                          icon: <PawCoinIcon className="h-4 w-4" />,
+                          prevVal: prev ? (prev.waveCash ?? 0) : null,
+                          currVal: st.waveCash ?? 0,
+                          suffix: ' Paws',
+                        },
+                      ]
+                    : [
+                        {
+                          label: 'Damage',
+                          icon: <Swords className="h-4 w-4 text-red-700" />,
+                          prevVal: prev ? prev.damage : null,
+                          currVal: st.damage,
+                          suffix: '',
+                        },
+                        {
+                          label: 'Speed',
+                          icon: <Zap className="h-4 w-4 text-amber-700" />,
+                          prevVal: prev ? prev.speed : null,
+                          currVal: st.speed,
+                          suffix: '/s',
+                        },
+                        {
+                          label: 'Range',
+                          icon: <Crosshair className="h-4 w-4 text-stone-700" />,
+                          prevVal: prev ? prev.range : null,
+                          currVal: st.range,
+                          suffix: '',
+                        },
+                      ];
 
                   const unlockedHidden = Boolean(st.canSeeHidden && !prev?.canSeeHidden);
                   const unlockedAbility = Boolean(st.abilityName && !prev?.abilityName);
@@ -615,7 +632,7 @@ export const AlmanacModal: React.FC<Props> = ({
                         </span>
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-mono-num inline-flex items-center rounded-full border-2 border-[#241c29] bg-gradient-to-b from-[#9d63c4] to-[#653587] px-3.5 py-1 text-xs font-extrabold text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.28),0_2px_0_#1b141f]">
-                            DPS: {currDps}
+                            {isFarm ? `Per Wave: +${st.waveCash ?? 0}` : `DPS: ${currDps}`}
                           </span>
                           <span className="font-mono-num inline-flex items-center gap-1.5 rounded-full border-2 border-[#241c29] bg-gradient-to-b from-[#f0c259] to-[#c48e27] px-3.5 py-1 text-xs font-extrabold text-[#2b211c] shadow-[inset_0_2px_0_rgba(255,255,255,0.35),0_2px_0_#1b141f]">
                             <PawCoinIcon className="h-4 w-4" />
@@ -676,7 +693,7 @@ export const AlmanacModal: React.FC<Props> = ({
                                           }`}
                                         >
                                           {diff > 0 ? `+${diff}` : diff}
-                                          {row.suffix}
+                                          {isFarm ? '' : row.suffix}
                                         </span>
                                       ) : (
                                         <span className="font-mono-num text-[11px] font-bold text-[#9c8468]">

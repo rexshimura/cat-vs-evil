@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, Fish, Flame, PawPrint, Play, Settings, ShoppingBag, Skull, Sparkles } from 'lucide-react';
+import { Backpack, BookOpen, Fish, Flame, PawPrint, Play, Settings, ShoppingBag, Skull, Sparkles } from 'lucide-react';
 import { AdminStudio } from './components/admin/AdminStudio';
 import { AlmanacModal } from './components/AlmanacModal';
 import { FishGemIcon } from './components/CurrencyIcon';
 import { GameView } from './components/GameView';
+import { LoadoutModal } from './components/LoadoutModal';
 import { MapSelect } from './components/MapSelect';
 import { ModeSelect } from './components/ModeSelect';
 import { ShopModal } from './components/ShopModal';
@@ -39,6 +40,7 @@ export function App() {
   const [screen, setScreen] = useState<Screen>(() =>
     isAdminPath() ? 'admin' : isGamePath() ? 'play' : 'menu'
   );
+  const [showLoadout, setShowLoadout] = useState(false);
   const [showAlmanac, setShowAlmanac] = useState(false);
   const [showShop, setShowShop] = useState(false);
   const [selectedWorld, setSelectedWorld] = useState<MapTheme>('grass');
@@ -162,11 +164,33 @@ export function App() {
     if (profile.fish < cost) return;
     if (profile.unlockedTowerIds.includes(tower.id)) return;
     const next: PlayerProfile = {
+      ...profile,
       fish: profile.fish - cost,
       unlockedTowerIds: [...profile.unlockedTowerIds, tower.id],
     };
     setProfile(next);
     saveProfile(next);
+  };
+
+  const handleSelectActiveLoadout = (presetId: string) => {
+    setProfile((prev) => {
+      const next: PlayerProfile = { ...prev, activeLoadoutId: presetId };
+      saveProfile(next);
+      return next;
+    });
+  };
+
+  const handleUpdateLoadout = (presetId: string, towerIds: string[]) => {
+    setProfile((prev) => {
+      const next: PlayerProfile = {
+        ...prev,
+        loadouts: prev.loadouts.map((l) =>
+          l.id === presetId ? { ...l, towerIds: towerIds.slice(0, 5) } : l
+        ),
+      };
+      saveProfile(next);
+      return next;
+    });
   };
 
   const availableTowers = bundle.towers.filter(
@@ -233,6 +257,9 @@ export function App() {
         map={selectedMap}
         gamemode={selectedMode}
         towers={availableTowers}
+        loadouts={profile.loadouts}
+        activeLoadoutId={profile.activeLoadoutId}
+        onSelectActiveLoadout={handleSelectActiveLoadout}
         enemies={bundle.enemies}
         playerFish={profile.fish}
         onEarnFish={handleAwardFish}
@@ -410,7 +437,7 @@ export function App() {
           </div>
         </div>
 
-        {/* 1 Column x 3 Rows: Play, Almanac, Shop */}
+        {/* 1 Column x 4 Rows: Play, Loadout, Almanac, Shop */}
         <div className="grid w-full max-w-[320px] grid-cols-1 gap-3.5">
           <button
             onClick={() => setScreen('worldSelect')}
@@ -418,6 +445,15 @@ export function App() {
           >
             <Play className="h-5 w-5 fill-white" />
             PLAY
+          </button>
+
+          <button
+            onClick={() => setShowLoadout(true)}
+            title="Loadout — Manage owned cats & 3 preset loadouts"
+            className="pixel-btn ui-btn-purple flex h-14 w-full items-center justify-center gap-2.5 text-base"
+          >
+            <Backpack className="h-5 w-5" />
+            LOADOUT
           </button>
 
           <button
@@ -452,6 +488,19 @@ export function App() {
           REXSHIMURA
         </span>
       </div>
+
+      {/* Cat Loadout Modal */}
+      {showLoadout && (
+        <LoadoutModal
+          towers={bundle.towers}
+          unlockedTowerIds={profile.unlockedTowerIds}
+          loadouts={profile.loadouts}
+          activeLoadoutId={profile.activeLoadoutId}
+          onSelectActiveLoadout={handleSelectActiveLoadout}
+          onUpdateLoadout={handleUpdateLoadout}
+          onClose={() => setShowLoadout(false)}
+        />
+      )}
 
       {/* Almanac Modal */}
       {showAlmanac && (

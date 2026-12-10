@@ -2,12 +2,14 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  Backpack,
   Bug,
   Crosshair,
   Crown,
   FastForward,
   GripHorizontal,
   Heart,
+  Lock,
   Maximize2,
   Move,
   Music,
@@ -47,11 +49,15 @@ import {
 } from '../types/game';
 import { CatAvatar } from './CatAvatar';
 import { SkyBackdrop } from './SkyBackdrop';
+import { LoadoutPreset } from '../utils/profile';
 
 interface Props {
   map: MapConfig;
   gamemode: GamemodeConfig;
   towers: TowerConfig[];
+  loadouts?: LoadoutPreset[];
+  activeLoadoutId?: string;
+  onSelectActiveLoadout?: (presetId: string) => void;
   enemies: EnemyConfig[];
   playerFish: number;
   onEarnFish: (amount: number) => void;
@@ -59,6 +65,10 @@ interface Props {
   nextMapName?: string;
   onExit: () => void;
 }
+
+const SPEED_OPTIONS = [0, 0.5, 1, 1.5, 2, 3, 4] as const;
+type GameSpeed = (typeof SPEED_OPTIONS)[number];
+type ActiveGameSpeed = Exclude<GameSpeed, 0>;
 
 const SKILL_HOTKEYS = ['F', 'Q', 'R', 'T', 'G'] as const;
 
@@ -145,6 +155,9 @@ export const GameView: React.FC<Props> = ({
   map,
   gamemode,
   towers,
+  loadouts,
+  activeLoadoutId,
+  onSelectActiveLoadout,
   enemies,
   playerFish,
   onEarnFish,
@@ -165,6 +178,41 @@ export const GameView: React.FC<Props> = ({
   const stageRef = useRef<HTMLDivElement | null>(null);
   const modalRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const pawOverlayCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const pawBadgeIconRef = useRef<HTMLDivElement | null>(null);
+  const pawCoinsRef = useRef<
+    Array<{
+      startX: number;
+      startY: number;
+      landX: number;
+      landY: number;
+      arcHeight: number;
+      dropDur: number;
+      holdDur: number;
+      flyDur: number;
+      age: number;
+      spinSeed: number;
+    }>
+  >([]);
+  const pawParticlesRef = useRef<
+    Array<{
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      size: number;
+      color: string;
+      star: boolean;
+      age: number;
+      duration: number;
+    }>
+  >([]);
+  const pawCoinImgRef = useRef<HTMLImageElement | null>(null);
+  if (typeof Image !== 'undefined' && !pawCoinImgRef.current) {
+    const img = new Image();
+    img.src = '/assets/currency/paw-coin.png';
+    pawCoinImgRef.current = img;
+  }
   const [placingTowerId, setPlacingTowerId] = useState<string | null>(null);
   const [selectedTowerId, setSelectedTowerId] = useState<string | null>(null);
   const [pointerLine, setPointerLine] = useState<{
@@ -193,8 +241,8 @@ export const GameView: React.FC<Props> = ({
     sx: number;
     sy: number;
   } | null>(null);
-  const [speedMult, setSpeedMult] = useState<0 | 1 | 2 | 3>(1);
-  const [prePauseSpeed, setPrePauseSpeed] = useState<1 | 2 | 3>(1);
+  const [speedMult, setSpeedMult] = useState<GameSpeed>(1);
+  const [prePauseSpeed, setPrePauseSpeed] = useState<ActiveGameSpeed>(1);
 
   useEffect(() => {
     if (speedMult === 0) {
@@ -207,6 +255,7 @@ export const GameView: React.FC<Props> = ({
   const [autoWave, setAutoWave] = useState(true);
   const [sfxMuted, setSfxMuted] = useState(soundFX.sfxMuted);
   const [bgmMuted, setBgmMuted] = useState(soundFX.bgmMuted);
+  const [bgmVolume, setBgmVolume] = useState(soundFX.bgmVolume);
   const [actionToast, setActionToast] = useState<{ text: string; tone: 'error' | 'info' } | null>(
     null
   );
@@ -266,8 +315,17 @@ export const GameView: React.FC<Props> = ({
   } | null>(null);
   const skillSlotsRef = useRef<ActiveSkillSlot[]>([]);
 
-  // All towers passed into GameView are already unlocked (either free starters or bought with Fish)
-  const unlockedTowers = towers;
+  const [allowMidgameLoadoutSwitch, setAllowMidgameLoadoutSwitch] = useState(false);
+
+  // Filter owned towers by the active loadout preset (up to 5 slots) when loadouts are provided
+  const activeLoadout =
+    loadouts?.find((l) => l.id === activeLoadoutId) ?? loadouts?.[0] ?? null;
+  const unlockedTowers = activeLoadout
+    ? activeLoadout.towerIds
+        .map((id) => towers.find((t) => t.id === id))
+        .filter((t): t is TowerConfig => Boolean(t))
+        .slice(0, 5)
+    : towers;
   const unlockedTowersRef = useRef(unlockedTowers);
   unlockedTowersRef.current = unlockedTowers;
 
@@ -294,7 +352,7 @@ export const GameView: React.FC<Props> = ({
         if (speedRef.current === 0) {
           setSpeedMult(prePauseSpeedRef.current);
         } else {
-          setPrePauseSpeed(speedRef.current === 3 ? 3 : speedRef.current === 2 ? 2 : 1);
+          setPrePauseSpeed(speedRef.current);
           setSpeedMult(0);
         }
         return;
@@ -525,6 +583,222 @@ export const GameView: React.FC<Props> = ({
             selectedTowerId: selectedTowerIdRef.current,
             timeMs: simVisualTimeMs,
           });
+        }
+      }
+
+      // Spawn & animate Farm Cash paw coin drops -> fly to PAWS HUD badge
+      const stageEl = stageRef.current;
+      const overlayCanvas = pawOverlayCanvasRef.current;
+      if (engine.pawDrops.length > 0 && canvas && stageEl) {
+        const drops = engine.pawDrops.splice(0);
+        const canvasRect = canvas.getBoundingClientRect();
+        const stageRect = stageEl.getBoundingClientRect();
+        const zoomScale = canvasRect.width / Math.max(1, engine.map.cols * TILE_SIZE);
+
+        for (const drop of drops) {
+          const startX =
+            canvasRect.left - stageRect.left + (drop.gx / engine.map.cols) * canvasRect.width;
+          const startY =
+            canvasRect.top - stageRect.top + (drop.gy / engine.map.rows) * canvasRect.height;
+          const count =
+            drop.coinCount !== undefined
+              ? Math.max(0, Math.min(40, Math.round(drop.coinCount)))
+              : Math.min(7, Math.max(4, Math.round(drop.payout / 25)));
+
+          // Burst of golden sparkle particles at the farm when money is released
+          for (let pIdx = 0; pIdx < 12; pIdx++) {
+            const pAng = (pIdx / 12) * Math.PI * 2 + Math.random() * 0.4;
+            const pSpd = (36 + Math.random() * 48) * zoomScale;
+            pawParticlesRef.current.push({
+              x: startX,
+              y: startY - 6 * zoomScale,
+              vx: Math.cos(pAng) * pSpd,
+              vy: Math.sin(pAng) * pSpd * 0.7 - 22 * zoomScale,
+              size: (3.5 + Math.random() * 3.5) * Math.max(0.85, zoomScale),
+              color: pIdx % 3 === 0 ? '#ffffff' : pIdx % 2 === 0 ? '#fef08a' : '#facc15',
+              star: pIdx % 2 === 0,
+              age: 0,
+              duration: 0.45 + Math.random() * 0.25,
+            });
+          }
+
+          for (let i = 0; i < count; i++) {
+            const baseAngle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.55;
+            const dist = (22 + Math.random() * 20) * zoomScale;
+            pawCoinsRef.current.push({
+              startX,
+              startY,
+              landX: startX + Math.cos(baseAngle) * dist,
+              landY: startY + Math.sin(baseAngle) * dist * 0.72 + 8 * zoomScale,
+              arcHeight: (22 + Math.random() * 14) * zoomScale,
+              dropDur: 0.42 + i * 0.035,
+              holdDur: 0.16,
+              flyDur: 0.46 + i * 0.035,
+              age: 0,
+              spinSeed: Math.random() * Math.PI * 2,
+            });
+          }
+        }
+      }
+
+      if (overlayCanvas && stageEl) {
+        const oCtx = overlayCanvas.getContext('2d');
+        if (oCtx) {
+          const dpr = window.devicePixelRatio || 1;
+          const sw = Math.max(1, Math.round(stageEl.clientWidth));
+          const sh = Math.max(1, Math.round(stageEl.clientHeight));
+          if (overlayCanvas.width !== sw * dpr || overlayCanvas.height !== sh * dpr) {
+            overlayCanvas.width = sw * dpr;
+            overlayCanvas.height = sh * dpr;
+          }
+          oCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          oCtx.clearRect(0, 0, sw, sh);
+
+          if (pawCoinsRef.current.length > 0 || pawParticlesRef.current.length > 0) {
+            const dtSec = Math.min(0.05, rawDt / 1000);
+            const stageRect = stageEl.getBoundingClientRect();
+            const badgeRect = pawBadgeIconRef.current?.getBoundingClientRect();
+            const targetX = badgeRect
+              ? badgeRect.left + badgeRect.width * 0.5 - stageRect.left
+              : sw - 92;
+            const targetY = badgeRect
+              ? badgeRect.top + badgeRect.height * 0.5 - stageRect.top
+              : 38;
+            const coinImg = pawCoinImgRef.current;
+
+            const remaining: typeof pawCoinsRef.current = [];
+            for (const c of pawCoinsRef.current) {
+              c.age += dtSec;
+              const totalDur = c.dropDur + c.holdDur + c.flyDur;
+              if (c.age >= totalDur) {
+                // Arrival sparkle burst at PAWS HUD badge
+                for (let s = 0; s < 3; s++) {
+                  const sAng = Math.random() * Math.PI * 2;
+                  const sSpd = 24 + Math.random() * 34;
+                  pawParticlesRef.current.push({
+                    x: targetX,
+                    y: targetY,
+                    vx: Math.cos(sAng) * sSpd,
+                    vy: Math.sin(sAng) * sSpd,
+                    size: 3 + Math.random() * 2.5,
+                    color: s === 0 ? '#ffffff' : '#fde047',
+                    star: s !== 2,
+                    age: 0,
+                    duration: 0.3 + Math.random() * 0.15,
+                  });
+                }
+                continue;
+              }
+              remaining.push(c);
+
+              let x = c.landX;
+              let y = c.landY;
+              let size = 20;
+              let alpha = 1;
+
+              if (c.age < c.dropDur) {
+                const p = c.age / c.dropDur;
+                x = c.startX + (c.landX - c.startX) * p;
+                const baseY = c.startY + (c.landY - c.startY) * p;
+                const mainArc = Math.sin(p * Math.PI) * c.arcHeight;
+                const miniBounce = p > 0.72 ? Math.sin(((p - 0.72) / 0.28) * Math.PI) * 5 : 0;
+                y = baseY - mainArc - miniBounce;
+                size = 16 + Math.sin(p * Math.PI) * 5;
+              } else if (c.age < c.dropDur + c.holdDur) {
+                const hp = (c.age - c.dropDur) / c.holdDur;
+                y = c.landY - Math.sin(hp * Math.PI) * 2;
+                size = 20;
+              } else {
+                const fp = (c.age - c.dropDur - c.holdDur) / c.flyDur;
+                const ease = fp * fp * (3 - 2 * fp);
+                const ctrlX = (c.landX + targetX) * 0.5;
+                const ctrlY = Math.min(c.landY, targetY) - 48;
+                const inv = 1 - ease;
+                x = inv * inv * c.landX + 2 * inv * ease * ctrlX + ease * ease * targetX;
+                y = inv * inv * c.landY + 2 * inv * ease * ctrlY + ease * ease * targetY;
+                size = 20 - ease * 6;
+                alpha = fp > 0.84 ? Math.max(0, 1 - (fp - 0.84) / 0.16) : 1;
+
+                // Subtle golden trail sparkle behind flying coin
+                if (Math.random() < 0.45) {
+                  pawParticlesRef.current.push({
+                    x: x + (Math.random() - 0.5) * 6,
+                    y: y + (Math.random() - 0.5) * 6,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 0.5) * 14 - 8,
+                    size: 2.2 + Math.random() * 2,
+                    color: Math.random() < 0.35 ? '#ffffff' : '#fef08a',
+                    star: Math.random() < 0.5,
+                    age: 0,
+                    duration: 0.25 + Math.random() * 0.12,
+                  });
+                }
+              }
+
+              oCtx.save();
+              oCtx.globalAlpha = alpha;
+              if (c.age < c.dropDur + c.holdDur) {
+                // Soft ground shadow while dropping/resting on grass
+                const shadowY =
+                  c.age < c.dropDur
+                    ? c.startY + (c.landY - c.startY) * (c.age / c.dropDur) + 8
+                    : c.landY + 8;
+                oCtx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+                oCtx.beginPath();
+                oCtx.ellipse(x, shadowY, 7, 3, 0, 0, Math.PI * 2);
+                oCtx.fill();
+              }
+
+              oCtx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+              oCtx.shadowBlur = 4;
+              oCtx.shadowOffsetY = 2;
+              if (coinImg && coinImg.complete && coinImg.naturalWidth > 0) {
+                oCtx.drawImage(coinImg, x - size * 0.5, y - size * 0.5, size, size);
+              } else {
+                oCtx.fillStyle = '#facc15';
+                oCtx.beginPath();
+                oCtx.arc(x, y, size * 0.42, 0, Math.PI * 2);
+                oCtx.fill();
+              }
+              oCtx.restore();
+            }
+            pawCoinsRef.current = remaining;
+
+            // Update & render money-giving sparkle particles
+            const nextParticles: typeof pawParticlesRef.current = [];
+            for (const pt of pawParticlesRef.current) {
+              pt.age += dtSec;
+              if (pt.age >= pt.duration) continue;
+              nextParticles.push(pt);
+
+              pt.x += pt.vx * dtSec;
+              pt.y += pt.vy * dtSec;
+              pt.vy += 45 * dtSec;
+
+              const pAlpha = Math.max(0, 1 - pt.age / pt.duration);
+              const sz = pt.size * (0.55 + 0.45 * pAlpha);
+
+              oCtx.save();
+              oCtx.globalAlpha = pAlpha;
+              oCtx.translate(pt.x, pt.y);
+              oCtx.fillStyle = pt.color;
+              if (pt.star) {
+                oCtx.beginPath();
+                oCtx.moveTo(0, -sz);
+                oCtx.quadraticCurveTo(0, 0, sz, 0);
+                oCtx.quadraticCurveTo(0, 0, 0, sz);
+                oCtx.quadraticCurveTo(0, 0, -sz, 0);
+                oCtx.quadraticCurveTo(0, 0, 0, -sz);
+                oCtx.fill();
+              } else {
+                oCtx.beginPath();
+                oCtx.arc(0, 0, sz * 0.65, 0, Math.PI * 2);
+                oCtx.fill();
+              }
+              oCtx.restore();
+            }
+            pawParticlesRef.current = nextParticles;
+          }
         }
       }
 
@@ -1032,36 +1306,6 @@ export const GameView: React.FC<Props> = ({
           <div className="flex items-center gap-1">
             <button
               onClick={() => {
-                if (speedMult === 0) {
-                  setSpeedMult(prePauseSpeed);
-                } else {
-                  setPrePauseSpeed(speedMult === 3 ? 3 : speedMult === 2 ? 2 : 1);
-                  setSpeedMult(0);
-                }
-              }}
-              className={`pixel-btn px-2.5 py-1.5 text-xs ${
-                speedMult === 0 ? 'bg-amber-600 text-white' : 'bg-zinc-800 text-zinc-300'
-              }`}
-              title="Pause / Resume"
-            >
-              {speedMult === 0 ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
-            </button>
-            <button
-              onClick={() => setSpeedMult((s) => (s === 1 ? 2 : s === 2 ? 3 : 1))}
-              className={`pixel-btn flex items-center gap-1 px-2.5 py-1.5 text-xs ${
-                speedMult === 3
-                  ? 'bg-purple-600 text-white'
-                  : speedMult === 2
-                    ? 'bg-sky-600 text-white'
-                    : 'bg-zinc-800 text-zinc-300'
-              }`}
-              title="Cycle Speed (1X / 2X / 3X)"
-            >
-              <FastForward className="h-4 w-4" />
-              {speedMult === 3 ? '3X' : speedMult === 2 ? '2X' : '1X'}
-            </button>
-            <button
-              onClick={() => {
                 const next = !sfxMuted;
                 soundFX.sfxMuted = next;
                 setSfxMuted(next);
@@ -1088,22 +1332,33 @@ export const GameView: React.FC<Props> = ({
               <Music className="h-3.5 w-3.5" />
               <span className={bgmMuted ? 'line-through' : ''}>BGM</span>
             </button>
+            <div
+              className="flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900/90 px-2 py-1"
+              title={`BGM Volume: ${Math.round(bgmVolume * 100)}%`}
+            >
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={bgmMuted ? 0 : Math.round(bgmVolume * 100)}
+                onChange={(e) => {
+                  const pct = Number(e.target.value);
+                  const vol = pct / 100;
+                  soundFX.bgmVolume = vol;
+                  setBgmVolume(vol);
+                  if (pct > 0 && bgmMuted) {
+                    soundFX.bgmMuted = false;
+                    setBgmMuted(false);
+                  }
+                }}
+                aria-label="BGM Volume"
+                className="h-1.5 w-16 cursor-pointer accent-purple-400"
+              />
+              <span className="font-mono-num w-7 text-right text-[10px] font-bold text-zinc-300">
+                {bgmMuted ? '0%' : `${Math.round(bgmVolume * 100)}%`}
+              </span>
+            </div>
           </div>
-
-          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-zinc-300">
-            <input
-              type="checkbox"
-              checked={autoWave}
-              onChange={(e) => {
-                const enabled = e.target.checked;
-                setAutoWave(enabled);
-                engine.autoWave = enabled;
-                if (!enabled) engine.nextWaveCountdownSec = 0;
-              }}
-              className="accent-emerald-500"
-            />
-            Auto-Wave
-          </label>
         </div>
       </div>
 
@@ -1296,6 +1551,45 @@ export const GameView: React.FC<Props> = ({
             onMouseDown={(e) => e.stopPropagation()}
             className="absolute left-3 top-1/2 z-30 -translate-y-1/2 overflow-visible rounded-2xl border-[3px] border-[#3d3047] bg-[#efe1c1]/95 p-2 shadow-[0_10px_28px_rgba(0,0,0,0.55),inset_0_2px_0_rgba(255,252,240,0.8)] backdrop-blur-sm"
           >
+            {loadouts && loadouts.length > 0 && (() => {
+              const gameStarted = engine.waveActive || engine.currentWaveIndex > 0;
+              const canSwitchLoadout =
+                Boolean(onSelectActiveLoadout) && (!gameStarted || allowMidgameLoadoutSwitch);
+              return (
+                <div className="mb-1.5 flex items-center justify-between gap-1 rounded-xl border border-[#c7b089] bg-[#e5d4b0]/90 p-1">
+                  {canSwitchLoadout ? (
+                    loadouts.map((preset, idx) => {
+                      const isActive = preset.id === activeLoadout?.id;
+                      return (
+                        <button
+                          key={preset.id}
+                          onClick={() => {
+                            setPlacingTowerId(null);
+                            onSelectActiveLoadout?.(preset.id);
+                          }}
+                          title={`Switch to ${preset.name} (${preset.towerIds.length}/5)`}
+                          className={`flex-1 rounded-lg py-0.5 text-[10px] font-black transition ${
+                            isActive
+                              ? 'bg-[#5b3f8c] text-white shadow-sm'
+                              : 'text-[#5b4836] hover:bg-[#fbf2dd]'
+                          }`}
+                        >
+                          L{idx + 1}
+                        </button>
+                      );
+                    })
+                  ) : (
+                    <div
+                      className="flex w-full items-center justify-center gap-1 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-[#6e5a44]"
+                      title="Loadout is locked once the game starts"
+                    >
+                      <Lock className="h-2.5 w-2.5" />
+                      <span>{activeLoadout?.name ?? 'Loadout'}</span>
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
             <div className="grid grid-rows-5 gap-2">
               {Array.from({ length: 5 }).map((_, slotIdx) => {
                 const tower = unlockedTowers[slotIdx] ?? null;
@@ -1341,33 +1635,47 @@ export const GameView: React.FC<Props> = ({
                           </span>
                         </div>
                         <div className="space-y-1 text-[11px] font-bold text-[#3b2f23]">
-                          <div className="flex items-center justify-between">
-                            <span className="flex items-center gap-1 text-[#6e5a44]">
-                              <Swords className="h-3 w-3 text-rose-500" />
-                              Damage
-                            </span>
-                            <span className="font-mono-num font-extrabold text-[#2b211c]">
-                              {p0.damage}
-                            </span>
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <span className="flex items-center gap-1 text-[#6e5a44]">
-                              <Zap className="h-3 w-3 text-amber-500" />
-                              Speed
-                            </span>
-                            <span className="font-mono-num font-extrabold text-[#2b211c]">
-                              {p0.speed}/s
-                            </span>
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <span className="flex items-center gap-1 text-[#6e5a44]">
-                              <Crosshair className="h-3 w-3 text-sky-600" />
-                              Range
-                            </span>
-                            <span className="font-mono-num font-extrabold text-[#2b211c]">
-                              {p0.range}
-                            </span>
-                          </div>
+                          {p0.waveCash !== undefined ? (
+                            <div className="flex items-center justify-between">
+                              <span className="flex items-center gap-1 text-[#6e5a44]">
+                                <PawCoinIcon className="h-3 w-3" />
+                                Income
+                              </span>
+                              <span className="font-mono-num font-extrabold text-amber-700">
+                                +${p0.waveCash}/wave
+                              </span>
+                            </div>
+                          ) : (
+                            <>
+                              <div className="flex items-center justify-between">
+                                <span className="flex items-center gap-1 text-[#6e5a44]">
+                                  <Swords className="h-3 w-3 text-rose-500" />
+                                  Damage
+                                </span>
+                                <span className="font-mono-num font-extrabold text-[#2b211c]">
+                                  {p0.damage}
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="flex items-center gap-1 text-[#6e5a44]">
+                                  <Zap className="h-3 w-3 text-amber-500" />
+                                  Speed
+                                </span>
+                                <span className="font-mono-num font-extrabold text-[#2b211c]">
+                                  {p0.speed}/s
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="flex items-center gap-1 text-[#6e5a44]">
+                                  <Crosshair className="h-3 w-3 text-sky-600" />
+                                  Range
+                                </span>
+                                <span className="font-mono-num font-extrabold text-[#2b211c]">
+                                  {p0.range}
+                                </span>
+                              </div>
+                            </>
+                          )}
                           {limit > 0 && (
                             <div className="flex items-center justify-between border-t border-[#d6c29d] pt-1">
                               <span className="text-[#6e5a44]">Placed</span>
@@ -1411,7 +1719,11 @@ export const GameView: React.FC<Props> = ({
                       )}
                       {/* Top Row: Name + Ground/Hill Pill */}
                       <div className="flex w-full items-center justify-between gap-0.5 px-0.5">
-                        <span className="truncate text-[10px] font-extrabold text-[#2b211c]">
+                        <span
+                          className={`truncate font-extrabold text-[#2b211c] ${
+                            tower.name.length > 8 ? 'text-[9px] tracking-tight' : 'text-[10px]'
+                          }`}
+                        >
                           {tower.name}
                         </span>
                         <span
@@ -1425,7 +1737,7 @@ export const GameView: React.FC<Props> = ({
 
                       {/* Center: Crisp Cat Avatar */}
                       <div className="flex min-h-0 flex-1 items-center justify-center">
-                        <CatAvatar towerId={tower.id} size={44} />
+                        <CatAvatar towerId={tower.id} size={40} />
                       </div>
 
                       {/* Bottom Row: High-Visibility Golden Paw Price Pill */}
@@ -1486,6 +1798,79 @@ export const GameView: React.FC<Props> = ({
               <Move className="h-3 w-3" />
               Drag / WASD
             </span>
+            <div className="ml-1 flex items-center gap-1 border-l border-zinc-700 pl-2">
+              <button
+                onClick={() => {
+                  if (speedMult === 0) {
+                    setSpeedMult(prePauseSpeed);
+                  } else {
+                    setPrePauseSpeed(speedMult);
+                    setSpeedMult(0);
+                  }
+                }}
+                className={`flex items-center justify-center rounded-md px-1.5 py-1 text-xs font-bold transition ${
+                  speedMult === 0
+                    ? 'bg-amber-600 text-white'
+                    : 'bg-zinc-800 text-zinc-200 hover:bg-zinc-700'
+                }`}
+                title="Pause / Resume"
+              >
+                {speedMult === 0 ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+              </button>
+              <div className="flex items-center gap-0.5 rounded-lg border border-zinc-700/80 bg-zinc-950/70 p-0.5">
+                {SPEED_OPTIONS.map((sp) => {
+                  const active = speedMult === sp;
+                  const activeCls =
+                    sp === 0
+                      ? 'bg-amber-600 text-white'
+                      : sp === 0.5
+                        ? 'bg-teal-600 text-white'
+                        : sp === 1
+                          ? 'bg-zinc-200 text-zinc-950'
+                          : sp === 1.5
+                            ? 'bg-sky-600 text-white'
+                            : sp === 2
+                              ? 'bg-blue-600 text-white'
+                              : sp === 3
+                                ? 'bg-purple-600 text-white'
+                                : 'bg-rose-600 text-white';
+                  return (
+                    <button
+                      key={sp}
+                      onClick={() => {
+                        if (sp === 0) {
+                          if (speedMult !== 0) setPrePauseSpeed(speedMult);
+                          setSpeedMult(0);
+                        } else {
+                          setPrePauseSpeed(sp);
+                          setSpeedMult(sp);
+                        }
+                      }}
+                      className={`font-mono-num rounded px-1.5 py-0.5 text-[10px] font-extrabold transition ${
+                        active ? activeCls : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100'
+                      }`}
+                      title={sp === 0 ? 'Pause (0x)' : `Set speed to ${sp}x`}
+                    >
+                      x{sp}
+                    </button>
+                  );
+                })}
+              </div>
+              <label className="ml-1 flex cursor-pointer items-center gap-1.5 border-l border-zinc-700 pl-2 text-[11px] font-bold text-zinc-200">
+                <input
+                  type="checkbox"
+                  checked={autoWave}
+                  onChange={(e) => {
+                    const enabled = e.target.checked;
+                    setAutoWave(enabled);
+                    engine.autoWave = enabled;
+                    if (!enabled) engine.nextWaveCountdownSec = 0;
+                  }}
+                  className="accent-emerald-500"
+                />
+                Auto-Wave
+              </label>
+            </div>
           </div>
 
           {/* 5s Timer + Start/Skip Wave Button + Base HP Bar (Bottom-Center of Battlefield) */}
@@ -1982,6 +2367,11 @@ export const GameView: React.FC<Props> = ({
           )}
 
           {/* Bold Floating Paw Balance Badge (Upper Right of Canvas) */}
+          <canvas
+            ref={pawOverlayCanvasRef}
+            className="pointer-events-none absolute inset-0 z-[19] h-full w-full"
+            aria-hidden="true"
+          />
           <style>{`
             @keyframes pawGainPop {
               0% { transform: translateY(0) scale(1); }
@@ -2006,7 +2396,10 @@ export const GameView: React.FC<Props> = ({
               className="flex items-center gap-2.5 rounded-full border-[3px] border-[#241c29] bg-gradient-to-b from-[#ffcf56] via-[#f59e0b] to-[#d97706] px-4 py-1.5 shadow-[0_6px_16px_rgba(0,0,0,0.5),inset_0_2px_0_rgba(255,255,255,0.55)]"
               title="Paws — Temporary match currency for deploying & upgrading cats"
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#241c29] bg-[#fff5d6] shadow-inner">
+              <div
+                ref={pawBadgeIconRef}
+                className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#241c29] bg-[#fff5d6] shadow-inner"
+              >
                 <PawCoinIcon className="h-6 w-6" />
               </div>
               <div className="flex flex-col leading-none">
@@ -2160,97 +2553,119 @@ export const GameView: React.FC<Props> = ({
                 ))}
               </div>
 
-              {/* Compact 2x2 Stats Grid */}
-              <div className="mt-2.5 grid grid-cols-2 gap-1.5 rounded-xl bg-black/35 p-2 text-[11px]">
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-zinc-400">DMG</span>
-                  <span className="font-mono-num font-bold text-zinc-100">
-                    {selectedPhaseStats.damage}
-                    {nextPhaseStats && (
-                      <span className="text-emerald-400">→{nextPhaseStats.damage}</span>
-                    )}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-zinc-400">SPD</span>
-                  <span className="font-mono-num font-bold text-zinc-100">
-                    {selectedPhaseStats.speed}
-                    {nextPhaseStats && (
-                      <span className="text-emerald-400">→{nextPhaseStats.speed}</span>
-                    )}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-zinc-400">RNG</span>
-                  <span className="font-mono-num font-bold text-zinc-100">
-                    {selectedPhaseStats.range}
-                    {nextPhaseStats && (
-                      <span className="text-emerald-400">→{nextPhaseStats.range}</span>
-                    )}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-zinc-400">DPS</span>
-                  <span className="font-mono-num font-bold text-amber-300">
-                    {(selectedPhaseStats.damage * selectedPhaseStats.speed).toFixed(1)}
-                    {nextPhaseStats && (
-                      <span className="text-emerald-400">
-                        →{(nextPhaseStats.damage * nextPhaseStats.speed).toFixed(1)}
-                      </span>
-                    )}
-                  </span>
-                </div>
-                {(selectedPhaseStats.canSeeHidden || nextPhaseStats?.canSeeHidden) && (
-                  <div className="col-span-2 flex items-center justify-between border-t border-zinc-800/80 pt-1.5 text-[10px]">
-                    <span className="text-zinc-400">
-                      {selectedPhaseStats.canSeeHidden ? 'Passive' : 'Next Unlock'}
-                    </span>
-                    <span className="font-bold text-emerald-400">
-                      {selectedPhaseStats.canSeeHidden
-                        ? 'Hidden Detection Active'
-                        : '+ Hidden Detection'}
+              {/* Compact Stats Grid */}
+              {selectedPhaseStats.waveCash !== undefined ? (
+                <div className="mt-2.5 grid grid-cols-1 gap-1.5 rounded-xl bg-black/35 p-2 text-[11px]">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-zinc-400">INCOME / WAVE</span>
+                    <span className="font-mono-num font-bold text-amber-300">
+                      +${selectedPhaseStats.waveCash}
+                      {nextPhaseStats?.waveCash !== undefined && (
+                        <span className="text-emerald-400">→+${nextPhaseStats.waveCash}</span>
+                      )}
                     </span>
                   </div>
-                )}
-                <div className="col-span-2 flex items-center justify-between border-t border-zinc-800/80 pt-1.5 text-[10px]">
-                  <span className="text-zinc-400">Total Damage Dealt</span>
-                  <span className="font-mono-num font-bold text-amber-300">
-                    {selectedTower.damageDealt.toLocaleString()}
-                  </span>
+                  <div className="flex items-center justify-between gap-1 border-t border-zinc-800/80 pt-1.5 text-[10px]">
+                    <span className="text-zinc-400">Total Paws Earned</span>
+                    <span className="font-mono-num font-bold text-amber-300">
+                      +${selectedTower.cashGenerated.toLocaleString()}
+                    </span>
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className="mt-2.5 grid grid-cols-2 gap-1.5 rounded-xl bg-black/35 p-2 text-[11px]">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-zinc-400">DMG</span>
+                    <span className="font-mono-num font-bold text-zinc-100">
+                      {selectedPhaseStats.damage}
+                      {nextPhaseStats && (
+                        <span className="text-emerald-400">→{nextPhaseStats.damage}</span>
+                      )}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-zinc-400">SPD</span>
+                    <span className="font-mono-num font-bold text-zinc-100">
+                      {selectedPhaseStats.speed}
+                      {nextPhaseStats && (
+                        <span className="text-emerald-400">→{nextPhaseStats.speed}</span>
+                      )}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-zinc-400">RNG</span>
+                    <span className="font-mono-num font-bold text-zinc-100">
+                      {selectedPhaseStats.range}
+                      {nextPhaseStats && (
+                        <span className="text-emerald-400">→{nextPhaseStats.range}</span>
+                      )}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-zinc-400">DPS</span>
+                    <span className="font-mono-num font-bold text-amber-300">
+                      {(selectedPhaseStats.damage * selectedPhaseStats.speed).toFixed(1)}
+                      {nextPhaseStats && (
+                        <span className="text-emerald-400">
+                          →{(nextPhaseStats.damage * nextPhaseStats.speed).toFixed(1)}
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                  {(selectedPhaseStats.canSeeHidden || nextPhaseStats?.canSeeHidden) && (
+                    <div className="col-span-2 flex items-center justify-between border-t border-zinc-800/80 pt-1.5 text-[10px]">
+                      <span className="text-zinc-400">
+                        {selectedPhaseStats.canSeeHidden ? 'Passive' : 'Next Unlock'}
+                      </span>
+                      <span className="font-bold text-emerald-400">
+                        {selectedPhaseStats.canSeeHidden
+                          ? 'Hidden Detection Active'
+                          : '+ Hidden Detection'}
+                      </span>
+                    </div>
+                  )}
+                  <div className="col-span-2 flex items-center justify-between border-t border-zinc-800/80 pt-1.5 text-[10px]">
+                    <span className="text-zinc-400">Total Damage Dealt</span>
+                    <span className="font-mono-num font-bold text-amber-300">
+                      {selectedTower.damageDealt.toLocaleString()}
+                    </span>
+                  </div>
+                </div>
+              )}
 
-              {/* Target Priority */}
-              <div className="mt-2 grid grid-cols-3 gap-1">
-                {(
-                  [
-                    { id: 'first', label: 'First' },
-                    { id: 'last', label: 'Last' },
-                    { id: 'strongest', label: 'Strong' },
-                    { id: 'weakest', label: 'Weak' },
-                    { id: 'closest', label: 'Close' },
-                    { id: 'farthest', label: 'Farthest' },
-                    { id: 'random', label: 'Random' },
-                  ] as { id: TargetMode; label: string }[]
-                ).map((m) => (
-                  <button
-                    key={m.id}
-                    onClick={() => {
-                      selectedTower.targetMode = m.id;
-                      setHudTick((v) => v + 1);
-                    }}
-                    className={`rounded-md border px-1 py-1 text-[9px] font-bold uppercase transition ${
-                      m.id === 'random' ? 'col-span-3 ' : ''
-                    }${
-                      selectedTower.targetMode === m.id
-                        ? 'border-sky-400 bg-sky-500/25 text-sky-200'
-                        : 'border-zinc-700/80 bg-zinc-900/90 text-zinc-400 hover:text-zinc-200'
-                    }`}
-                  >
-                    {m.label}
-                  </button>
-                ))}
-              </div>
+              {/* Target Priority (hidden for passive economy towers) */}
+              {selectedPhaseStats.waveCash === undefined && (
+                <div className="mt-2 grid grid-cols-3 gap-1">
+                  {(
+                    [
+                      { id: 'first', label: 'First' },
+                      { id: 'last', label: 'Last' },
+                      { id: 'strongest', label: 'Strong' },
+                      { id: 'weakest', label: 'Weak' },
+                      { id: 'closest', label: 'Close' },
+                      { id: 'farthest', label: 'Farthest' },
+                      { id: 'random', label: 'Random' },
+                    ] as { id: TargetMode; label: string }[]
+                  ).map((m) => (
+                    <button
+                      key={m.id}
+                      onClick={() => {
+                        selectedTower.targetMode = m.id;
+                        setHudTick((v) => v + 1);
+                      }}
+                      className={`rounded-md border px-1 py-1 text-[9px] font-bold uppercase transition ${
+                        m.id === 'random' ? 'col-span-3 ' : ''
+                      }${
+                        selectedTower.targetMode === m.id
+                          ? 'border-sky-400 bg-sky-500/25 text-sky-200'
+                          : 'border-zinc-700/80 bg-zinc-900/90 text-zinc-400 hover:text-zinc-200'
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+              )}
 
               {/* Ability */}
               {selectedPhaseStats.abilityName && (
@@ -2825,6 +3240,31 @@ export const GameView: React.FC<Props> = ({
                 }`}
               >
                 {engine.godMode ? 'ON' : 'OFF'}
+              </button>
+            </div>
+
+            {/* Allow Switch Loadout Midgame */}
+            <div className="flex items-center justify-between rounded-xl border-2 border-[#c8b28a] bg-[#fbf2dd] px-3 py-2">
+              <div className="flex items-center gap-2">
+                <Backpack
+                  className={`h-4 w-4 ${
+                    allowMidgameLoadoutSwitch ? 'text-[#5b3f8c]' : 'text-[#8b7355]'
+                  }`}
+                />
+                <div>
+                  <div className="text-xs font-extrabold">Switch Loadout Midgame</div>
+                  <div className="text-[10px] font-semibold text-[#6e5a44]">
+                    Allow switching presets after wave 1
+                  </div>
+                </div>
+              </div>
+              <button
+                onClick={() => setAllowMidgameLoadoutSwitch((v) => !v)}
+                className={`pixel-btn px-3 py-1 text-[11px] font-extrabold ${
+                  allowMidgameLoadoutSwitch ? 'ui-btn-green' : 'ui-btn-gold'
+                }`}
+              >
+                {allowMidgameLoadoutSwitch ? 'ON' : 'OFF'}
               </button>
             </div>
 

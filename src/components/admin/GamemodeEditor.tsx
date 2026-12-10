@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Film, List, Plus, Trash2 } from 'lucide-react';
+import { Film, Heart, List, Plus, Trash2 } from 'lucide-react';
+import { ENEMY_MODIFIER_BALANCE } from '../../config/unitBalance';
 import { EnemyConfig, GamemodeConfig, WaveConfig, WaveSpawnEntry } from '../../types/game';
 import { WAVE_TYPE_LIST, WAVE_TYPE_META, resolveWaveType } from '../../config/waveTypes';
 import { EnemySelectDropdown } from './EnemySelectDropdown';
@@ -101,23 +102,45 @@ export const GamemodeEditor: React.FC<Props> = ({ gamemodes, enemies, onChange }
     updateMode({ ...selected, waves });
   };
 
-  const getWaveCashSummary = (w: WaveConfig) => {
+  const getWaveSummary = (w: WaveConfig) => {
     const enemyMap = new Map(enemies.map((e) => [e.id, e]));
     let totalUnits = 0;
     let killCash = 0;
+    let totalHp = 0;
+
+    const calcUnitHp = (en: EnemyConfig | undefined, mods?: string[]) => {
+      if (!en) return 0;
+      let hp = en.hp;
+      let shield = en.shieldHp ?? 0;
+      if (mods?.includes('bloated')) hp = Math.round(hp * ENEMY_MODIFIER_BALANCE.bloated.hpMult);
+      if (mods?.includes('armored')) {
+        shield += Math.max(
+          ENEMY_MODIFIER_BALANCE.armored.minBonusShield,
+          Math.round(hp * ENEMY_MODIFIER_BALANCE.armored.shieldHpFraction)
+        );
+      }
+      return hp + shield;
+    };
+
     for (const sp of w.spawns) {
+      const en = enemyMap.get(sp.enemyId);
       totalUnits += sp.count;
-      killCash += sp.count * (enemyMap.get(sp.enemyId)?.reward ?? 0);
+      killCash += sp.count * (en?.reward ?? 0);
+      totalHp += sp.count * calcUnitHp(en, sp.modifiers);
     }
     if (w.minibossEnemyId) {
+      const en = enemyMap.get(w.minibossEnemyId);
       totalUnits += 1;
-      killCash += enemyMap.get(w.minibossEnemyId)?.reward ?? 0;
+      killCash += en?.reward ?? 0;
+      totalHp += calcUnitHp(en);
     }
     if (w.bossEnemyId) {
+      const en = enemyMap.get(w.bossEnemyId);
       totalUnits += 1;
-      killCash += enemyMap.get(w.bossEnemyId)?.reward ?? 0;
+      killCash += en?.reward ?? 0;
+      totalHp += calcUnitHp(en);
     }
-    return { totalUnits, killCash, totalCash: w.clearReward + killCash };
+    return { totalUnits, killCash, totalCash: w.clearReward + killCash, totalHp };
   };
 
   if (!selected) return null;
@@ -262,9 +285,9 @@ export const GamemodeEditor: React.FC<Props> = ({ gamemodes, enemies, onChange }
               <span>Waves ({selected.waves.length})</span>
               <span>Click to edit</span>
             </div>
-            <div className="max-h-[420px] space-y-1.5 overflow-y-auto pr-0.5">
+            <div className="max-h-[680px] min-h-[480px] space-y-2 overflow-y-auto pr-1">
               {selected.waves.map((w, idx) => {
-                const { totalUnits, killCash, totalCash } = getWaveCashSummary(w);
+                const { totalUnits, killCash, totalCash, totalHp } = getWaveSummary(w);
                 const isSel = idx === safeWaveIdx;
                 return (
                   <div
@@ -273,14 +296,15 @@ export const GamemodeEditor: React.FC<Props> = ({ gamemodes, enemies, onChange }
                       setSelectedWaveIdx(idx);
                       if (viewMode !== 'timeline') setViewMode('timeline');
                     }}
-                    className={`flex cursor-pointer items-center justify-between rounded-lg border px-2.5 py-2 text-xs transition ${
+                    className={`flex cursor-pointer flex-col gap-1.5 rounded-xl border px-3 py-2.5 text-xs transition ${
                       isSel
-                        ? 'border-amber-400 bg-amber-500/15 text-amber-100'
-                        : 'border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:border-zinc-600'
+                        ? 'border-amber-400 bg-amber-500/15 text-amber-100 shadow-[0_0_0_1px_rgba(251,191,36,0.25)]'
+                        : 'border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:border-zinc-600 hover:bg-zinc-900'
                     }`}
                   >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
+                    {/* Header Row: Icon + Wave Title + Badges + Delete */}
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-1.5">
                         {(() => {
                           const wt = resolveWaveType(w, enemyLookup);
                           const wm = WAVE_TYPE_META[wt];
@@ -293,39 +317,64 @@ export const GamemodeEditor: React.FC<Props> = ({ gamemodes, enemies, onChange }
                             />
                           );
                         })()}
-                        <span className="font-bold text-amber-300">Wave {w.waveNumber}</span>
+                        <span className="font-extrabold text-amber-300">Wave {w.waveNumber}</span>
                         {w.minibossEnemyId && (
-                          <span className="rounded bg-fuchsia-500/20 px-1 py-0.5 text-[9px] font-bold uppercase text-fuchsia-300">
+                          <span className="rounded bg-fuchsia-500/20 px-1.5 py-0.5 text-[9px] font-bold uppercase text-fuchsia-300">
                             Mini
                           </span>
                         )}
                         {w.bossEnemyId && (
-                          <span className="rounded bg-rose-500/20 px-1 py-0.5 text-[9px] font-bold uppercase text-rose-300">
+                          <span className="rounded bg-rose-500/20 px-1.5 py-0.5 text-[9px] font-bold uppercase text-rose-300">
                             Boss
                           </span>
                         )}
                       </div>
-                      <div className="text-[10px] text-zinc-300">
-                        {totalUnits} enemies · Clear{' '}
-                        <span className="font-semibold text-emerald-300">+${w.clearReward}</span>
-                      </div>
-                      <div className="text-[10px] text-zinc-400">
-                        Kills <span className="text-sky-300">+${killCash}</span> · Total{' '}
-                        <span className="font-bold text-amber-200">+${totalCash}</span>
+
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        <span className="font-mono-num rounded-md bg-zinc-950/80 px-1.5 py-0.5 text-[10px] font-bold text-zinc-300">
+                          {totalUnits}x
+                        </span>
+                        {selected.waves.length > 1 && (
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              removeWave(idx);
+                            }}
+                            className="rounded p-0.5 text-zinc-500 transition hover:bg-rose-500/15 hover:text-rose-400"
+                            title="Delete Wave"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        )}
                       </div>
                     </div>
-                    {selected.waves.length > 1 && (
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          removeWave(idx);
-                        }}
-                        className="text-zinc-500 hover:text-rose-400"
-                        title="Delete Wave"
+
+                    {/* Clean Stat Pills: Total Enemy HP + Total Cash */}
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px]">
+                      <span
+                        className="font-mono-num inline-flex items-center gap-1 rounded-md border border-rose-500/25 bg-rose-500/10 px-1.5 py-0.5 font-bold text-rose-300"
+                        title="Total Enemy HP (including shields & modifiers)"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    )}
+                        <Heart className="h-2.5 w-2.5 fill-rose-400 text-rose-400" />
+                        {totalHp.toLocaleString()} HP
+                      </span>
+                      <span
+                        className="font-mono-num rounded-md border border-amber-500/25 bg-amber-500/10 px-1.5 py-0.5 font-bold text-amber-200"
+                        title={`Clear +$${w.clearReward} + Kills +$${killCash}`}
+                      >
+                        Total +${totalCash}
+                      </span>
+                    </div>
+
+                    {/* Subtle Cash Breakdown */}
+                    <div className="font-mono-num flex items-center justify-between text-[10px] text-zinc-400">
+                      <span>
+                        Clear <span className="font-semibold text-emerald-300">+${w.clearReward}</span>
+                      </span>
+                      <span>
+                        Kills <span className="font-semibold text-sky-300">+${killCash}</span>
+                      </span>
+                    </div>
                   </div>
                 );
               })}
@@ -381,7 +430,7 @@ export const GamemodeEditor: React.FC<Props> = ({ gamemodes, enemies, onChange }
 
         {/* Timeline Mode (Video-Editor Style Multi-Track + Simulator) */}
         {viewMode === 'timeline' && activeWave && (() => {
-          const { totalUnits, killCash, totalCash } = getWaveCashSummary(activeWave);
+          const { totalUnits, killCash, totalCash, totalHp } = getWaveSummary(activeWave);
           return (
           <div className="space-y-3 rounded-xl border border-zinc-700 bg-zinc-900/60 p-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -390,7 +439,7 @@ export const GamemodeEditor: React.FC<Props> = ({ gamemodes, enemies, onChange }
                   WAVE {activeWave.waveNumber} TIMELINE
                 </span>
                 <span className="rounded-md border border-zinc-700 bg-zinc-950 px-2 py-0.5 text-[11px] text-zinc-300">
-                  {totalUnits} enemies · Kills <strong className="text-sky-300">+${killCash}</strong> · Total{' '}
+                  {totalUnits} enemies · <strong className="text-rose-300">{totalHp.toLocaleString()} HP</strong> · Kills <strong className="text-sky-300">+${killCash}</strong> · Total{' '}
                   <strong className="text-amber-200">+${totalCash}</strong>
                 </span>
               </div>

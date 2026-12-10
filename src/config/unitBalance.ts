@@ -565,12 +565,22 @@ export interface CatBalanceEntry {
   sizeScale: number;
 }
 
+/**
+ * NOTE FOR FUTURE CAT UNITS:
+ * All cat unit sprite assets MUST share identical cat body measurements (keep the
+ * cat body/head/ears tightly cropped to the same proportions so every cat renders
+ * at the exact same size on the 64px tile grid; if a sprite has extra hat/padding,
+ * compensate its `targetH` in `VectorArt.ts` `drawCatUnit`).
+ * Standard battlefield `sizeScale` for all cats is `0.7`.
+ */
 export const CAT_BALANCE: Record<string, CatBalanceEntry> = {
-  'tower-scout': { name: 'Scout', price: 100, fishCost: 0, sizeScale: 0.78 },
-  'tower-sniper': { name: 'Sniper', price: 240, fishCost: 0, sizeScale: 0.8 },
-  'tower-demoman': { name: 'Bombacat', price: 220, fishCost: 0, sizeScale: 0.8 },
-  'tower-support': { name: 'Support', price: 260, fishCost: 120, sizeScale: 0.8 },
-  'tower-ninja': { name: 'Ninja Cat', price: 320, fishCost: 180, sizeScale: 0.8 },
+  'tower-scout': { name: 'Scout', price: 100, fishCost: 0, sizeScale: 0.7 },
+  'tower-sniper': { name: 'Sniper', price: 240, fishCost: 0, sizeScale: 0.7 },
+  'tower-demoman': { name: 'Bombacat', price: 220, fishCost: 0, sizeScale: 0.7 },
+  'tower-minigunner': { name: 'Minigunner', price: 550, fishCost: 300, sizeScale: 0.7 },
+  'tower-tycoon': { name: 'Tycoon', price: 250, fishCost: 220, sizeScale: 0.7 },
+  'tower-support': { name: 'Support', price: 260, fishCost: 120, sizeScale: 0.7 },
+  'tower-ninja': { name: 'Ninja Cat', price: 320, fishCost: 180, sizeScale: 0.7 },
 };
 
 /** Centralized tuning for Enemy Modifiers (Bloated, Armored, Blessed, Hidden, Rush, Tiny) */

@@ -103,7 +103,7 @@ export interface MapConfig {
 }
 
 export type TowerUnitType = 'ground' | 'hill';
-export type AttackType = 'single' | 'aoe';
+export type AttackType = 'single' | 'aoe' | 'farm';
 export type TargetMode =
   | 'first'
   | 'last'
@@ -124,6 +124,8 @@ export interface TowerPhaseStats {
   burstCount?: number; // e.g. 2 for Democat double-grenade throw
   burstIntervalSec?: number; // e.g. 0.7s gap between 1st and 2nd grenade throw
   canSeeHidden?: boolean;
+  waveCash?: number; // Paws generated per wave clear/skip (for farm cats like Tycoon)
+  coinDropCount?: number; // Number of Paw coin icons dropped visually per wave payout
   abilityName?: string;
   abilityDescription?: string;
   abilityCooldown?: number; // seconds

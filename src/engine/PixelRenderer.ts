@@ -3087,7 +3087,7 @@ export function renderGame(
       const previewScale = CAT_BALANCE[opts.placingTower.id]?.sizeScale ?? 1;
       if (previewScale !== 1) ctx.scale(previewScale, previewScale);
       ctx.globalAlpha = check.ok ? 0.88 : 0.42;
-      drawCatUnit(ctx, opts.placingTower.id, 0, 0, false, 0, opts.timeMs, 0);
+      drawCatUnit(ctx, opts.placingTower.id, Math.PI, 0, false, 0, opts.timeMs, 0);
       ctx.restore();
     }
   }
@@ -3443,16 +3443,24 @@ function drawEnemy(
   ctx.save();
   ctx.translate(cx, cy);
 
-  // Rush: fiery amber-red speed lines streaming behind sprinting unit
+  // Rush: fiery amber-red speed lines streaming behind sprinting unit along its exact movement direction
   if (isRush) {
     const tSec = timeMs * 0.001;
-    const trailDir = facingRight ? -1 : 1;
+    const backAng = (enemy.moveAngle ?? (facingRight ? 0 : Math.PI)) + Math.PI;
+    const bx = Math.cos(backAng);
+    const by = Math.sin(backAng);
+    const px = -by;
+    const py = bx;
+    const bodyCy = 16 - effSpriteH * 0.45;
     ctx.save();
     ctx.lineCap = 'round';
     for (let i = 0; i < 4; i++) {
       const p = (tSec * 6.5 + i * 0.25) % 1;
-      const sx = trailDir * (8 + p * 22);
-      const sy = 16 - effSpriteH * (0.2 + i * 0.2);
+      const dist = 8 + p * 22;
+      const perpOffset = (i - 1.5) * Math.max(4.5, effSpriteH * 0.16);
+      const sx = bx * dist + px * perpOffset;
+      const sy = bodyCy + by * dist + py * perpOffset;
+      const len = 10 + (1 - p) * 8;
       ctx.strokeStyle =
         i % 2 === 0
           ? `rgba(251, 146, 60, ${((1 - p) * 0.85).toFixed(3)})`
@@ -3460,7 +3468,7 @@ function drawEnemy(
       ctx.lineWidth = 2.4 - i * 0.3;
       ctx.beginPath();
       ctx.moveTo(sx, sy);
-      ctx.lineTo(sx + trailDir * (10 + (1 - p) * 8), sy);
+      ctx.lineTo(sx + bx * len, sy + by * len);
       ctx.stroke();
     }
     ctx.restore();
@@ -3529,23 +3537,37 @@ function drawEnemy(
   );
   ctx.restore();
 
-  // Armored: shining metallic-cyan shield barrier shimmer & orbiting specular star glint
+  // Armored: yellow holographic energy barrier dome & orbiting specular star glint
   if (isArmored && enemy.shieldHp > 0) {
     const tSec = timeMs * 0.001;
     const shY = 20 - effSpriteH * 0.48;
     const shR = Math.max(16, effSpriteH * 0.52);
     ctx.save();
-    // Translucent shining shield dome rim
+    // Translucent shining yellow holographic dome
     const dome = ctx.createRadialGradient(-shR * 0.3, shY - shR * 0.3, 2, 0, shY, shR);
-    dome.addColorStop(0, 'rgba(224, 242, 254, 0.28)');
-    dome.addColorStop(0.7, 'rgba(56, 189, 248, 0.14)');
-    dome.addColorStop(1, 'rgba(125, 211, 252, 0.42)');
+    dome.addColorStop(0, 'rgba(254, 249, 195, 0.26)');
+    dome.addColorStop(0.7, 'rgba(250, 204, 21, 0.14)');
+    dome.addColorStop(1, 'rgba(234, 179, 8, 0.42)');
     ctx.fillStyle = dome;
     ctx.beginPath();
     ctx.arc(0, shY, shR, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = 'rgba(186, 230, 253, 0.85)';
+    // Subtle holographic scanline sweep inside the dome
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(0, shY, shR - 1, 0, Math.PI * 2);
+    ctx.clip();
+    const scanOffset = ((tSec * 24) % (shR * 2)) - shR;
+    ctx.strokeStyle = 'rgba(254, 240, 138, 0.32)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(-shR, shY + scanOffset);
+    ctx.lineTo(shR, shY + scanOffset);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.strokeStyle = 'rgba(253, 224, 71, 0.9)';
     ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.arc(0, shY, shR, 0, Math.PI * 2);
@@ -3556,7 +3578,7 @@ function drawEnemy(
     const gx = Math.cos(glintAng) * shR;
     const gy = shY + Math.sin(glintAng) * shR;
     const starS = 5.5 + Math.sin(tSec * 9) * 1.5;
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#fef9c3';
     ctx.beginPath();
     ctx.moveTo(gx, gy - starS);
     ctx.lineTo(gx + starS * 0.28, gy - starS * 0.28);
@@ -3628,7 +3650,7 @@ function drawEnemy(
       ctx.beginPath();
       ctx.roundRect(-barW / 2 - 1, barY - 5.5, barW + 2, 4.5, 2);
       ctx.fill();
-      ctx.fillStyle = '#22d3ee';
+      ctx.fillStyle = '#facc15';
       ctx.beginPath();
       ctx.roundRect(-barW / 2, barY - 4.5, Math.max(2.5, barW * shRatio), 2.5, 1.2);
       ctx.fill();
